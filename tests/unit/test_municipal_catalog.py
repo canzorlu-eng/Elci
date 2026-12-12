@@ -158,3 +158,18 @@ def test_class_ids_match_autsl_sign_list(catalog: MunicipalCatalog) -> None:
 
     for entry in catalog.vocabulary:
         assert autsl[entry.autsl_class_id].upper() == entry.gloss, entry.gloss
+
+
+def test_full_autsl_vocabulary_covers_all_classes_and_keeps_ibb_metadata(
+    catalog: MunicipalCatalog,
+) -> None:
+    full = load_catalog(DATA_DIR, "vocab_autsl226.json")
+    assert full.class_ids == tuple(range(226))
+    for sign in catalog.vocabulary:
+        assert full.sign(sign.gloss) == sign
+
+
+def test_full_autsl_vocabulary_file_is_up_to_date() -> None:
+    from ml.build_full_vocab import OUT, build
+
+    assert json.loads(OUT.read_text(encoding="utf-8")) == build()

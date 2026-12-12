@@ -1,0 +1,2103 @@
+{
+  "meta": {
+    "description": "All 226 AUTSL classes: the 49 İBB signs with curated metadata plus 177 generated entries (ml/build_full_vocab.py). Select with VOCABULARY_FILE=vocab_autsl226.json.",
+    "source": "AUTSL SignList_ClassId_TR_EN.csv; PoET output ids equal AUTSL ClassId",
+    "gloss_rule": "gloss = AUTSL TR label in ASCII upper case; Turkish diacritics only in label_tr"
+  },
+  "signs": [
+    {
+      "gloss": "ABLA",
+      "autsl_class_id": 0,
+      "label_tr": "Abla",
+      "label_en": "sister",
+      "role": "topic",
+      "icon": "sister",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ACELE",
+      "autsl_class_id": 1,
+      "label_tr": "Acele",
+      "label_en": "hurry",
+      "role": "urgency",
+      "icon": "hurry",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ACIKMAK",
+      "autsl_class_id": 2,
+      "label_tr": "Acıkmak",
+      "label_en": "hungry",
+      "role": "topic",
+      "icon": "hungry",
+      "intent_hints": []
+    },
+    {
+      "gloss": "AFIYET_OLSUN",
+      "autsl_class_id": 3,
+      "label_tr": "Afiyet olsun",
+      "label_en": "enjoy your meal",
+      "role": "topic",
+      "icon": "enjoy_your_meal",
+      "intent_hints": []
+    },
+    {
+      "gloss": "AGABEY",
+      "autsl_class_id": 4,
+      "label_tr": "Ağabey",
+      "label_en": "brother",
+      "role": "topic",
+      "icon": "brother",
+      "intent_hints": []
+    },
+    {
+      "gloss": "AGAC",
+      "autsl_class_id": 5,
+      "label_tr": "Ağaç",
+      "label_en": "tree",
+      "role": "topic",
+      "icon": "tree",
+      "intent_hints": [
+        "park_tree"
+      ]
+    },
+    {
+      "gloss": "AGIR",
+      "autsl_class_id": 6,
+      "label_tr": "Ağır",
+      "label_en": "heavy",
+      "role": "quality",
+      "icon": "heavy",
+      "intent_hints": []
+    },
+    {
+      "gloss": "AGLAMAK",
+      "autsl_class_id": 7,
+      "label_tr": "Ağlamak",
+      "label_en": "cry",
+      "role": "topic",
+      "icon": "cry",
+      "intent_hints": []
+    },
+    {
+      "gloss": "AILE",
+      "autsl_class_id": 8,
+      "label_tr": "Aile",
+      "label_en": "family",
+      "role": "topic",
+      "icon": "family",
+      "intent_hints": []
+    },
+    {
+      "gloss": "AKILLI",
+      "autsl_class_id": 9,
+      "label_tr": "Akıllı",
+      "label_en": "wise",
+      "role": "quality",
+      "icon": "wise",
+      "intent_hints": []
+    },
+    {
+      "gloss": "AKILSIZ",
+      "autsl_class_id": 10,
+      "label_tr": "Akılsız",
+      "label_en": "unwise",
+      "role": "quality",
+      "icon": "unwise",
+      "intent_hints": []
+    },
+    {
+      "gloss": "AKRABA",
+      "autsl_class_id": 11,
+      "label_tr": "Akraba",
+      "label_en": "kin",
+      "role": "topic",
+      "icon": "kin",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ALISVERIS",
+      "autsl_class_id": 12,
+      "label_tr": "Alışveriş",
+      "label_en": "shopping",
+      "role": "topic",
+      "icon": "shopping",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ANAHTAR",
+      "autsl_class_id": 13,
+      "label_tr": "Anahtar",
+      "label_en": "key",
+      "role": "topic",
+      "icon": "key",
+      "intent_hints": [
+        "lost_item"
+      ]
+    },
+    {
+      "gloss": "ANNE",
+      "autsl_class_id": 14,
+      "label_tr": "Anne",
+      "label_en": "mother",
+      "role": "topic",
+      "icon": "mother",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ARKADAS",
+      "autsl_class_id": 15,
+      "label_tr": "Arkadaş",
+      "label_en": "friend",
+      "role": "topic",
+      "icon": "friend",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ATATURK",
+      "autsl_class_id": 16,
+      "label_tr": "Atatürk",
+      "label_en": "ataturk",
+      "role": "topic",
+      "icon": "ataturk",
+      "intent_hints": []
+    },
+    {
+      "gloss": "AYAKKABI",
+      "autsl_class_id": 17,
+      "label_tr": "Ayakkabı",
+      "label_en": "shoe",
+      "role": "topic",
+      "icon": "shoe",
+      "intent_hints": []
+    },
+    {
+      "gloss": "AYNA",
+      "autsl_class_id": 18,
+      "label_tr": "Ayna",
+      "label_en": "mirror",
+      "role": "topic",
+      "icon": "mirror",
+      "intent_hints": []
+    },
+    {
+      "gloss": "AYNI",
+      "autsl_class_id": 19,
+      "label_tr": "Aynı",
+      "label_en": "same",
+      "role": "quality",
+      "icon": "same",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BABA",
+      "autsl_class_id": 20,
+      "label_tr": "Baba",
+      "label_en": "father",
+      "role": "topic",
+      "icon": "father",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BAHCE",
+      "autsl_class_id": 21,
+      "label_tr": "Bahçe",
+      "label_en": "garden",
+      "role": "topic",
+      "icon": "garden",
+      "intent_hints": [
+        "park_tree"
+      ]
+    },
+    {
+      "gloss": "BAKMAK",
+      "autsl_class_id": 22,
+      "label_tr": "Bakmak",
+      "label_en": "look",
+      "role": "topic",
+      "icon": "look",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BAL",
+      "autsl_class_id": 23,
+      "label_tr": "Bal",
+      "label_en": "honey",
+      "role": "topic",
+      "icon": "honey",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BARDAK",
+      "autsl_class_id": 24,
+      "label_tr": "Bardak",
+      "label_en": "glass",
+      "role": "topic",
+      "icon": "glass",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BAYRAK",
+      "autsl_class_id": 25,
+      "label_tr": "Bayrak",
+      "label_en": "flag",
+      "role": "topic",
+      "icon": "flag",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BAYRAM",
+      "autsl_class_id": 26,
+      "label_tr": "Bayram",
+      "label_en": "feast",
+      "role": "topic",
+      "icon": "feast",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BEBEK",
+      "autsl_class_id": 27,
+      "label_tr": "Bebek",
+      "label_en": "baby",
+      "role": "topic",
+      "icon": "baby",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BEKAR",
+      "autsl_class_id": 28,
+      "label_tr": "Bekar",
+      "label_en": "single",
+      "role": "topic",
+      "icon": "single",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BEKLEMEK",
+      "autsl_class_id": 29,
+      "label_tr": "Beklemek",
+      "label_en": "wait",
+      "role": "topic",
+      "icon": "wait",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BEN",
+      "autsl_class_id": 30,
+      "label_tr": "Ben",
+      "label_en": "I",
+      "role": "topic",
+      "icon": "i",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BENZIN",
+      "autsl_class_id": 31,
+      "label_tr": "Benzin",
+      "label_en": "petrol",
+      "role": "topic",
+      "icon": "petrol",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BERABER",
+      "autsl_class_id": 32,
+      "label_tr": "Beraber",
+      "label_en": "together",
+      "role": "topic",
+      "icon": "together",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BILGI_VERMEK",
+      "autsl_class_id": 33,
+      "label_tr": "Bilgi vermek",
+      "label_en": "inform",
+      "role": "topic",
+      "icon": "inform",
+      "intent_hints": []
+    },
+    {
+      "gloss": "BIZ",
+      "autsl_class_id": 34,
+      "label_tr": "Biz",
+      "label_en": "we",
+      "role": "topic",
+      "icon": "we",
+      "intent_hints": []
+    },
+    {
+      "gloss": "CALISMAK",
+      "autsl_class_id": 35,
+      "label_tr": "Çalışmak",
+      "label_en": "work",
+      "role": "topic",
+      "icon": "work",
+      "intent_hints": []
+    },
+    {
+      "gloss": "CARSAMBA",
+      "autsl_class_id": 36,
+      "label_tr": "Çarşamba",
+      "label_en": "wednesday",
+      "role": "time",
+      "icon": "wednesday",
+      "intent_hints": []
+    },
+    {
+      "gloss": "CATAL",
+      "autsl_class_id": 37,
+      "label_tr": "Çatal",
+      "label_en": "fork",
+      "role": "topic",
+      "icon": "fork",
+      "intent_hints": []
+    },
+    {
+      "gloss": "CAY",
+      "autsl_class_id": 38,
+      "label_tr": "Çay",
+      "label_en": "tea",
+      "role": "topic",
+      "icon": "tea",
+      "intent_hints": []
+    },
+    {
+      "gloss": "CAYDANLIK",
+      "autsl_class_id": 39,
+      "label_tr": "Çaydanlık",
+      "label_en": "teapot",
+      "role": "topic",
+      "icon": "teapot",
+      "intent_hints": []
+    },
+    {
+      "gloss": "CEKIC",
+      "autsl_class_id": 40,
+      "label_tr": "Çekiç",
+      "label_en": "hammer",
+      "role": "topic",
+      "icon": "hammer",
+      "intent_hints": []
+    },
+    {
+      "gloss": "CIRKIN",
+      "autsl_class_id": 41,
+      "label_tr": "Çirkin",
+      "label_en": "ugly",
+      "role": "quality",
+      "icon": "ugly",
+      "intent_hints": []
+    },
+    {
+      "gloss": "COCUK",
+      "autsl_class_id": 42,
+      "label_tr": "Çocuk",
+      "label_en": "child",
+      "role": "topic",
+      "icon": "child",
+      "intent_hints": []
+    },
+    {
+      "gloss": "CORBA",
+      "autsl_class_id": 43,
+      "label_tr": "Çorba",
+      "label_en": "soup",
+      "role": "topic",
+      "icon": "soup",
+      "intent_hints": []
+    },
+    {
+      "gloss": "CUMA",
+      "autsl_class_id": 44,
+      "label_tr": "Cuma",
+      "label_en": "friday",
+      "role": "time",
+      "icon": "friday",
+      "intent_hints": []
+    },
+    {
+      "gloss": "CUMARTESI",
+      "autsl_class_id": 45,
+      "label_tr": "Cumartesi",
+      "label_en": "saturday",
+      "role": "time",
+      "icon": "saturday",
+      "intent_hints": []
+    },
+    {
+      "gloss": "CUZDAN",
+      "autsl_class_id": 46,
+      "label_tr": "Cüzdan",
+      "label_en": "wallet",
+      "role": "topic",
+      "icon": "wallet",
+      "intent_hints": [
+        "lost_item"
+      ]
+    },
+    {
+      "gloss": "DAKIKA",
+      "autsl_class_id": 47,
+      "label_tr": "Dakika",
+      "label_en": "minute",
+      "role": "time",
+      "icon": "timer",
+      "intent_hints": []
+    },
+    {
+      "gloss": "DEDE",
+      "autsl_class_id": 48,
+      "label_tr": "Dede",
+      "label_en": "grandfather",
+      "role": "topic",
+      "icon": "grandfather",
+      "intent_hints": []
+    },
+    {
+      "gloss": "DEGISTIRMEK",
+      "autsl_class_id": 49,
+      "label_tr": "Değiştirmek",
+      "label_en": "change",
+      "role": "topic",
+      "icon": "change",
+      "intent_hints": []
+    },
+    {
+      "gloss": "DEVIRMEK",
+      "autsl_class_id": 50,
+      "label_tr": "Devirmek",
+      "label_en": "topple",
+      "role": "topic",
+      "icon": "topple",
+      "intent_hints": []
+    },
+    {
+      "gloss": "DEVLET",
+      "autsl_class_id": 51,
+      "label_tr": "Devlet",
+      "label_en": "government",
+      "role": "topic",
+      "icon": "government",
+      "intent_hints": []
+    },
+    {
+      "gloss": "DOKTOR",
+      "autsl_class_id": 52,
+      "label_tr": "Doktor",
+      "label_en": "doctor",
+      "role": "topic",
+      "icon": "doctor",
+      "intent_hints": [
+        "health_referral"
+      ]
+    },
+    {
+      "gloss": "DOLU",
+      "autsl_class_id": 53,
+      "label_tr": "Dolu",
+      "label_en": "full",
+      "role": "quality",
+      "icon": "full",
+      "intent_hints": []
+    },
+    {
+      "gloss": "DUGUN",
+      "autsl_class_id": 54,
+      "label_tr": "Düğün",
+      "label_en": "wedding",
+      "role": "topic",
+      "icon": "wedding",
+      "intent_hints": []
+    },
+    {
+      "gloss": "DUN",
+      "autsl_class_id": 55,
+      "label_tr": "Dün",
+      "label_en": "yesterday",
+      "role": "time",
+      "icon": "calendar_past",
+      "intent_hints": []
+    },
+    {
+      "gloss": "DUSMAN",
+      "autsl_class_id": 56,
+      "label_tr": "Düşman",
+      "label_en": "enemy",
+      "role": "topic",
+      "icon": "enemy",
+      "intent_hints": []
+    },
+    {
+      "gloss": "DUVAR",
+      "autsl_class_id": 57,
+      "label_tr": "Duvar",
+      "label_en": "wall",
+      "role": "topic",
+      "icon": "wall",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ECZANE",
+      "autsl_class_id": 58,
+      "label_tr": "Eczane",
+      "label_en": "pharmacy",
+      "role": "topic",
+      "icon": "pharmacy",
+      "intent_hints": [
+        "health_referral"
+      ]
+    },
+    {
+      "gloss": "ELDIVEN",
+      "autsl_class_id": 59,
+      "label_tr": "Eldiven",
+      "label_en": "glove",
+      "role": "topic",
+      "icon": "glove",
+      "intent_hints": []
+    },
+    {
+      "gloss": "EMEK",
+      "autsl_class_id": 60,
+      "label_tr": "Emek",
+      "label_en": "labor",
+      "role": "topic",
+      "icon": "labor",
+      "intent_hints": []
+    },
+    {
+      "gloss": "EMEKLI",
+      "autsl_class_id": 61,
+      "label_tr": "Emekli",
+      "label_en": "retired",
+      "role": "topic",
+      "icon": "retired",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ERKEK",
+      "autsl_class_id": 62,
+      "label_tr": "Erkek",
+      "label_en": "male",
+      "role": "topic",
+      "icon": "male",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ET",
+      "autsl_class_id": 63,
+      "label_tr": "Et",
+      "label_en": "meal",
+      "role": "topic",
+      "icon": "meal",
+      "intent_hints": []
+    },
+    {
+      "gloss": "EV",
+      "autsl_class_id": 64,
+      "label_tr": "Ev",
+      "label_en": "house",
+      "role": "place",
+      "icon": "home",
+      "intent_hints": []
+    },
+    {
+      "gloss": "EVET",
+      "autsl_class_id": 65,
+      "label_tr": "Evet",
+      "label_en": "yes",
+      "role": "answer",
+      "icon": "yes",
+      "intent_hints": []
+    },
+    {
+      "gloss": "EVLI",
+      "autsl_class_id": 66,
+      "label_tr": "Evli",
+      "label_en": "married",
+      "role": "topic",
+      "icon": "married",
+      "intent_hints": []
+    },
+    {
+      "gloss": "EZBERLEMEK",
+      "autsl_class_id": 67,
+      "label_tr": "Ezberlemek",
+      "label_en": "memorize",
+      "role": "topic",
+      "icon": "memorize",
+      "intent_hints": []
+    },
+    {
+      "gloss": "FIL",
+      "autsl_class_id": 68,
+      "label_tr": "Fil",
+      "label_en": "elephant",
+      "role": "topic",
+      "icon": "elephant",
+      "intent_hints": []
+    },
+    {
+      "gloss": "FOTOGRAF",
+      "autsl_class_id": 69,
+      "label_tr": "Fotoğraf",
+      "label_en": "photograph",
+      "role": "topic",
+      "icon": "photograph",
+      "intent_hints": []
+    },
+    {
+      "gloss": "FUTBOL",
+      "autsl_class_id": 70,
+      "label_tr": "Futbol",
+      "label_en": "football",
+      "role": "topic",
+      "icon": "football",
+      "intent_hints": []
+    },
+    {
+      "gloss": "GECMIS",
+      "autsl_class_id": 71,
+      "label_tr": "Geçmiş",
+      "label_en": "past",
+      "role": "time",
+      "icon": "past",
+      "intent_hints": []
+    },
+    {
+      "gloss": "GECMIS_OLSUN",
+      "autsl_class_id": 72,
+      "label_tr": "Geçmiş olsun",
+      "label_en": "get well",
+      "role": "topic",
+      "icon": "get_well",
+      "intent_hints": []
+    },
+    {
+      "gloss": "GETIRMEK",
+      "autsl_class_id": 73,
+      "label_tr": "Getirmek",
+      "label_en": "bring",
+      "role": "topic",
+      "icon": "bring",
+      "intent_hints": []
+    },
+    {
+      "gloss": "GOL",
+      "autsl_class_id": 74,
+      "label_tr": "Gol",
+      "label_en": "lake",
+      "role": "topic",
+      "icon": "lake",
+      "intent_hints": []
+    },
+    {
+      "gloss": "GOMLEK",
+      "autsl_class_id": 75,
+      "label_tr": "Gömlek",
+      "label_en": "shirt",
+      "role": "topic",
+      "icon": "shirt",
+      "intent_hints": []
+    },
+    {
+      "gloss": "GORMEK",
+      "autsl_class_id": 76,
+      "label_tr": "Görmek",
+      "label_en": "see",
+      "role": "topic",
+      "icon": "see",
+      "intent_hints": []
+    },
+    {
+      "gloss": "GOSTERMEK",
+      "autsl_class_id": 77,
+      "label_tr": "Göstermek",
+      "label_en": "show",
+      "role": "topic",
+      "icon": "show",
+      "intent_hints": []
+    },
+    {
+      "gloss": "GULMEK",
+      "autsl_class_id": 78,
+      "label_tr": "Gülmek",
+      "label_en": "laugh",
+      "role": "topic",
+      "icon": "laugh",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HAFIF",
+      "autsl_class_id": 79,
+      "label_tr": "Hafif",
+      "label_en": "lightweight",
+      "role": "quality",
+      "icon": "lightweight",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HAKLI",
+      "autsl_class_id": 80,
+      "label_tr": "Haklı",
+      "label_en": "right",
+      "role": "quality",
+      "icon": "right",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HALI",
+      "autsl_class_id": 81,
+      "label_tr": "Halı",
+      "label_en": "carpet",
+      "role": "topic",
+      "icon": "carpet",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HASTA",
+      "autsl_class_id": 82,
+      "label_tr": "Hasta",
+      "label_en": "ill",
+      "role": "topic",
+      "icon": "ill",
+      "intent_hints": [
+        "health_referral"
+      ]
+    },
+    {
+      "gloss": "HASTANE",
+      "autsl_class_id": 83,
+      "label_tr": "Hastane",
+      "label_en": "hospital",
+      "role": "topic",
+      "icon": "hospital",
+      "intent_hints": [
+        "health_referral"
+      ]
+    },
+    {
+      "gloss": "HATA",
+      "autsl_class_id": 84,
+      "label_tr": "Hata",
+      "label_en": "fault",
+      "role": "quality",
+      "icon": "fault",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HAVLU",
+      "autsl_class_id": 85,
+      "label_tr": "Havlu",
+      "label_en": "towel",
+      "role": "topic",
+      "icon": "towel",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HAYIR",
+      "autsl_class_id": 86,
+      "label_tr": "Hayır",
+      "label_en": "no",
+      "role": "answer",
+      "icon": "no",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HAYIRLI_OLSUN",
+      "autsl_class_id": 87,
+      "label_tr": "Hayırlı olsun",
+      "label_en": "congratulations",
+      "role": "topic",
+      "icon": "congratulations",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HAYVAN",
+      "autsl_class_id": 88,
+      "label_tr": "Hayvan",
+      "label_en": "animal",
+      "role": "topic",
+      "icon": "animal",
+      "intent_hints": [
+        "stray_animal"
+      ]
+    },
+    {
+      "gloss": "HEDIYE",
+      "autsl_class_id": 89,
+      "label_tr": "Hediye",
+      "label_en": "gift",
+      "role": "topic",
+      "icon": "gift",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HELAL",
+      "autsl_class_id": 90,
+      "label_tr": "Helal",
+      "label_en": "halal",
+      "role": "topic",
+      "icon": "halal",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HEP",
+      "autsl_class_id": 91,
+      "label_tr": "Hep",
+      "label_en": "always",
+      "role": "time",
+      "icon": "always",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HIC",
+      "autsl_class_id": 92,
+      "label_tr": "Hiç",
+      "label_en": "never",
+      "role": "polarity",
+      "icon": "never",
+      "intent_hints": []
+    },
+    {
+      "gloss": "HOSCAKAL",
+      "autsl_class_id": 93,
+      "label_tr": "Hoşça kal",
+      "label_en": "goodbye",
+      "role": "answer",
+      "icon": "goodbye",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ICMEK",
+      "autsl_class_id": 94,
+      "label_tr": "İçmek",
+      "label_en": "drink",
+      "role": "topic",
+      "icon": "drink",
+      "intent_hints": []
+    },
+    {
+      "gloss": "IGNE",
+      "autsl_class_id": 95,
+      "label_tr": "İğne",
+      "label_en": "needle",
+      "role": "topic",
+      "icon": "needle",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ILAC",
+      "autsl_class_id": 96,
+      "label_tr": "İlaç",
+      "label_en": "medicine",
+      "role": "topic",
+      "icon": "medicine",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ILGILENMEMEK",
+      "autsl_class_id": 97,
+      "label_tr": "İlgilenmemek",
+      "label_en": "not interested",
+      "role": "topic",
+      "icon": "not_interested",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ISIK",
+      "autsl_class_id": 98,
+      "label_tr": "Işık",
+      "label_en": "light",
+      "role": "topic",
+      "icon": "light",
+      "intent_hints": [
+        "lighting_issue"
+      ]
+    },
+    {
+      "gloss": "ITMEK",
+      "autsl_class_id": 99,
+      "label_tr": "İtmek",
+      "label_en": "push",
+      "role": "topic",
+      "icon": "push",
+      "intent_hints": []
+    },
+    {
+      "gloss": "IYI",
+      "autsl_class_id": 100,
+      "label_tr": "İyi",
+      "label_en": "good",
+      "role": "quality",
+      "icon": "good",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KACMAK",
+      "autsl_class_id": 101,
+      "label_tr": "Kaçmak",
+      "label_en": "escape",
+      "role": "topic",
+      "icon": "escape",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KAHVALTI",
+      "autsl_class_id": 102,
+      "label_tr": "Kahvaltı",
+      "label_en": "breakfast",
+      "role": "topic",
+      "icon": "breakfast",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KALEM",
+      "autsl_class_id": 103,
+      "label_tr": "Kalem",
+      "label_en": "pencil",
+      "role": "topic",
+      "icon": "pencil",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KALORIFER",
+      "autsl_class_id": 104,
+      "label_tr": "Kalorifer",
+      "label_en": "radiator",
+      "role": "topic",
+      "icon": "radiator",
+      "intent_hints": [
+        "heating_issue"
+      ]
+    },
+    {
+      "gloss": "KAPI",
+      "autsl_class_id": 105,
+      "label_tr": "Kapı",
+      "label_en": "door",
+      "role": "place",
+      "icon": "door",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KARDES",
+      "autsl_class_id": 106,
+      "label_tr": "Kardeş",
+      "label_en": "sibling",
+      "role": "topic",
+      "icon": "sibling",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KAVSAK",
+      "autsl_class_id": 107,
+      "label_tr": "Kavşak",
+      "label_en": "crossroads",
+      "role": "topic",
+      "icon": "crossroads",
+      "intent_hints": [
+        "road_damage"
+      ]
+    },
+    {
+      "gloss": "KAZA",
+      "autsl_class_id": 108,
+      "label_tr": "Kaza",
+      "label_en": "accident",
+      "role": "topic",
+      "icon": "accident",
+      "intent_hints": [
+        "danger_report"
+      ]
+    },
+    {
+      "gloss": "KEMER",
+      "autsl_class_id": 109,
+      "label_tr": "Kemer",
+      "label_en": "belt",
+      "role": "topic",
+      "icon": "belt",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KESKE",
+      "autsl_class_id": 110,
+      "label_tr": "Keşke",
+      "label_en": "if only",
+      "role": "topic",
+      "icon": "if_only",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KIM",
+      "autsl_class_id": 111,
+      "label_tr": "Kim",
+      "label_en": "who",
+      "role": "question",
+      "icon": "who",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KIMLIK",
+      "autsl_class_id": 112,
+      "label_tr": "Kimlik",
+      "label_en": "identity card",
+      "role": "topic",
+      "icon": "id_card",
+      "intent_hints": [
+        "lost_item"
+      ]
+    },
+    {
+      "gloss": "KIRA",
+      "autsl_class_id": 113,
+      "label_tr": "Kira",
+      "label_en": "rent",
+      "role": "topic",
+      "icon": "rent",
+      "intent_hints": [
+        "social_support"
+      ]
+    },
+    {
+      "gloss": "KITAP",
+      "autsl_class_id": 114,
+      "label_tr": "Kitap",
+      "label_en": "book",
+      "role": "topic",
+      "icon": "book",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KIYMA",
+      "autsl_class_id": 115,
+      "label_tr": "Kıyma",
+      "label_en": "mince",
+      "role": "topic",
+      "icon": "mince",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KIZ",
+      "autsl_class_id": 116,
+      "label_tr": "Kız",
+      "label_en": "female",
+      "role": "topic",
+      "icon": "female",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KOKU",
+      "autsl_class_id": 117,
+      "label_tr": "Koku",
+      "label_en": "smell",
+      "role": "topic",
+      "icon": "smell",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KOLONYA",
+      "autsl_class_id": 118,
+      "label_tr": "Kolonya",
+      "label_en": "cologne",
+      "role": "topic",
+      "icon": "cologne",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KOMUR",
+      "autsl_class_id": 119,
+      "label_tr": "Kömür",
+      "label_en": "coal",
+      "role": "topic",
+      "icon": "coal",
+      "intent_hints": [
+        "heating_issue",
+        "social_support"
+      ]
+    },
+    {
+      "gloss": "KOPEK",
+      "autsl_class_id": 120,
+      "label_tr": "Köpek",
+      "label_en": "dog",
+      "role": "topic",
+      "icon": "dog",
+      "intent_hints": [
+        "stray_animal"
+      ]
+    },
+    {
+      "gloss": "KOPRU",
+      "autsl_class_id": 121,
+      "label_tr": "Köprü",
+      "label_en": "bridge",
+      "role": "topic",
+      "icon": "bridge",
+      "intent_hints": [
+        "road_damage"
+      ]
+    },
+    {
+      "gloss": "KOTU",
+      "autsl_class_id": 122,
+      "label_tr": "Kötü",
+      "label_en": "bad",
+      "role": "quality",
+      "icon": "bad",
+      "intent_hints": []
+    },
+    {
+      "gloss": "KUCAK",
+      "autsl_class_id": 123,
+      "label_tr": "Kucak",
+      "label_en": "lap",
+      "role": "topic",
+      "icon": "lap",
+      "intent_hints": []
+    },
+    {
+      "gloss": "LEKE",
+      "autsl_class_id": 124,
+      "label_tr": "Leke",
+      "label_en": "stain",
+      "role": "topic",
+      "icon": "stain",
+      "intent_hints": []
+    },
+    {
+      "gloss": "MAAS",
+      "autsl_class_id": 125,
+      "label_tr": "Maaş",
+      "label_en": "salary",
+      "role": "topic",
+      "icon": "salary",
+      "intent_hints": []
+    },
+    {
+      "gloss": "MAKAS",
+      "autsl_class_id": 126,
+      "label_tr": "Makas",
+      "label_en": "scissors",
+      "role": "topic",
+      "icon": "scissors",
+      "intent_hints": []
+    },
+    {
+      "gloss": "MASA",
+      "autsl_class_id": 127,
+      "label_tr": "Masa",
+      "label_en": "tongs",
+      "role": "topic",
+      "icon": "tongs",
+      "intent_hints": []
+    },
+    {
+      "gloss": "MASALLAH",
+      "autsl_class_id": 128,
+      "label_tr": "Maşallah",
+      "label_en": "god preserve",
+      "role": "topic",
+      "icon": "god_preserve",
+      "intent_hints": []
+    },
+    {
+      "gloss": "MELEK",
+      "autsl_class_id": 129,
+      "label_tr": "Melek",
+      "label_en": "angel",
+      "role": "topic",
+      "icon": "angel",
+      "intent_hints": []
+    },
+    {
+      "gloss": "MEMNUN_OLMAK",
+      "autsl_class_id": 130,
+      "label_tr": "Memnun olmak",
+      "label_en": "be pleased",
+      "role": "topic",
+      "icon": "be_pleased",
+      "intent_hints": []
+    },
+    {
+      "gloss": "MENDIL",
+      "autsl_class_id": 131,
+      "label_tr": "Mendil",
+      "label_en": "napkin",
+      "role": "topic",
+      "icon": "napkin",
+      "intent_hints": []
+    },
+    {
+      "gloss": "MERDIVEN",
+      "autsl_class_id": 132,
+      "label_tr": "Merdiven",
+      "label_en": "stairs",
+      "role": "topic",
+      "icon": "stairs",
+      "intent_hints": [
+        "road_damage"
+      ]
+    },
+    {
+      "gloss": "MISAFIR",
+      "autsl_class_id": 133,
+      "label_tr": "Misafir",
+      "label_en": "guest",
+      "role": "topic",
+      "icon": "guest",
+      "intent_hints": []
+    },
+    {
+      "gloss": "MUDUR",
+      "autsl_class_id": 134,
+      "label_tr": "Müdür",
+      "label_en": "manager",
+      "role": "topic",
+      "icon": "manager",
+      "intent_hints": []
+    },
+    {
+      "gloss": "MUSLUK",
+      "autsl_class_id": 135,
+      "label_tr": "Musluk",
+      "label_en": "tap",
+      "role": "topic",
+      "icon": "tap",
+      "intent_hints": [
+        "water_issue"
+      ]
+    },
+    {
+      "gloss": "NASIL",
+      "autsl_class_id": 136,
+      "label_tr": "Nasıl",
+      "label_en": "how",
+      "role": "question",
+      "icon": "how",
+      "intent_hints": []
+    },
+    {
+      "gloss": "NEDEN",
+      "autsl_class_id": 137,
+      "label_tr": "Neden",
+      "label_en": "why",
+      "role": "question",
+      "icon": "why",
+      "intent_hints": []
+    },
+    {
+      "gloss": "NEREDE",
+      "autsl_class_id": 138,
+      "label_tr": "Nerede",
+      "label_en": "where",
+      "role": "question",
+      "icon": "where",
+      "intent_hints": []
+    },
+    {
+      "gloss": "NINE",
+      "autsl_class_id": 139,
+      "label_tr": "Nine",
+      "label_en": "grandmother",
+      "role": "topic",
+      "icon": "grandmother",
+      "intent_hints": []
+    },
+    {
+      "gloss": "OCAK",
+      "autsl_class_id": 140,
+      "label_tr": "Ocak",
+      "label_en": "oven",
+      "role": "topic",
+      "icon": "oven",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ODA",
+      "autsl_class_id": 141,
+      "label_tr": "Oda",
+      "label_en": "room",
+      "role": "topic",
+      "icon": "room",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ODUN",
+      "autsl_class_id": 142,
+      "label_tr": "Odun",
+      "label_en": "wood",
+      "role": "topic",
+      "icon": "wood",
+      "intent_hints": []
+    },
+    {
+      "gloss": "OGRETMEN",
+      "autsl_class_id": 143,
+      "label_tr": "Öğretmen",
+      "label_en": "teacher",
+      "role": "topic",
+      "icon": "teacher",
+      "intent_hints": []
+    },
+    {
+      "gloss": "OKUL",
+      "autsl_class_id": 144,
+      "label_tr": "Okul",
+      "label_en": "school",
+      "role": "place",
+      "icon": "school",
+      "intent_hints": []
+    },
+    {
+      "gloss": "OLIMPIYAT",
+      "autsl_class_id": 145,
+      "label_tr": "Olimpiyat",
+      "label_en": "olympiad",
+      "role": "topic",
+      "icon": "olympiad",
+      "intent_hints": []
+    },
+    {
+      "gloss": "OLMAZ",
+      "autsl_class_id": 146,
+      "label_tr": "Olmaz",
+      "label_en": "nope",
+      "role": "answer",
+      "icon": "nope",
+      "intent_hints": []
+    },
+    {
+      "gloss": "OLUR",
+      "autsl_class_id": 147,
+      "label_tr": "Olur",
+      "label_en": "allright",
+      "role": "answer",
+      "icon": "allright",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ONLAR",
+      "autsl_class_id": 148,
+      "label_tr": "Onlar",
+      "label_en": "they",
+      "role": "topic",
+      "icon": "they",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ORMAN",
+      "autsl_class_id": 149,
+      "label_tr": "Orman",
+      "label_en": "forest",
+      "role": "topic",
+      "icon": "forest",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ORUC",
+      "autsl_class_id": 150,
+      "label_tr": "Oruç",
+      "label_en": "fasting",
+      "role": "topic",
+      "icon": "fasting",
+      "intent_hints": []
+    },
+    {
+      "gloss": "OZUR_DILEMEK",
+      "autsl_class_id": 151,
+      "label_tr": "Özür dilemek",
+      "label_en": "apologize",
+      "role": "topic",
+      "icon": "apologize",
+      "intent_hints": []
+    },
+    {
+      "gloss": "PAMUK",
+      "autsl_class_id": 152,
+      "label_tr": "Pamuk",
+      "label_en": "cotton",
+      "role": "topic",
+      "icon": "cotton",
+      "intent_hints": []
+    },
+    {
+      "gloss": "PANTOLON",
+      "autsl_class_id": 153,
+      "label_tr": "Pantolon",
+      "label_en": "trousers",
+      "role": "topic",
+      "icon": "trousers",
+      "intent_hints": []
+    },
+    {
+      "gloss": "PARA",
+      "autsl_class_id": 154,
+      "label_tr": "Para",
+      "label_en": "money",
+      "role": "topic",
+      "icon": "money",
+      "intent_hints": [
+        "lost_item",
+        "social_support"
+      ]
+    },
+    {
+      "gloss": "PASTIRMA",
+      "autsl_class_id": 155,
+      "label_tr": "Pastırma",
+      "label_en": "pastrami",
+      "role": "topic",
+      "icon": "pastrami",
+      "intent_hints": []
+    },
+    {
+      "gloss": "PATATES",
+      "autsl_class_id": 156,
+      "label_tr": "Patates",
+      "label_en": "potato",
+      "role": "topic",
+      "icon": "potato",
+      "intent_hints": []
+    },
+    {
+      "gloss": "PAZAR",
+      "autsl_class_id": 157,
+      "label_tr": "Pazar",
+      "label_en": "sunday",
+      "role": "time",
+      "icon": "sunday",
+      "intent_hints": []
+    },
+    {
+      "gloss": "PAZARTESI",
+      "autsl_class_id": 158,
+      "label_tr": "Pazartesi",
+      "label_en": "monday",
+      "role": "time",
+      "icon": "monday",
+      "intent_hints": []
+    },
+    {
+      "gloss": "PENCERE",
+      "autsl_class_id": 159,
+      "label_tr": "Pencere",
+      "label_en": "window",
+      "role": "topic",
+      "icon": "window",
+      "intent_hints": []
+    },
+    {
+      "gloss": "PERSEMBE",
+      "autsl_class_id": 160,
+      "label_tr": "Perşembe",
+      "label_en": "thursday",
+      "role": "time",
+      "icon": "thursday",
+      "intent_hints": []
+    },
+    {
+      "gloss": "PIKNIK",
+      "autsl_class_id": 161,
+      "label_tr": "Piknik",
+      "label_en": "picnic",
+      "role": "topic",
+      "icon": "picnic",
+      "intent_hints": []
+    },
+    {
+      "gloss": "POLIS",
+      "autsl_class_id": 162,
+      "label_tr": "Polis",
+      "label_en": "police",
+      "role": "topic",
+      "icon": "police",
+      "intent_hints": [
+        "security_referral"
+      ]
+    },
+    {
+      "gloss": "PSIKOLOJI",
+      "autsl_class_id": 163,
+      "label_tr": "Psikoloji",
+      "label_en": "psychology",
+      "role": "topic",
+      "icon": "psychology",
+      "intent_hints": []
+    },
+    {
+      "gloss": "RICA_ETMEK",
+      "autsl_class_id": 164,
+      "label_tr": "Rica etmek",
+      "label_en": "request",
+      "role": "answer",
+      "icon": "request",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SAAT",
+      "autsl_class_id": 165,
+      "label_tr": "Saat",
+      "label_en": "hour",
+      "role": "time",
+      "icon": "clock",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SABUN",
+      "autsl_class_id": 166,
+      "label_tr": "Sabun",
+      "label_en": "soap",
+      "role": "topic",
+      "icon": "soap",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SALCA",
+      "autsl_class_id": 167,
+      "label_tr": "Salça",
+      "label_en": "sauce",
+      "role": "topic",
+      "icon": "sauce",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SALI",
+      "autsl_class_id": 168,
+      "label_tr": "Salı",
+      "label_en": "tuesday",
+      "role": "time",
+      "icon": "tuesday",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SAMPIYON",
+      "autsl_class_id": 169,
+      "label_tr": "Şampiyon",
+      "label_en": "champion",
+      "role": "topic",
+      "icon": "champion",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SAPKA",
+      "autsl_class_id": 170,
+      "label_tr": "Şapka",
+      "label_en": "hat",
+      "role": "topic",
+      "icon": "hat",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SAVAS",
+      "autsl_class_id": 171,
+      "label_tr": "Savaş",
+      "label_en": "war",
+      "role": "topic",
+      "icon": "war",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SEKER",
+      "autsl_class_id": 172,
+      "label_tr": "Şeker",
+      "label_en": "sugar",
+      "role": "topic",
+      "icon": "sugar",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SELAM",
+      "autsl_class_id": 173,
+      "label_tr": "Selam",
+      "label_en": "hi",
+      "role": "answer",
+      "icon": "hi",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SEMSIYE",
+      "autsl_class_id": 174,
+      "label_tr": "Şemsiye",
+      "label_en": "umbrella",
+      "role": "topic",
+      "icon": "umbrella",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SEN",
+      "autsl_class_id": 175,
+      "label_tr": "Sen",
+      "label_en": "you",
+      "role": "topic",
+      "icon": "you",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SENET",
+      "autsl_class_id": 176,
+      "label_tr": "Senet",
+      "label_en": "bill",
+      "role": "topic",
+      "icon": "bill",
+      "intent_hints": [
+        "payment_tax"
+      ]
+    },
+    {
+      "gloss": "SERBEST",
+      "autsl_class_id": 177,
+      "label_tr": "Serbest",
+      "label_en": "free",
+      "role": "quality",
+      "icon": "free",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SES",
+      "autsl_class_id": 178,
+      "label_tr": "Ses",
+      "label_en": "voice",
+      "role": "topic",
+      "icon": "voice",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SEVMEK",
+      "autsl_class_id": 179,
+      "label_tr": "Sevmek",
+      "label_en": "love",
+      "role": "topic",
+      "icon": "love",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SEYTAN",
+      "autsl_class_id": 180,
+      "label_tr": "Şeytan",
+      "label_en": "evil",
+      "role": "topic",
+      "icon": "evil",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SINIR",
+      "autsl_class_id": 181,
+      "label_tr": "Sinir",
+      "label_en": "border",
+      "role": "topic",
+      "icon": "border",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SIZ",
+      "autsl_class_id": 182,
+      "label_tr": "Siz",
+      "label_en": "you",
+      "role": "topic",
+      "icon": "you",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SOYLEMEK",
+      "autsl_class_id": 183,
+      "label_tr": "Söylemek",
+      "label_en": "say",
+      "role": "topic",
+      "icon": "say",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SOZ",
+      "autsl_class_id": 184,
+      "label_tr": "Söz",
+      "label_en": "promise",
+      "role": "topic",
+      "icon": "promise",
+      "intent_hints": []
+    },
+    {
+      "gloss": "SUT",
+      "autsl_class_id": 185,
+      "label_tr": "Süt",
+      "label_en": "milk",
+      "role": "topic",
+      "icon": "milk",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TAMAM",
+      "autsl_class_id": 186,
+      "label_tr": "Tamam",
+      "label_en": "okay",
+      "role": "answer",
+      "icon": "ok",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TARAK",
+      "autsl_class_id": 187,
+      "label_tr": "Tarak",
+      "label_en": "comb",
+      "role": "topic",
+      "icon": "comb",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TARIH",
+      "autsl_class_id": 188,
+      "label_tr": "Tarih",
+      "label_en": "date",
+      "role": "time",
+      "icon": "date",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TATIL",
+      "autsl_class_id": 189,
+      "label_tr": "Tatil",
+      "label_en": "holiday",
+      "role": "topic",
+      "icon": "holiday",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TATLI",
+      "autsl_class_id": 190,
+      "label_tr": "Tatlı",
+      "label_en": "sweet",
+      "role": "quality",
+      "icon": "sweet",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TAVAN",
+      "autsl_class_id": 191,
+      "label_tr": "Tavan",
+      "label_en": "ceiling",
+      "role": "topic",
+      "icon": "ceiling",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TEHLIKE",
+      "autsl_class_id": 192,
+      "label_tr": "Tehlike",
+      "label_en": "danger",
+      "role": "urgency",
+      "icon": "danger",
+      "intent_hints": [
+        "danger_report"
+      ]
+    },
+    {
+      "gloss": "TELEFON",
+      "autsl_class_id": 193,
+      "label_tr": "Telefon",
+      "label_en": "telephone",
+      "role": "topic",
+      "icon": "phone",
+      "intent_hints": [
+        "lost_item"
+      ]
+    },
+    {
+      "gloss": "TERAZI",
+      "autsl_class_id": 194,
+      "label_tr": "Terazi",
+      "label_en": "scales",
+      "role": "topic",
+      "icon": "scales",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TERZI",
+      "autsl_class_id": 195,
+      "label_tr": "Terzi",
+      "label_en": "tailor",
+      "role": "topic",
+      "icon": "tailor",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TESEKKUR",
+      "autsl_class_id": 196,
+      "label_tr": "Teşekkür",
+      "label_en": "thanks",
+      "role": "answer",
+      "icon": "thanks",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TORNAVIDA",
+      "autsl_class_id": 197,
+      "label_tr": "Tornavida",
+      "label_en": "screwdriver",
+      "role": "topic",
+      "icon": "screwdriver",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TURKIYE",
+      "autsl_class_id": 198,
+      "label_tr": "Türkiye",
+      "label_en": "turkey",
+      "role": "topic",
+      "icon": "turkey",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TURUNCU",
+      "autsl_class_id": 199,
+      "label_tr": "Turuncu",
+      "label_en": "orange",
+      "role": "topic",
+      "icon": "orange",
+      "intent_hints": []
+    },
+    {
+      "gloss": "TUVALET",
+      "autsl_class_id": 200,
+      "label_tr": "Tuvalet",
+      "label_en": "toilet",
+      "role": "topic",
+      "icon": "toilet",
+      "intent_hints": [
+        "water_issue"
+      ]
+    },
+    {
+      "gloss": "UN",
+      "autsl_class_id": 201,
+      "label_tr": "Un",
+      "label_en": "flour",
+      "role": "topic",
+      "icon": "flour",
+      "intent_hints": []
+    },
+    {
+      "gloss": "UZAK",
+      "autsl_class_id": 202,
+      "label_tr": "Uzak",
+      "label_en": "far",
+      "role": "quality",
+      "icon": "far",
+      "intent_hints": []
+    },
+    {
+      "gloss": "UZGUN",
+      "autsl_class_id": 203,
+      "label_tr": "Üzgün",
+      "label_en": "sad",
+      "role": "quality",
+      "icon": "sad",
+      "intent_hints": []
+    },
+    {
+      "gloss": "VAR",
+      "autsl_class_id": 204,
+      "label_tr": "Var",
+      "label_en": "existing",
+      "role": "polarity",
+      "icon": "present",
+      "intent_hints": []
+    },
+    {
+      "gloss": "VERGI",
+      "autsl_class_id": 205,
+      "label_tr": "Vergi",
+      "label_en": "tax",
+      "role": "topic",
+      "icon": "tax",
+      "intent_hints": [
+        "payment_tax"
+      ]
+    },
+    {
+      "gloss": "YAKIN",
+      "autsl_class_id": 206,
+      "label_tr": "Yakın",
+      "label_en": "near",
+      "role": "quality",
+      "icon": "near",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YALNIZ",
+      "autsl_class_id": 207,
+      "label_tr": "Yalnız",
+      "label_en": "alone",
+      "role": "quality",
+      "icon": "alone",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YANLIS",
+      "autsl_class_id": 208,
+      "label_tr": "Yanlış",
+      "label_en": "wrong",
+      "role": "quality",
+      "icon": "wrong",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YAPMAK",
+      "autsl_class_id": 209,
+      "label_tr": "Yapmak",
+      "label_en": "do",
+      "role": "topic",
+      "icon": "do",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YARABANDI",
+      "autsl_class_id": 210,
+      "label_tr": "Yara bandı",
+      "label_en": "band-aid",
+      "role": "topic",
+      "icon": "band_aid",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YARDIM",
+      "autsl_class_id": 211,
+      "label_tr": "Yardım",
+      "label_en": "help",
+      "role": "topic",
+      "icon": "help",
+      "intent_hints": [
+        "social_support"
+      ]
+    },
+    {
+      "gloss": "YARIN",
+      "autsl_class_id": 212,
+      "label_tr": "Yarın",
+      "label_en": "tomorrow",
+      "role": "time",
+      "icon": "calendar_next",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YASAK",
+      "autsl_class_id": 213,
+      "label_tr": "Yasak",
+      "label_en": "forbidden",
+      "role": "polarity",
+      "icon": "forbidden",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YASTIK",
+      "autsl_class_id": 214,
+      "label_tr": "Yastık",
+      "label_en": "pillow",
+      "role": "topic",
+      "icon": "pillow",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YATAK",
+      "autsl_class_id": 215,
+      "label_tr": "Yatak",
+      "label_en": "bed",
+      "role": "topic",
+      "icon": "bed",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YAVAS",
+      "autsl_class_id": 216,
+      "label_tr": "Yavaş",
+      "label_en": "slow",
+      "role": "quality",
+      "icon": "slow",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YEMEK",
+      "autsl_class_id": 217,
+      "label_tr": "Yemek",
+      "label_en": "eat",
+      "role": "topic",
+      "icon": "eat",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YEMEK_PISIRMEK",
+      "autsl_class_id": 218,
+      "label_tr": "Yemek pişirmek",
+      "label_en": "cook",
+      "role": "topic",
+      "icon": "cook",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YILDIZ",
+      "autsl_class_id": 219,
+      "label_tr": "Yıldız",
+      "label_en": "star",
+      "role": "topic",
+      "icon": "star",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YOK",
+      "autsl_class_id": 220,
+      "label_tr": "Yok",
+      "label_en": "absent",
+      "role": "polarity",
+      "icon": "absent",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YOL",
+      "autsl_class_id": 221,
+      "label_tr": "Yol",
+      "label_en": "road",
+      "role": "topic",
+      "icon": "road",
+      "intent_hints": [
+        "road_damage"
+      ]
+    },
+    {
+      "gloss": "YORGUN",
+      "autsl_class_id": 222,
+      "label_tr": "Yorgun",
+      "label_en": "tired",
+      "role": "quality",
+      "icon": "tired",
+      "intent_hints": []
+    },
+    {
+      "gloss": "YUMURTA",
+      "autsl_class_id": 223,
+      "label_tr": "Yumurta",
+      "label_en": "egg",
+      "role": "topic",
+      "icon": "egg",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ZAMAN",
+      "autsl_class_id": 224,
+      "label_tr": "Zaman",
+      "label_en": "time",
+      "role": "time",
+      "icon": "time",
+      "intent_hints": []
+    },
+    {
+      "gloss": "ZOR",
+      "autsl_class_id": 225,
+      "label_tr": "Zor",
+      "label_en": "difficult",
+      "role": "quality",
+      "icon": "difficult",
+      "intent_hints": []
+    }
+  ]
+}

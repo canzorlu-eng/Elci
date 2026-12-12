@@ -43,6 +43,8 @@ class Settings(BaseSettings):
 
     # Local storage (all offline)
     data_dir: Path = Path("data")
+    # SLR vocabulary in data_dir: vocab_ibb.json (49 İBB signs) or vocab_autsl226.json (all AUTSL)
+    vocabulary_file: Annotated[str, Field(pattern=r"^[\w.-]+\.json$")] = "vocab_autsl226.json"
     models_dir: Path = Path("models")
     database_path: Path = Path("data/elci.db")
 
