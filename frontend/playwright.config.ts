@@ -5,6 +5,21 @@ import { defineConfig } from '@playwright/test'
 const API_PORT = 8766
 const WEB_PORT = 5198
 const E2E_DB = 'data/e2e.db' // gitignored (data/*.db); wiped on every run
+// Where the backend can't run natively (e.g. an Intel Mac: no torch/mediapipe wheels), start it
+// elsewhere on a fresh database and point the run at it: E2E_API_URL=http://127.0.0.1:8766 make e2e
+const EXTERNAL_API = process.env.E2E_API_URL
+const API_URL = EXTERNAL_API ?? `http://127.0.0.1:${API_PORT}`
+
+const backend = {
+  command:
+    `rm -f ${E2E_DB} && DATABASE_PATH=${E2E_DB} WHISPER_ENABLED=false OLLAMA_ENABLED=false ` +
+    `HF_HUB_OFFLINE=1 GLOG_minloglevel=2 .venv/bin/uvicorn --factory backend.main:create_app ` +
+    `--host 127.0.0.1 --port ${API_PORT}`,
+  cwd: '..',
+  url: `${API_URL}/api/v1/health`,
+  timeout: 180_000,
+  reuseExistingServer: false,
+}
 
 export default defineConfig({
   testDir: './e2e',
@@ -21,19 +36,10 @@ export default defineConfig({
     launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
   },
   webServer: [
-    {
-      command:
-        `rm -f ${E2E_DB} && DATABASE_PATH=${E2E_DB} WHISPER_ENABLED=false OLLAMA_ENABLED=false ` +
-        `HF_HUB_OFFLINE=1 GLOG_minloglevel=2 .venv/bin/uvicorn --factory backend.main:create_app ` +
-        `--host 127.0.0.1 --port ${API_PORT}`,
-      cwd: '..',
-      url: `http://127.0.0.1:${API_PORT}/api/v1/health`,
-      timeout: 180_000,
-      reuseExistingServer: false,
-    },
+    ...(EXTERNAL_API ? [] : [backend]),
     {
       command: `npx vite --port ${WEB_PORT} --strictPort`,
-      env: { ELCI_API_URL: `http://127.0.0.1:${API_PORT}` },
+      env: { ELCI_API_URL: API_URL },
       url: `http://localhost:${WEB_PORT}/kiosk`,
       timeout: 60_000,
       reuseExistingServer: false,

@@ -340,9 +340,11 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Files:** `frontend/e2e/` (Playwright, using kiosk replay mode): confident, ambiguous → pick #2, and reject flows; full approve lifecycle.
 - Run `make offline-check` (health `offline_ready: true`, no outbound DNS) and the manual checklist in `TEST_PLAN.md` §6, with Wi-Fi off.
 - **Traces:** AC-001, AC-003
+- **Status 2026-12-12: written, not yet run green.** `make e2e` (`frontend/playwright.config.ts`, `frontend/e2e/`): five specs (confident, ambiguous → second of three, reject, live camera loads MediaPipe from `/mediapipe/`, full approve-and-reply lifecycle through the dashboard), each behind a guard that aborts and fails any request leaving the machine and checks every `/sign/recognize` body (AC-003). The specs typecheck and every selector matches the UI; they skip without the gitignored PoET export and replay fixtures. Left: a green `make e2e` run, `make offline-check` and the signed-off `TEST_PLAN.md` §6 checklist on the demo machine.
 
 **Step 5.4 — Latency check**
 - Measure end to end against the NFR (< 1.5s without the LLM). If over: smaller cross-encoder → reranker top-k 10 → 5 → ONNX export for PoET (cut ladder §6).
+- **Status 2026-12-12: written, not yet run.** `make latency-check` (`ml/latency_check.py`, tested in `tests/unit/test_latency_check.py`) posts one replay sign plus a four-sign draft (`use_llm: false`) over HTTP, 2 warm-up + 40 timed runs, and writes p50/p95/max per stage and the verdict to `ml/reports/latency_check.md`. Run it against an API started with `DATABASE_PATH=data/latency.db OLLAMA_ENABLED=false`; left: the report from the demo machine and any cut it calls for.
 
 **✅ Checkpoint `demo-h21` (release candidate):** all tests green, dashboard shows real snapshots, the airplane-mode checklist is signed off.
 
