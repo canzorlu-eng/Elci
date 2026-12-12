@@ -12,19 +12,20 @@ function renderAt(path: string) {
 // Exact strings on purpose: a case-insensitive regex like /işaret/i does NOT
 // match "İşaret", because Turkish dotted İ (U+0130) does not case-fold to "i".
 const KIOSK_HEADING = 'İşaret Dili Masası'
+const STAGE_HEADING = 'Beyaz Masa · İşaret Dili Masası'
 
 describe('app routes', () => {
   it('redirects the root path to the stage screen', async () => {
     renderAt('/')
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Elçi' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: STAGE_HEADING })).toBeInTheDocument()
   })
 
   it.each([
     ['/kiosk', KIOSK_HEADING],
     ['/staff', 'Görevli Ekranı'],
     ['/dashboard', 'Kurumsal Panel'],
-    ['/sahne', 'Beyaz Masa · İşaret Dili Masası'],
+    ['/sahne', STAGE_HEADING],
   ])('renders %s', async (path, heading) => {
     renderAt(path)
 
