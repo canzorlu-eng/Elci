@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 
+import { FingerspellPlayer } from '../fingerspelling/FingerspellPlayer'
 import { Pictogram } from '../pictograms/Pictogram'
 import type { StaffReply } from '../replies/replyApi'
 
@@ -14,7 +15,7 @@ type Props = {
 
 type Feed = { replies: StaffReply[]; isReconnecting: boolean }
 
-/** Staff's answer to the request this kiosk sent: big plain text + pictograms (FR-009). */
+/** Staff's answer to the request this kiosk sent: big plain text, pictograms and TİD fingerspelling (FR-009). */
 export function ReplyPanel({ requestId, listReplies, pollMs, onClose }: Props) {
   const [feed, setFeed] = useState<Feed>({ replies: [], isReconnecting: false })
 
@@ -79,6 +80,10 @@ export function ReplyPanel({ requestId, listReplies, pollMs, onClose }: Props) {
           <p className="text-kiosk-md">Görevlinin yanıtı burada görünecek.</p>
         )}
       </div>
+      {latest && (
+        // Outside the live region: letter-by-letter changes would flood a screen reader.
+        <FingerspellPlayer key={latest.reply_id} sentences={latest.sentences} />
+      )}
       {feed.isReconnecting && (
         <p role="status" className="text-kiosk-sm text-ambiguous">
           Bağlantı bekleniyor…
