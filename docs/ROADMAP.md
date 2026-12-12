@@ -108,10 +108,12 @@ These settle gaps and contradictions found when the docs were reviewed together.
   - Datasets → `data/raw/` (AUTSL from the Hugging Face dataset `aipieces/AUTSL`: label CSVs, then test, val and train shards, about 25 GB, skipping the duplicate 13 GB `AUTSL.zip`; nanelimon complaints from Hugging Face; İBB Çözüm Merkezi stats). The road-issues image dataset isn't publicly reachable and is dropped.
   - Docker base images (`docker compose pull` / `build`)
 - **Done when:** `make fetch-models` is idempotent (a second run downloads nothing), and every path above exists.
+- **Status (2026-12-12):** `scripts/fetch_assets.py` is built and tested (idempotent; zip-path and pickle checks). Fetched: PoET source + weights, MediaPipe web assets, AUTSL labels/test/val (train still downloading). **Not yet fetched:** embeddings, reranker, faster-whisper, Dataset #6, Docker images. Signa isn't needed (Step 1.3 passed).
 
 ### Step 0.4 — PoET Smoke Test
 - Run the PoET reference inference on 5 AUTSL clips and record Top-1 output. Inspect the expected input tensor: keypoint set, order, normalization (this is pre-work for D6).
-- **Done when:** 5/5 clips produce predictions, and the keypoint layout is written down in `ml/reports/poet_input.md` *(new)*.
+- **Done when:** 5/5 clips produce predictions, and the keypoint layout is written down in `ml/reports/poet_gate.md`.
+- **Done 2026-12-12** with `ml/poet_gate.py`, run on all 807 held-out test clips instead of 5. PoET's own `inference()` can't be used: it needs the legacy MediaPipe API (gone in 1.x) and loads the checkpoint with `weights_only=False`. Layout: D17.
 
 ### Step 0.5 — Select the İBB Vocabulary
 - Pick 30–50 AUTSL classes useful for municipal requests (objects, problems, time words, yes/no). **Check that every demo-phrase sign actually exists in AUTSL.** (Done 2026-12-12: `SU` is missing, so the demo phrase changed to `CÜZDAN KİMLİK YOK DÜN`; see D15.)
@@ -122,6 +124,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Files:** `ml/extract_landmarks.py` *(new)*. It uses MediaPipe Holistic in Python (same landmark layout as the JS client) and writes `data/landmarks/{video_id}.npy` plus `signer_id`, class and frame count.
 - Run it on the vocabulary subset first, then the rest if time allows. It must be resumable (skip existing files).
 - **Done when:** the job is running, and a partial output passes a shape check.
+- **Running since 2026-12-12:** `make extract-landmarks` (vocabulary classes, test → val → train), about 1.2 clips/s on 12 workers, 0 failures so far. Each clip is `data/landmarks/{video_id}.npz` with raw x, y, z plus signer, class and frame count. Rerun after the train download finishes to pick up the remaining shards.
 
 ### Step 0.7 — Scaffold the Repo
 - **Files:** `pyproject.toml` (fastapi, pydantic-settings, torch, scikit-learn, chromadb, rank-bm25, sentence-transformers, faster-whisper, aiosqlite, pytest, pytest-cov, ruff, mypy), `uv.lock`, `Makefile` (D8), `docker-compose.yml`, `.env.example` (D9 thresholds, paths, `OLLAMA_ENABLED=false`), `.gitignore` (`.env`, `models/`, `data/raw/`, `data/landmarks/`, `data/*.db`), `backend/main.py` + `backend/config.py` *(new)* + `backend/api/health.py` *(new)*, `frontend/` (Vite + React + TS + Tailwind + Vitest), `tests/{unit,integration,e2e}/`.
@@ -149,11 +152,13 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Files:** `ml/split_signers.py`, `ml/manifests/*.json`.
 - **Tests first:** `tests/unit/test_split_signers.py`: train/val/test signer sets are pairwise disjoint; manifests are deterministic (same seed → same bytes); no augmented IDs appear in any manifest.
 - **Traces:** FR-005, AC-004 · **Commit:** `feat: add signer-independent split manifests`
+- **Done 2026-12-12:** AUTSL's official split is kept and verified signer-disjoint (31 / 6 / 6 signers; 6,094 / 965 / 807 vocabulary clips). Re-splitting would leak PoET's pre-training signers into val/test.
 
 **Step 1.3 — Keypoint layout gate (D6), time-boxed to 60 minutes**
 - Feed browser-equivalent Holistic landmarks (from `data/landmarks/`) through PoET. If the layouts differ, write `backend/services/keypoint_adapter.py` *(new)* with a unit test that checks index mapping and shape.
 - **Fail path:** switch to Signa (TCN+Transformer), record it in `docs/decisions/ADR-0005-*.md`, and continue. The rest of the roadmap doesn't change: only the inside of `slr_poet.py` differs.
 - **Done when:** a real landmark file runs through the full SLR forward pass and gives a sensible Top-5.
+- **Passed 2026-12-12** (`ml/reports/poet_gate.md`): on 807 held-out test clips, Top-1 91.3% over 226 classes (PoET reports 93.3%), vocabulary Top-1 95.9% / Top-3 99.4%; 765 answered `confident` with 98.4% precision, 42 `ambiguous`, 0 `rejected`. No keypoint adapter and no Signa. **Open:** measure out-of-vocabulary signs, because masking logits to the vocabulary before softmax (D10) can make an unknown sign look confident.
 
 **Step 1.4 — Dataset #6 mapping**
 - **Files:** `data/ds6_label_map.json`. Map nanelimon labels and İBB categories into Elçi categories that match `department_routing.json`.
