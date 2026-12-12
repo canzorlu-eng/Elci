@@ -10,6 +10,7 @@ from typing import Any
 
 from fastapi import FastAPI
 
+from backend.api.catalog import router as catalog_router
 from backend.api.errors import install_error_handlers
 from backend.api.health import router as health_router
 from backend.api.requests import router as requests_router
@@ -83,5 +84,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health_router, prefix=resolved.api_prefix)
     app.include_router(sign_router, prefix=resolved.api_prefix)
     app.include_router(requests_router, prefix=resolved.api_prefix)
+    app.include_router(catalog_router, prefix=resolved.api_prefix)
     logger.info("Elçi API created (prefix=%s)", resolved.api_prefix)
     return app

@@ -59,8 +59,9 @@ def _context(rag: Retriever, query: str, category: str) -> RagResult | None:
 
 
 def _stored(common: CommonRequest, routing: Routing, rag: RagResult | None) -> ServiceRequest:
-    hits = rag.hits if rag else ()
-    references = tuple({"parent_id": hit.parent_id, "score": hit.score} for hit in hits)
+    # The whole SOP is kept, so staff reading the request later see what the citizen's
+    # draft was grounded on.
+    references = tuple(hit.model_dump() for hit in rag.hits) if rag else ()
     return ServiceRequest(
         id=new_request_id(),
         created_at=datetime.now(UTC).isoformat(timespec="seconds"),

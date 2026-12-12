@@ -64,7 +64,7 @@ def test_draft_carries_the_routed_sop_and_its_core_rules(client: TestClient) -> 
     assert body["latency_ms"]["rag_ms"] >= 0
     assert body["degraded"] == []
     stored = client.get(f"/api/v1/requests/{body['request_id']}").json()
-    assert stored["rag_references"][0]["parent_id"] == "lost_item_wallet_id_01"
+    assert stored["rag_references"][0] == body["rag_context"][0]  # staff sees the same SOP
 
 
 class _BrokenRag:

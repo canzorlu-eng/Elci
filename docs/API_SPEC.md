@@ -197,6 +197,12 @@ Newest first. `status` defaults to `APPROVED` (one of `DRAFT`, `CITIZEN_CONFIRME
 
 One request, as stored (DATA_MODEL §3 fields).
 
+### `GET /api/v1/catalog/categories`
+
+The staff form's category menu and rules panel: every routed category, sorted, with its `department`, `default_urgency`, and the core-policy `notes` and `mandatory_fields` from `cag_core_policies.json`. The frontend keeps no copy of these files.
+
+A stored request's `rag_references` holds the full SOPs its draft retrieved (the `rag_context` items), so staff review the same procedures the citizen's draft was grounded on.
+
 ## 5. Staff Speech-to-Citizen Visuals (P1)
 
 ### `POST /api/v1/speech/transcribe`
