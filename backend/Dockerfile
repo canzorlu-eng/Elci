@@ -12,7 +12,7 @@ WORKDIR /app
 
 # Dependencies first, for layer caching.
 COPY pyproject.toml uv.lock .python-version ./
-RUN uv sync --frozen --no-dev --no-install-project
+RUN uv sync --frozen --no-default-groups --no-install-project
 
 COPY backend ./backend
 
