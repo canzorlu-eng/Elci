@@ -11,17 +11,20 @@ All recognized TİD sequences are normalized into this canonical structure befor
   "duration": "since_yesterday",
   "description": "Dün cüzdanımı ve kimliğimi kaybettim.",
   "urgency": "medium",
-  "source_glosses": ["CUZDAN", "KIMLIK", "YOK", "DUN"]
+  "source_glosses": ["CUZDAN", "KIMLIK", "YOK", "DUN"],
+  "missing_slots": []
 }
 ```
 
+Built by `backend/services/intent_slot.py` with deterministic rules (ROADMAP Step 3.1). `description` is one plain Turkish sentence (with the demo phrase and no location: `"Dün cüzdan ve kimlik kayboldu."`, `missing_slots: ["location"]`). `duration` is one of `since_yesterday`, `since_a_while`, `for_hours`, `for_minutes`, or `null`; it is never guessed. `missing_slots` lists the intent's required slots that are still empty, for staff to fill.
+
 ## 2. Landmark Payload & Training Tensor Schema
 
-- **Client → Backend REST Payload:** Raw video is never serialized. Each recorded sign clip is an array of frames `T x K x 3` (`x, y, z` normalized coordinates), resampled server-side to `48 x K x 3` (`float32`) via deterministic uniform linear interpolation.
-- **Coordinate Normalization:** Centered at midpoint of left/right shoulders, scaled by Euclidean shoulder distance.
+- **Client → Backend REST Payload:** Raw video is never serialized. Each Push-to-Sign capture is 1–300 frames of MediaPipe Holistic landmarks as normalized `[x, y]` points (`pose` 33, `face` 468–478, each hand 21; a group is empty when not detected), validated by `backend/schemas/sign.py` (API_SPEC §2).
+- **Model input (ROADMAP D17):** PoET's own recipe, reproduced exactly: 94 selected points → 188 features per frame (per-part centring + clip-level scaling, `backend/services/preprocessing.py`), then cut hand-less ends and copy-pad / downsample to 128 frames (`backend/services/sequence.py`).
 - **Training vs. Eval Tensor Pipeline:**
-  - `train`: Signer-independent split -> Spatial + Temporal + Landmark augmentation (horizontal flip OFF) -> Random temporal sampling (preserving start/transition/end) -> Class & Signer balanced batches.
-  - `val` / `test`: Untouched original videos -> Deterministic uniform sampling (16/32/48 frames).
+  - `train`: signer-independent split → landmark augmentation on the selected points (rotation, aspect, jitter, speed, frame drop, crop; **horizontal flip OFF**, `ml/augment_tid.py`) → class- and signer-balanced batches (`ml/samplers.py`).
+  - `val` / `test`: untouched original clips through the same deterministic preprocessing as inference.
 
 ## 3. SQLite Relational Schema (`data/elci.db`)
 
