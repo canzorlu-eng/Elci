@@ -242,6 +242,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 **Step 3.5 — Knowledge base + index build**
 - **Files:** finalize `data/kb/sops.jsonl`; `ml/build_index.py` *(new)*: contextual header `[Birim | Kategori | SLA]` on each child, ChromaDB persistent collection `ibb_municipal_kb`, BM25 corpus pickled to `data/bm25_index.pkl` (only ever loaded from this locally built file); `data/eval/rag_queries.jsonl`.
 - Run `make build-index` in the background.
+- **Done 2026-12-12:** 14 SOPs → 87 contextual chunks (`[Birim | Konu | SLA]` + title / each sentence / each example window), indexed in 1.8 s. **No pickle:** BM25 is rebuilt in memory from `sops.jsonl` at startup (milliseconds), so only the ChromaDB collection is a build artifact; a collection whose chunk ids no longer match the KB is refused as stale. Chroma telemetry is off and the collection has no embedding function, so Chroma never downloads a model. BM25 tokens are 5-letter prefixes of Turkish-lowercased words (cüzdanımı → cüzda). `data/eval/rag_queries.jsonl`: 30 queries (`claude_synthetic_draft`), 15 routed and 15 free-text.
 
 **Step 3.6 — Advanced RAG, layer by layer (each layer with its own test)**
 - **Files:** `backend/services/rag_advanced.py`.
@@ -252,6 +253,15 @@ These settle gaps and contradictions found when the docs were reviewed together.
   5. Query routing + gloss expansion. *Test:* the department filter is applied; `CUZDAN KIMLIK YOK DUN` expands to a clean Turkish query.
 - **Done when:** `rag_ms` < 100ms (p95) on the 30-query set, measured.
 - **Traces:** FR-007 · **Commit:** `feat: add hybrid reranked parent-doc rag with cag`
+- **Done 2026-12-12**, measured on the 30-query set with the real models (CPU):
+
+  | Setting | Recall@3 | MRR@3 | p50 / p95 `rag_ms` |
+  |---|---|---|---|
+  | hybrid + RRF, no rerank | 1.000 | 0.944 | 15 / 16 |
+  | rerank 10 parents | 1.000 | 0.950 | 87 / 142 |
+  | **rerank 3 parents (default)** | **1.000** | **0.967** | **66 / 83** |
+
+  The cross-encoder dominates latency, so `RAG_RERANK_PARENTS=3` keeps p95 under 100 ms. With the reranker off (`RAG_RERANK_ENABLED=false`) it is 16 ms. The query set is small and Claude-written, so these numbers show the pipeline works, not real-world quality. Without the index or models the service answers from BM25 and `/health` reports `rag_hybrid_reranker` not loaded.
 
 **Step 3.7 — Orchestrator**
 - **Files:** `backend/services/orchestrator.py`: `asyncio.gather` over RAG, classifier and router (CPU-bound work through `asyncio.to_thread`); per-stage timings; if one branch fails, return a partial result flagged in the response instead of a 500.

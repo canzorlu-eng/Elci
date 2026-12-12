@@ -78,8 +78,8 @@ train-slr: ## Fine-tune PoET's head on the augmented train split (Step 2.7)
 train-ds6: ## Train the Dataset #6 classifier (Step 3.3)
 	$(call not_yet,Step 3.3)
 
-build-index: ## Build ChromaDB + BM25 knowledge-base index (Step 3.5)
-	$(call not_yet,Step 3.5)
+build-index: ## Build the ChromaDB knowledge-base index (Step 3.5)
+	HF_HUB_OFFLINE=1 $(UV) run --no-sync python -m ml.build_index $(ARGS)
 
 eval: ## Run the evaluation suite (Step 5.1)
 	$(call not_yet,Step 5.1)

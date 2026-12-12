@@ -21,7 +21,6 @@ data/chroma/
 data/*.db
 data/*.db-*
 data/*.db-journal
-data/bm25_index.pkl
 ml/checkpoints/
 
 # Frontend

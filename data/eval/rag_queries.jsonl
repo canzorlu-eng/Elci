@@ -1,0 +1,30 @@
+{"id": "rq_01", "query": "Kayıp eşya. Dün cüzdan ve kimlik kayboldu.", "category": "kayip_esya", "expected_parent_id": "lost_item_wallet_id_01", "source": "claude_synthetic_draft"}
+{"id": "rq_02", "query": "Metroda nüfus cüzdanımı düşürdüm, ne yapmalıyım?", "category": null, "expected_parent_id": "lost_item_wallet_id_01", "source": "claude_synthetic_draft"}
+{"id": "rq_03", "query": "Otobüste içinde banka kartım olan cüzdanı unuttum", "category": null, "expected_parent_id": "lost_item_wallet_id_01", "source": "claude_synthetic_draft"}
+{"id": "rq_04", "query": "Kayıp eşya. Telefon kayboldu.", "category": "kayip_esya", "expected_parent_id": "lost_item_phone_key_01", "source": "claude_synthetic_draft"}
+{"id": "rq_05", "query": "Ev anahtarlarımı tramvayda kaybettim, bulan oldu mu?", "category": null, "expected_parent_id": "lost_item_phone_key_01", "source": "claude_synthetic_draft"}
+{"id": "rq_06", "query": "Su / tesisat sorunu. Dün musluk ile ilgili su sorunu var.", "category": "su_tesisat", "expected_parent_id": "iski_water_outage_01", "source": "claude_synthetic_draft"}
+{"id": "rq_07", "query": "Mahallemde sabahtan beri su akmıyor", "category": null, "expected_parent_id": "iski_water_outage_01", "source": "claude_synthetic_draft"}
+{"id": "rq_08", "query": "İSKİ arıza kaydı açtırmak istiyorum", "category": null, "expected_parent_id": "iski_water_outage_01", "source": "claude_synthetic_draft"}
+{"id": "rq_09", "query": "Isınma sorunu. Kömür ile ilgili ısınma sorunu var.", "category": "isinma", "expected_parent_id": "igdas_heating_01", "source": "claude_synthetic_draft"}
+{"id": "rq_10", "query": "Apartmanda doğalgaz kokusu var", "category": null, "expected_parent_id": "igdas_heating_01", "source": "claude_synthetic_draft"}
+{"id": "rq_11", "query": "Kaloriferler iki gündür yanmıyor, ev çok soğuk", "category": null, "expected_parent_id": "igdas_heating_01", "source": "claude_synthetic_draft"}
+{"id": "rq_12", "query": "Aydınlatma arızası. Işık arızalı. Yer: ev.", "category": "aydinlatma", "expected_parent_id": "street_lighting_01", "source": "claude_synthetic_draft"}
+{"id": "rq_13", "query": "Sokağımızdaki lamba direği geceleri yanmıyor", "category": null, "expected_parent_id": "street_lighting_01", "source": "claude_synthetic_draft"}
+{"id": "rq_14", "query": "Yol / altyapı hasarı. Yol hasarlı.", "category": "yol_altyapi", "expected_parent_id": "road_damage_01", "source": "claude_synthetic_draft"}
+{"id": "rq_15", "query": "Kaldırımda büyük bir çukur açıldı, yayalar düşüyor", "category": null, "expected_parent_id": "road_damage_01", "source": "claude_synthetic_draft"}
+{"id": "rq_16", "query": "Tehlike / kaza bildirimi. Kaza var.", "category": "acil_tehlike", "expected_parent_id": "danger_accident_01", "source": "claude_synthetic_draft"}
+{"id": "rq_17", "query": "Kavşakta araba çarpıştı, yaralı var", "category": null, "expected_parent_id": "danger_accident_01", "source": "claude_synthetic_draft"}
+{"id": "rq_18", "query": "Sokak hayvanı. Saatlerdir sokak hayvanı sorunu var: köpek.", "category": "sokak_hayvani", "expected_parent_id": "stray_animal_01", "source": "claude_synthetic_draft"}
+{"id": "rq_19", "query": "Parkta yaralı bir kedi yatıyor", "category": null, "expected_parent_id": "stray_animal_01", "source": "claude_synthetic_draft"}
+{"id": "rq_20", "query": "Park / ağaç. Ağaç ile ilgili sorun var.", "category": "park_bahce", "expected_parent_id": "park_tree_01", "source": "claude_synthetic_draft"}
+{"id": "rq_21", "query": "Fırtınada ağaç devrildi ve yolu kapattı", "category": null, "expected_parent_id": "park_tree_01", "source": "claude_synthetic_draft"}
+{"id": "rq_22", "query": "Sağlık yönlendirme. Sağlık konusunda yardım istiyorum: hasta.", "category": "saglik_yonlendirme", "expected_parent_id": "health_referral_01", "source": "claude_synthetic_draft"}
+{"id": "rq_23", "query": "Bu gece hangi eczane nöbetçi?", "category": null, "expected_parent_id": "health_referral_01", "source": "claude_synthetic_draft"}
+{"id": "rq_24", "query": "Güvenlik yönlendirme. Güvenlik sorunu var: polis.", "category": "guvenlik_yonlendirme", "expected_parent_id": "security_referral_01", "source": "claude_synthetic_draft"}
+{"id": "rq_25", "query": "Kaldırımı seyyar satıcılar işgal etmiş, zabıta gelsin", "category": null, "expected_parent_id": "security_referral_01", "source": "claude_synthetic_draft"}
+{"id": "rq_26", "query": "Sosyal destek. Sosyal destek istiyorum: kira ve para.", "category": "sosyal_destek", "expected_parent_id": "social_support_01", "source": "claude_synthetic_draft"}
+{"id": "rq_27", "query": "Kışın yakacak yardımı almak istiyorum", "category": null, "expected_parent_id": "social_support_01", "source": "claude_synthetic_draft"}
+{"id": "rq_28", "query": "Vergi / ödeme. Ödeme konusunda yardım istiyorum: vergi.", "category": "vergi_odeme", "expected_parent_id": "tax_payment_01", "source": "claude_synthetic_draft"}
+{"id": "rq_29", "query": "Emlak vergisi borcumu nereden öğrenirim?", "category": null, "expected_parent_id": "tax_payment_01", "source": "claude_synthetic_draft"}
+{"id": "rq_30", "query": "Derdimi anlatamıyorum, tercüman istiyorum", "category": null, "expected_parent_id": "general_contact_01", "source": "claude_synthetic_draft"}

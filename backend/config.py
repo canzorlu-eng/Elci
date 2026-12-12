@@ -31,6 +31,13 @@ class Settings(BaseSettings):
     # vocabulary is below this, however confident the masked answer looks.
     slr_vocab_mass_min: Probability = 0.10
 
+    # Municipal RAG (Roadmap Step 3.6)
+    rag_candidates: Annotated[int, Field(ge=1, le=50)] = 10
+    rag_rerank_parents: Annotated[int, Field(ge=1, le=20)] = 3
+    rag_top_k: Annotated[int, Field(ge=1, le=10)] = 3
+    rag_rrf_k: Annotated[int, Field(ge=1)] = 60
+    rag_rerank_enabled: bool = True
+
     # Local storage (all offline)
     data_dir: Path = Path("data")
     models_dir: Path = Path("models")

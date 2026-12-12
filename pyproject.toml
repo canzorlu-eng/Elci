@@ -11,6 +11,10 @@ dependencies = [
     "pydantic-settings>=2.3",
     "numpy>=1.26,<3",
     "torch>=2.6",
+    "scikit-learn>=1.5",
+    "rank-bm25>=0.2.2",
+    "chromadb>=1.0",
+    "sentence-transformers>=3.0",
 ]
 
 [dependency-groups]
@@ -51,8 +55,8 @@ markers = [
 ]
 
 [[tool.mypy.overrides]]
-# mediapipe ships no type information; everything else stays strict.
-module = ["mediapipe", "mediapipe.*"]
+# mediapipe and rank_bm25 ship no type information; everything else stays strict.
+module = ["mediapipe", "mediapipe.*", "rank_bm25"]
 ignore_missing_imports = true
 
 [tool.coverage.run]
