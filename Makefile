@@ -59,8 +59,8 @@ endef
 fetch-models: ## Download all models, datasets and MediaPipe assets (idempotent; ARGS="--skip-train --with-llm")
 	$(UV) run --no-sync python -m scripts.fetch_assets $(ARGS)
 
-extract-landmarks: ## Extract MediaPipe Holistic landmarks from Dataset #2 (Step 0.6)
-	$(call not_yet,Step 0.6)
+extract-landmarks: ## Extract Holistic landmarks for AUTSL, resumable (ARGS="--split test --limit 40")
+	GLOG_minloglevel=2 $(UV) run --no-sync python -m ml.extract_landmarks $(ARGS)
 
 split: ## Write the locked signer-independent split manifests (ARGS=--all-classes for all 226)
 	$(UV) run --no-sync python -m ml.split_signers $(ARGS)
