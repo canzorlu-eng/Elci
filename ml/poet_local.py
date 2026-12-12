@@ -12,8 +12,11 @@ import types
 from pathlib import Path
 from typing import Any
 
+import torch
+
 POET_SRC = Path("models/poet/src")
 POET_CHECKPOINT = Path("models/poet/AUTSL/AUTSL_PoET.pth")
+POET_FINETUNED = Path("models/poet/finetuned.pt")  # written by ml/train_poet.py
 
 
 def load_poet_module() -> Any:
@@ -50,3 +53,15 @@ def build_model(poet: Any, checkpoint: dict[str, Any]) -> Any:
     )
     model.load_state_dict(checkpoint["model_state_dict"])
     return model.eval()
+
+
+class PoetLogits(torch.nn.Module):
+    """PoET's forward takes a device argument; this is a plain `x → logits` module."""
+
+    def __init__(self, model: Any) -> None:
+        super().__init__()
+        self.model = model
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        logits: torch.Tensor = self.model(x, "cpu")
+        return logits

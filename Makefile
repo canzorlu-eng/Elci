@@ -67,13 +67,13 @@ split: ## Write the locked signer-independent split manifests (ARGS=--all-classe
 	$(UV) run --no-sync python -m ml.split_signers $(ARGS)
 
 export-slr: ## Export PoET to the self-contained archive the backend loads (Step 2.4)
-	GLOG_minloglevel=2 $(UV) run --no-sync python -m ml.export_poet
+	GLOG_minloglevel=2 $(UV) run --no-sync python -m ml.export_poet $(ARGS)
 
 replay-fixtures: ## Write local ?replay= demo fixtures from held-out test clips (Step 2.6)
 	$(UV) run --no-sync python -m ml.replay_fixtures
 
-train-slr: ## Fine-tune PoET on augmented train split (Step 2.7)
-	$(call not_yet,Step 2.7)
+train-slr: ## Fine-tune PoET's head on the augmented train split (Step 2.7)
+	GLOG_minloglevel=2 $(UV) run --no-sync python -m ml.train_poet $(ARGS)
 
 train-ds6: ## Train the Dataset #6 classifier (Step 3.3)
 	$(call not_yet,Step 3.3)
