@@ -1,6 +1,7 @@
 """Integration tests for the request lifecycle API (Roadmap Step 3.8, FR-008, API_SPEC §3–4)."""
 
 from collections.abc import Iterator
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -9,6 +10,7 @@ from fastapi.testclient import TestClient
 
 from backend.config import Settings
 from backend.main import create_app
+from backend.services.router_dept import Suggestion
 
 DEMO = ["CUZDAN", "KIMLIK", "YOK", "DUN"]
 
@@ -70,8 +72,13 @@ class _BrokenRag:
         raise RuntimeError("index corrupted")
 
 
+def _swap(client: TestClient, **parts: Any) -> None:
+    state: Any = client.app.state  # type: ignore[attr-defined]
+    state.orchestrator = replace(state.orchestrator, **parts)
+
+
 def test_failing_rag_still_drafts_a_routed_request(client: TestClient) -> None:
-    client.app.state.rag = _BrokenRag()  # type: ignore[attr-defined]
+    _swap(client, rag=_BrokenRag())
 
     body = _draft(client)
 
@@ -81,11 +88,54 @@ def test_failing_rag_still_drafts_a_routed_request(client: TestClient) -> None:
     assert body["classification"]["department"] == "Kayıp Eşya Bürosu"
 
 
-def test_startup_reports_cag_ready_and_rag_without_models(client: TestClient) -> None:
+def test_startup_reports_cag_ready_and_models_not_loaded(client: TestClient) -> None:
     components = client.get("/api/v1/health").json()["components"]
 
     assert components["cag_cache"] == "ready"
     assert components["rag_hybrid_reranker"] == "not_loaded"
+    assert components["ds6_classifier"] == "not_loaded"
+
+
+class _StubClassifier:
+    def __init__(self, category: str, confidence: float) -> None:
+        self.suggestion = Suggestion(category, confidence)
+        self.texts: list[str] = []
+
+    def suggest(self, text: str) -> Suggestion:
+        self.texts.append(text)
+        return self.suggestion
+
+
+def test_unclear_request_is_routed_by_a_confident_classifier(client: TestClient) -> None:
+    classifier = _StubClassifier("su_tesisat", 0.8)
+    _swap(client, classifier=classifier)
+
+    body = _draft(client, ["EVET"])
+
+    assert body["classification"]["routing_source"] == "classifier"
+    assert body["classification"]["department"] == "İSKİ"
+    assert body["classification"]["confidence"] == pytest.approx(0.8)
+    assert classifier.texts == ["Seçilen işaretler: evet."]
+
+
+def test_unsure_classifier_leaves_an_unclear_request_to_beyaz_masa(client: TestClient) -> None:
+    _swap(client, classifier=_StubClassifier("su_tesisat", 0.3))
+
+    body = _draft(client, ["EVET"])
+
+    assert body["classification"]["routing_source"] == "fallback"
+    assert body["classification"]["department"] == "Beyaz Masa"
+    assert body["classification"]["confidence"] is None
+
+
+def test_known_intent_never_asks_the_classifier(client: TestClient) -> None:
+    classifier = _StubClassifier("su_tesisat", 0.99)
+    _swap(client, classifier=classifier)
+
+    body = _draft(client)
+
+    assert body["classification"]["routing_source"] == "intent"
+    assert classifier.texts == []
 
 
 def test_staff_cannot_approve_before_citizen_confirmation(client: TestClient) -> None:

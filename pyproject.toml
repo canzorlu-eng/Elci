@@ -55,8 +55,8 @@ markers = [
 ]
 
 [[tool.mypy.overrides]]
-# mediapipe and rank_bm25 ship no type information; everything else stays strict.
-module = ["mediapipe", "mediapipe.*", "rank_bm25"]
+# These ship no type information; everything else stays strict.
+module = ["mediapipe", "mediapipe.*", "rank_bm25", "sklearn", "sklearn.*", "joblib"]
 ignore_missing_imports = true
 
 [tool.coverage.run]

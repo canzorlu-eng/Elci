@@ -1,6 +1,7 @@
 """Confirmed glosses → a DRAFT request, its confirmation question and staff context (FR-006–008).
 
-Stages run in order, each timed: intent/slot extraction → table-first routing → RAG + CAG.
+Stages run in order, each timed: intent/slot extraction → table-first routing (the category
+classifier is asked only when no intent was found) → RAG + CAG.
 Routing takes microseconds and the RAG about 70 ms, so running them concurrently would gain
 nothing. If the RAG fails, the draft is still returned, flagged `degraded: ["rag"]`, never
 a 500. The draft is only stored: nothing is final until the citizen confirms and staff
@@ -11,6 +12,7 @@ from __future__ import annotations
 
 import logging
 import time
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Protocol
 
@@ -23,11 +25,11 @@ from backend.schemas.request_api import (
     DraftLatency,
     DraftResponse,
 )
-from backend.services.intent_slot import extract
+from backend.services.intent_slot import OTHER, extract
 from backend.services.municipal_catalog import MunicipalCatalog
 from backend.services.rag_advanced import RagResult, build_query
 from backend.services.request_lifecycle import new_request_id
-from backend.services.router_dept import Routing, route_request
+from backend.services.router_dept import Routing, Suggestion, route_request
 
 logger = logging.getLogger("elci.orchestrator")
 
@@ -37,6 +39,10 @@ PICTOGRAM_ROLES = frozenset({SignRole.TOPIC, SignRole.PLACE, SignRole.TIME, Sign
 
 class Retriever(Protocol):
     def retrieve(self, query: str, category: str | None) -> RagResult: ...
+
+
+class Suggester(Protocol):
+    def suggest(self, text: str) -> Suggestion: ...
 
 
 def _pictograms(glosses: list[str], catalog: MunicipalCatalog) -> list[str]:
@@ -71,33 +77,47 @@ def _stored(common: CommonRequest, routing: Routing, rag: RagResult | None) -> S
     )
 
 
-def draft_request(
-    body: DraftCreate, catalog: MunicipalCatalog, rag: Retriever
-) -> tuple[ServiceRequest, DraftResponse]:
-    started = time.perf_counter()
-    common = extract(body.glosses, catalog, location=body.location)
-    routing = route_request(common.intent, catalog)
-    context = _context(rag, build_query(common, catalog), routing.category)
-    request = _stored(common, routing, context)
-    response = DraftResponse(
-        request_id=request.id,
-        common_schema=common,
-        classification=Classification(
-            category=routing.category,
-            department=routing.department,
-            suggested_urgency=common.urgency,
-            routing_source=routing.source,
-        ),
-        citizen_confirmation=CitizenConfirmation(
-            question_tr=f"{common.description} Doğru mu?",
-            pictograms=_pictograms(body.glosses, catalog),
-        ),
-        rag_context=list(context.hits) if context else [],
-        cag_policy_notes=list(context.notes) if context else [],
-        degraded=[] if context else ["rag"],
-        latency_ms=DraftLatency(
-            orchestrator_ms=round((time.perf_counter() - started) * MS_PER_SECOND, 1),
-            rag_ms=context.rag_ms if context else None,
-        ),
-    )
-    return request, response
+@dataclass(frozen=True)
+class Orchestrator:
+    catalog: MunicipalCatalog
+    rag: Retriever
+    classifier: Suggester | None
+    min_confidence: float
+
+    def _route(self, common: CommonRequest, query: str) -> tuple[Routing, float | None]:
+        asks = common.intent == OTHER and self.classifier is not None
+        suggestion = self.classifier.suggest(query) if asks and self.classifier else None
+        routing = route_request(common.intent, self.catalog, suggestion, self.min_confidence)
+        used = routing.source == "classifier" and suggestion is not None
+        return routing, suggestion.confidence if used and suggestion else None
+
+    def draft(self, body: DraftCreate) -> tuple[ServiceRequest, DraftResponse]:
+        started = time.perf_counter()
+        common = extract(body.glosses, self.catalog, location=body.location)
+        query = build_query(common, self.catalog)
+        routing, confidence = self._route(common, query)
+        context = _context(self.rag, query, routing.category)
+        request = _stored(common, routing, context)
+        response = DraftResponse(
+            request_id=request.id,
+            common_schema=common,
+            classification=Classification(
+                category=routing.category,
+                department=routing.department,
+                suggested_urgency=common.urgency,
+                routing_source=routing.source,
+                confidence=confidence,
+            ),
+            citizen_confirmation=CitizenConfirmation(
+                question_tr=f"{common.description} Doğru mu?",
+                pictograms=_pictograms(body.glosses, self.catalog),
+            ),
+            rag_context=list(context.hits) if context else [],
+            cag_policy_notes=list(context.notes) if context else [],
+            degraded=[] if context else ["rag"],
+            latency_ms=DraftLatency(
+                orchestrator_ms=round((time.perf_counter() - started) * MS_PER_SECOND, 1),
+                rag_ms=context.rag_ms if context else None,
+            ),
+        )
+        return request, response

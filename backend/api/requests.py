@@ -18,7 +18,7 @@ from backend.db.request_repository import (
 from backend.schemas.request import ServiceRequest, StaffEdits, Status
 from backend.schemas.request_api import CitizenAnswer, DraftCreate, DraftResponse, RequestList
 from backend.services.municipal_catalog import MunicipalCatalog
-from backend.services.orchestrator import draft_request
+from backend.services.orchestrator import Orchestrator
 from backend.services.request_lifecycle import LifecycleError, citizen_confirm, staff_approve
 
 router = APIRouter(prefix="/requests", tags=["requests"])
@@ -65,7 +65,8 @@ def _resolve_edits(edits: StaffEdits, catalog: MunicipalCatalog) -> StaffEdits:
 
 @router.post("/draft", status_code=201, response_model=DraftResponse)
 def create_draft(body: DraftCreate, request: Request) -> DraftResponse:
-    stored, response = draft_request(body, _catalog(request), request.app.state.rag)
+    orchestrator: Orchestrator = request.app.state.orchestrator
+    stored, response = orchestrator.draft(body)
     insert_request(_db(request), stored)
     return response
 

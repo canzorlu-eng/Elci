@@ -17,8 +17,10 @@ from backend.api.sign import router as sign_router
 from backend.config import Settings, get_settings
 from backend.db.sqlite import init_db
 from backend.schemas.health import ComponentState
+from backend.services.classifier_ds6 import setup_classifier
 from backend.services.health import initial_components
 from backend.services.municipal_catalog import load_catalog
+from backend.services.orchestrator import Orchestrator
 from backend.services.rag_setup import load_rag
 from backend.services.sign_recognition import RecognitionPolicy, SignRecognizer, SlrPredictor
 from backend.services.slr_poet import ARCHIVE_NAME, load_slr
@@ -41,8 +43,11 @@ def _startup(app: FastAPI) -> None:
     app.state.catalog = catalog
     components["cag_cache"] = ComponentState.READY  # core policies validated with the catalog
     rag = load_rag(settings, catalog)
-    app.state.rag = rag.service
     components["rag_hybrid_reranker"] = rag.state
+    classifier, components["ds6_classifier"] = setup_classifier(settings.models_dir, catalog.routes)
+    app.state.orchestrator = Orchestrator(
+        catalog, rag.service, classifier, settings.ds6_min_confidence
+    )
     signs = {entry.autsl_class_id: entry for entry in catalog.vocabulary}
     policy = RecognitionPolicy.from_settings(settings)
     app.state.recognizer_factory = lambda slr: SignRecognizer(slr, signs, policy)

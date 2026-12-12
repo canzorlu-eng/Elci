@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     rag_rrf_k: Annotated[int, Field(ge=1)] = 60
     rag_rerank_enabled: bool = True
 
+    # Category classifier (Step 3.3): used only for requests no intent was found for
+    ds6_min_confidence: Probability = 0.5
+
     # Local storage (all offline)
     data_dir: Path = Path("data")
     models_dir: Path = Path("models")
