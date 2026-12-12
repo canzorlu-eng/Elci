@@ -214,6 +214,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Fine-tune skipped 2026-12-12 (owner's decision):** the remaining train-landmark extraction (~45 min of CPU) was stopped, so production keeps the pretrained PoET with the vocabulary mask (cut ladder item 5). The code stays, tested, for later: finish with `make extract-landmarks ARGS="--split train"`, then `make train-slr`.
 
 **✅ Checkpoint `demo-h6`:** live webcam (or replay) → prediction on screen, with all three decision states reachable.
+- **Phase 2 done 2026-12-12** (tag `demo-h6`; the OOV floor D19 came right after). Replay fixtures reach all three decision states through the real app, and the backend image serves them. Skipped by decision: the PoET fine-tune (pretrained model + vocabulary mask in production). Carried over: test the live camera in a real browser on the demo laptop, and run the full `make up` with Wi-Fi off (Step 5.3).
 
 ### Phase 3 (Hours 6–12): Municipal Integration (Dataset #6 + Advanced RAG + Approval)
 
