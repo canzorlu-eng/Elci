@@ -14,16 +14,18 @@ Returns service readiness and offline component status.
   "status": "ok",
   "offline_ready": true,
   "components": {
-    "slr_model": "poet_loaded",
-    "ds6_classifier": "loaded",
+    "cag_cache": "ready",
+    "ds6_classifier": "ready",
+    "ollama_qwen35": "disabled",
     "rag_hybrid_reranker": "ready",
-    "cag_cache": "loaded",
+    "slr_model": "ready",
     "sqlite": "ready",
-    "whisper": "ready",
-    "ollama_qwen35": "optional_disabled"
+    "whisper": "ready"
   }
 }
 ```
+
+Each component is `ready`, `not_loaded`, `disabled` or `error`. `offline_ready` needs only the P0 components (`slr_model`, `ds6_classifier`, `rag_hybrid_reranker`, `cag_cache`, `sqlite`); `whisper` and `ollama_qwen35` are reported but never block it. `ollama_qwen35` is `disabled` unless `OLLAMA_ENABLED=true`, and `not_loaded` when Ollama is unreachable or has not pulled `OLLAMA_MODEL`.
 
 ## 2. Sign Recognition (Push-to-Sign)
 
@@ -166,6 +168,7 @@ Converts confirmed glosses into the Common Request Schema, then fans out to Adva
 - `rag_context` is at most `RAG_TOP_K` SOPs (default 3), restricted to the routed category; `score` is the cross-encoder logit (only the order matters), or the RRF score with reranking off.
 - `degraded: ["rag"]` means retrieval failed: the draft is still valid and routed, `rag_context` is empty and `rag_ms` is `null`.
 - `glosses`: 1–20 vocabulary-style ids (`^[A-Z_]+$`); unknown glosses are kept but never invent slots.
+- `use_llm` (default `false`; the kiosk sends `true`): when the server runs the optional local LLM (`OLLAMA_ENABLED=true`, Step 4.5), the rule-based `description` is polished into a more natural sentence, which becomes `question_tr` and the stored `turkish_summary`. The LLM never changes intent, slots, urgency, routing or pictograms, and an unclear (`other`) request never reaches it. The polished sentence is kept only if it still names every sign the rule-based sentence used, adds no number, no capitalised name and no question, and has at most 18 words. Otherwise, or if Ollama is down or slower than `OLLAMA_TIMEOUT_S` (3 s), the rule-based sentence stays and `degraded` contains `"llm"`. `latency_ms.llm_ms` is set whenever the LLM was asked.
 
 ## 4. Human Approval & Request Creation
 
@@ -224,9 +227,10 @@ Multipart form: `request_id` plus `audio`, either `audio/wav` or what the browse
     "source": "speech",
     "transcript": "Bölgenizde arıza var, akşam 6'ya kadar düzelecek.",
     "sentences": ["Bölgenizde arıza var.", "Akşam 6'ya kadar düzelecek."],
-    "pictograms": ["fault", "clock"]
+    "pictograms": ["fault", "clock"],
+    "simplified_by": "rules"
   },
-  "latency_ms": { "stt_ms": 950.0, "simplify_ms": 0.2 }
+  "latency_ms": { "stt_ms": 950.0, "simplify_ms": 0.2, "llm_ms": null }
 }
 ```
 
@@ -237,6 +241,8 @@ A **typed** staff reply, `{"request_id": "req_…", "text": "…"}` (1–500 cha
 ### `GET /api/v1/speech/replies?request_id=req_…`
 
 `{"items": [StaffReply, …]}`, oldest first. The citizen kiosk polls this every 2 s (D11) and shows the newest reply in large text with its pictograms.
+
+**Optional LLM (Step 4.5).** With `OLLAMA_ENABLED=true`, every reply (spoken or typed) is also offered to the local LLM for plainer wording. Its sentences are used only if each has at most 10 words, every number staff said is kept and none is added, every pictogram topic is still mentioned, and the whole is at most 1.5× (+2 words) as long as what staff said. Otherwise the rule-based split above is used. `reply.simplified_by` says which (`"rules"` or `"llm"`), `latency_ms.llm_ms` is the LLM's share, and pictograms always come from the staff's own words.
 
 **Errors:** `REQUEST_NOT_FOUND` (404), `REQUEST_NOT_OPEN` (409; a draft or a rejected request), `UNSUPPORTED_AUDIO` (415), `AUDIO_TOO_LARGE` (413), `INVALID_AUDIO` / `AUDIO_TOO_LONG` / `NO_SPEECH` (422; nothing reaches the citizen), `STT_UNAVAILABLE` (503; the message asks staff to type instead).
 

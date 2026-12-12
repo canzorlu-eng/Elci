@@ -24,13 +24,15 @@ class StaffReply(BaseModel):
     transcript: str
     sentences: list[str]
     pictograms: list[str]
+    simplified_by: Literal["rules", "llm"] = "rules"
 
 
 class ReplyLatency(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     stt_ms: float | None
-    simplify_ms: float
+    simplify_ms: float  # the whole simplification, LLM included
+    llm_ms: float | None = None  # None when the LLM was not asked
 
 
 class ReplyResponse(BaseModel):

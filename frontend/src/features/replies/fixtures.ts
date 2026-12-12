@@ -11,4 +11,5 @@ export const REPLY: StaffReply = {
   transcript: "Bölgenizde arıza var, akşam 6'ya kadar düzelecek.",
   sentences: ['Bölgenizde arıza var.', "Akşam 6'ya kadar düzelecek."],
   pictograms: ['fault', 'clock'],
+  simplified_by: 'rules',
 }

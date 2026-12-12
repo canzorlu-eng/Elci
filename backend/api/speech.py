@@ -2,6 +2,7 @@
 
 A reply belongs to one request (D21): staff answer the request they are looking at, and the
 kiosk that sent it polls `GET /speech/replies?request_id=`. Replies live in memory only.
+With the local LLM loaded (Step 4.5), the wording may be its guarded rewrite.
 """
 
 from __future__ import annotations
@@ -24,8 +25,9 @@ from backend.schemas.speech import (
     StaffReply,
     TextReplyCreate,
 )
+from backend.services.llm_ollama import StructuredLlm
 from backend.services.reply_store import ReplyStore
-from backend.services.simplify import PictogramRule, simplify
+from backend.services.simplify import PictogramRule, rewrite_reply
 from backend.services.stt_whisper import AudioError, Transcriber, decode
 
 router = APIRouter(prefix="/speech", tags=["speech"])
@@ -72,9 +74,11 @@ def _reply(
     request: Request, request_id: str, text: str, source: ReplySource, stt_ms: float | None
 ) -> ReplyResponse:
     rules: tuple[PictogramRule, ...] = request.app.state.reply_rules
+    llm: StructuredLlm | None = request.app.state.llm
     started = time.perf_counter()
-    simple = simplify(text, rules)
+    rewrite = rewrite_reply(text, rules, llm)
     simplify_ms = (time.perf_counter() - started) * 1000
+    simple = rewrite.simplified
     if not simple.sentences:
         raise ApiError(422, "NO_SPEECH", "Konuşma algılanamadı. Lütfen tekrar deneyin.")
     reply = StaffReply(
@@ -85,9 +89,10 @@ def _reply(
         transcript=text,
         sentences=list(simple.sentences),
         pictograms=list(simple.pictograms),
+        simplified_by="llm" if rewrite.used_llm else "rules",
     )
     _store(request).add(reply)
-    latency = ReplyLatency(stt_ms=stt_ms, simplify_ms=simplify_ms)
+    latency = ReplyLatency(stt_ms=stt_ms, simplify_ms=simplify_ms, llm_ms=rewrite.llm_ms)
     return ReplyResponse(reply=reply, latency_ms=latency)
 
 

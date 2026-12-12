@@ -61,7 +61,11 @@ describe('requestApi', () => {
 
     const [url, init] = sent(fetchMock)
     expect(url).toBe('/api/v1/requests/draft')
-    expect(JSON.parse(init.body as string)).toEqual({ session_id: 's1', glosses: ['CUZDAN', 'DUN'] })
+    expect(JSON.parse(init.body as string)).toEqual({
+      session_id: 's1',
+      glosses: ['CUZDAN', 'DUN'],
+      use_llm: true,
+    })
     expect(draft.citizen_confirmation.pictograms).toEqual(['wallet'])
   })
 

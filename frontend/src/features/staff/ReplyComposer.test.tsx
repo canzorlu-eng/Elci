@@ -66,6 +66,16 @@ describe('ReplyComposer', () => {
     expect(screen.getByLabelText('Yazarak yanıtla')).toHaveValue('')
   })
 
+  it('tells staff when the local language model wrote the wording', async () => {
+    const user = userEvent.setup()
+    setup({ sendText: vi.fn(async (): Promise<StaffReply> => ({ ...REPLY, simplified_by: 'llm' })) })
+
+    await user.type(screen.getByLabelText('Yazarak yanıtla'), 'Yarın gelin.')
+    await user.click(screen.getByRole('button', { name: 'Gönder' }))
+
+    expect(await screen.findByText(/Yerel dil modeliyle sadeleştirildi/)).toBeInTheDocument()
+  })
+
   it('cannot send an empty typed reply', () => {
     setup()
 

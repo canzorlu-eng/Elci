@@ -11,6 +11,7 @@ const staffReplySchema = z.object({
   transcript: z.string(),
   sentences: z.array(z.string()).min(1),
   pictograms: z.array(z.string()),
+  simplified_by: z.enum(['rules', 'llm']),
 })
 
 const replyResponseSchema = z.object({ reply: staffReplySchema })

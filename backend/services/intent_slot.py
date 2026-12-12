@@ -10,17 +10,25 @@
 - **Location:** only what the citizen or staff typed. Place signs (EV, OKUL) are described,
   not turned into an address.
 - **Description:** one short, plain Turkish sentence, for the confirmation screen and staff.
+- **Polishing (optional, Step 4.5):** the local LLM may rewrite that sentence more naturally.
+  Its answer is kept only if it still names every sign the template used, adds no number, no
+  capitalised name and no question, and stays short; otherwise the template stays. Intent,
+  slots, urgency and routing never come from the LLM, and an unclear request never reaches it.
 """
 
 from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from backend.schemas.catalog import SignEntry, SignRole, Urgency
 from backend.schemas.request import CommonRequest, Duration
+from backend.services.llm_ollama import LlmOutcome, StructuredLlm
 from backend.services.municipal_catalog import MunicipalCatalog
-from backend.services.text_tr import capitalize_tr, join_tr, lower_tr
+from backend.services.text_tr import capitalize_tr, join_tr, lower_tr, numbers, words
 
 OTHER = "other"
 DURATION_BY_GLOSS: dict[str, Duration] = {
@@ -121,3 +129,73 @@ def extract(
         source_glosses=tuple(glosses),
         missing_slots=tuple(slot for slot in required if filled.get(slot) is None),
     )
+
+
+POLISH_MAX_WORDS = 18
+STEM_CHARS = 4  # "kimlik" → "kiml" still matches "kimliğimi"
+KEPT_ROLES = frozenset({SignRole.TOPIC, SignRole.PLACE, SignRole.TIME, SignRole.URGENCY})
+POLISH_SYSTEM = (
+    "Sen İstanbul Büyükşehir Belediyesi Beyaz Masa'da işitme engelli vatandaşlara yardım eden "
+    "bir asistansın. Vatandaşın işaret dilindeki işaretlerinden ve kural tabanlı taslaktan, "
+    "talebi anlatan TEK, kısa ve doğal bir Türkçe cümle yaz. Vatandaşın ağzından, birinci "
+    'tekil şahısla yaz (örnek: "Dün cüzdanımı ve kimliğimi kaybettim."). Taslaktaki her '
+    "bilgiyi koru. Taslakta olmayan hiçbir şey ekleme: yer, saat, sayı, kişi veya neden "
+    "uydurma. En fazla 15 kelime kullan. Soru sorma."
+)
+
+
+class PolishedSentence(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    sentence: Annotated[str, Field(min_length=1, max_length=200)]
+
+
+def _stem(word: str) -> str:
+    return lower_tr(word)[:STEM_CHARS]
+
+
+def _as_sentence(text: str) -> str:
+    return capitalize_tr(" ".join(text.split()).rstrip(" .!")) + "."
+
+
+def _keeps_meaning(sentence: str, common: CommonRequest, signs: Sequence[SignEntry]) -> bool:
+    draft_words = words(common.description)
+    said = words(sentence)
+    kept = {
+        _stem(s.label_tr)
+        for s in signs
+        if s.role in KEPT_ROLES and any(w.startswith(_stem(s.label_tr)) for w in draft_words)
+    }
+    known = {_stem(w) for w in [*draft_words, *(words(s.label_tr)[0] for s in signs)]}
+    new_names = [
+        w for w in sentence.split()[1:] if w[:1].isupper() and _stem(words(w)[0]) not in known
+    ]
+    return (
+        len(sentence.split()) <= POLISH_MAX_WORDS
+        and "?" not in sentence
+        and all(any(w.startswith(stem) for w in said) for stem in kept)
+        and numbers(sentence) <= numbers(common.description)
+        and not new_names
+    )
+
+
+def _polish_prompt(common: CommonRequest, signs: Sequence[SignEntry], topic: str) -> str:
+    labels = ", ".join(s.label_tr for s in signs)
+    return f"İşaretler: {labels}\nTaslak: {common.description}\nKonu: {topic}"
+
+
+def polish(
+    common: CommonRequest, catalog: MunicipalCatalog, llm: StructuredLlm
+) -> tuple[CommonRequest, LlmOutcome[PolishedSentence] | None]:
+    """A more natural description, or the template's if the LLM fails or strays."""
+    if common.intent == OTHER:
+        return common, None
+    signs = [s for g in common.source_glosses if (s := catalog.sign(g)) is not None]
+    prompt = _polish_prompt(common, signs, catalog.intent(common.intent).label_tr)
+    outcome = llm.generate(POLISH_SYSTEM, prompt, PolishedSentence)
+    if outcome.value is None:
+        return common, outcome
+    sentence = _as_sentence(outcome.value.sentence)
+    if not _keeps_meaning(sentence, common, signs):
+        return common, outcome.rejected()
+    return common.model_copy(update={"description": sentence}), outcome

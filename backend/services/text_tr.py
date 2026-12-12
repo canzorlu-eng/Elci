@@ -14,6 +14,8 @@ from collections.abc import Sequence
 _TO_LOWER = str.maketrans({"İ": "i", "I": "ı"})
 _TO_UPPER = str.maketrans({"i": "İ", "ı": "I"})
 _SPACES = re.compile(r"\s+")
+_NUMBER = re.compile(r"\d+(?:[.,:]\d+)?")
+_LETTERS = re.compile(r"[^\W\d_]+")
 
 
 def lower_tr(text: str) -> str:
@@ -39,3 +41,13 @@ def join_tr(items: Sequence[str]) -> str:
     if len(items) <= 1:
         return "".join(items)
     return f"{', '.join(items[:-1])} ve {items[-1]}"
+
+
+def numbers(text: str) -> frozenset[str]:
+    """Every number as written ("6", "18.30", "2,5"): a rewrite must neither drop nor invent one."""
+    return frozenset(_NUMBER.findall(text))
+
+
+def words(text: str) -> list[str]:
+    """Turkish-lowercased runs of letters: "Kadıköy'de 6" → ["kadıköy", "de"]."""
+    return _LETTERS.findall(lower_tr(text))

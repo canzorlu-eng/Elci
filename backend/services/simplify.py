@@ -4,6 +4,11 @@ Deterministic on purpose: a deaf citizen reads the result, so every sentence mus
 what staff actually said. Sentences are cut at sentence ends and clause commas, and a clause
 longer than `MAX_WORDS` is cut once more before a connector ("ama", "çünkü", …). Pictograms
 come from `data/reply_pictograms.json` keyword rules, in order of first mention.
+
+Optionally (Step 4.5) the local LLM rewrites the reply in plainer words. The rewrite is used
+only if every sentence stays short, every number staff said is kept and none is added, every
+pictogram topic is still there, and it is not much longer than what staff said. Pictograms
+always come from the staff's own words.
 """
 
 from __future__ import annotations
@@ -16,12 +21,21 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from backend.services.text_tr import capitalize_tr, lower_tr
+from backend.services.llm_ollama import StructuredLlm
+from backend.services.text_tr import capitalize_tr, lower_tr, numbers
 
 RULES_FILE = Path("reply_pictograms.json")
 MAX_WORDS = 10
 MAX_PICTOGRAMS = 4
 MIN_PART_WORDS = 3
+MAX_GROWTH = 1.5  # a rewrite may be at most this much longer than what staff said (+2 words)
+REPLY_SYSTEM = (
+    "Sen İstanbul Büyükşehir Belediyesi Beyaz Masa görevlisinin sözlerini işitme engelli bir "
+    "vatandaş için sadeleştiriyorsun; vatandaş Türkçe okurken zorlanabilir. Görevlinin "
+    "söylediğini çok kısa, basit ve günlük Türkçe cümlelere böl. Her cümle en fazla 8 kelime "
+    "olsun. Anlamı değiştirme; bilgi ekleme veya çıkarma. Saatleri, sayıları ve yerleri "
+    "aynen koru. Görevlinin söylemediği hiçbir şeyi yazma."
+)
 CONNECTORS = frozenset({"ama", "fakat", "ancak", "çünkü", "ve", "veya", "yani"})
 
 _SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
@@ -115,16 +129,63 @@ def split_sentences(text: str) -> tuple[str, ...]:
     return tuple(sentence for sentence in (_finish(piece) for piece in pieces) if sentence)
 
 
+def _topics(text: str, rules: tuple[PictogramRule, ...]) -> tuple[str, ...]:
+    """Every pictogram topic mentioned, in order of first mention."""
+    found = (
+        next((rule.icon for rule in rules if rule.matches(word)), None)
+        for word in _WORD.findall(lower_tr(text))
+    )
+    return tuple(dict.fromkeys(icon for icon in found if icon is not None))
+
+
 def pictograms_for(text: str, rules: tuple[PictogramRule, ...]) -> tuple[str, ...]:
-    found: list[str] = []
-    for word in _WORD.findall(lower_tr(text)):
-        icon = next((rule.icon for rule in rules if rule.matches(word)), None)
-        if icon is not None and icon not in found:
-            found = [*found, icon]
-        if len(found) == MAX_PICTOGRAMS:
-            break
-    return tuple(found)
+    return _topics(text, rules)[:MAX_PICTOGRAMS]
 
 
 def simplify(text: str, rules: tuple[PictogramRule, ...]) -> Simplified:
     return Simplified(sentences=split_sentences(text), pictograms=pictograms_for(text, rules))
+
+
+class SimpleSentences(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    sentences: Annotated[
+        list[Annotated[str, Field(min_length=1, max_length=160)]], Field(min_length=1, max_length=6)
+    ]
+
+
+@dataclass(frozen=True)
+class Rewrite:
+    simplified: Simplified
+    used_llm: bool
+    llm_ms: float | None = None
+    error: str | None = None
+
+
+def _faithful(sentences: tuple[str, ...], said: str, rules: tuple[PictogramRule, ...]) -> bool:
+    rewritten = " ".join(sentences)
+    return (
+        bool(sentences)
+        and all(len(sentence.split()) <= MAX_WORDS for sentence in sentences)
+        and numbers(rewritten) == numbers(said)
+        and set(_topics(rewritten, rules)) >= set(_topics(said, rules))
+        and len(rewritten.split()) <= MAX_GROWTH * len(said.split()) + 2
+    )
+
+
+def rewrite_reply(
+    text: str, rules: tuple[PictogramRule, ...], llm: StructuredLlm | None
+) -> Rewrite:
+    """The LLM's plainer wording when it stays faithful; the rule-based split otherwise."""
+    rules_only = simplify(text, rules)
+    if llm is None:
+        return Rewrite(rules_only, used_llm=False)
+    outcome = llm.generate(REPLY_SYSTEM, text, SimpleSentences)
+    if outcome.value is None:
+        return Rewrite(rules_only, used_llm=False, llm_ms=outcome.llm_ms, error=outcome.error)
+    sentences = tuple(s for s in (_finish(raw) for raw in outcome.value.sentences) if s)
+    if not _faithful(sentences, text, rules):
+        rejected = outcome.rejected()
+        return Rewrite(rules_only, used_llm=False, llm_ms=rejected.llm_ms, error=rejected.error)
+    simplified = Simplified(sentences=sentences, pictograms=rules_only.pictograms)
+    return Rewrite(simplified, used_llm=True, llm_ms=outcome.llm_ms)

@@ -22,7 +22,7 @@ class DraftCreate(_Strict):
     session_id: PlainId
     glosses: Annotated[list[GlossId], Field(min_length=1, max_length=MAX_GLOSSES)]
     location: Location | None = None
-    use_llm: bool = False  # P2 (Phase 4); ignored until the local LLM step exists
+    use_llm: bool = False  # P2: polish the sentence with the local LLM if it is loaded
 
 
 class Classification(_Strict):
@@ -42,6 +42,7 @@ class CitizenConfirmation(_Strict):
 class DraftLatency(_Strict):
     orchestrator_ms: Annotated[float, Field(ge=0)]
     rag_ms: Annotated[float, Field(ge=0)] | None = None  # None when the RAG stage failed
+    llm_ms: Annotated[float, Field(ge=0)] | None = None  # None when the LLM was not asked
 
 
 class DraftResponse(_Strict):
@@ -52,7 +53,7 @@ class DraftResponse(_Strict):
     citizen_confirmation: CitizenConfirmation
     rag_context: list[RagHit] = Field(default_factory=list)
     cag_policy_notes: list[str] = Field(default_factory=list)
-    degraded: list[Literal["rag"]] = Field(default_factory=list)  # stages that failed
+    degraded: list[Literal["rag", "llm"]] = Field(default_factory=list)  # stages that failed
     latency_ms: DraftLatency
 
 

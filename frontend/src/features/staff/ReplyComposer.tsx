@@ -155,6 +155,9 @@ export function ReplyComposer({ requestId, summary, actions }: Props) {
       {lastReply && (
         <div className="space-y-3 rounded-lg border-l-8 border-confident bg-paper p-4">
           <p className="text-sm font-bold uppercase tracking-wide text-ink/70">Vatandaşın ekranında:</p>
+          {lastReply.simplified_by === 'llm' && (
+            <p className="text-sm text-ink/70">Yerel dil modeliyle sadeleştirildi; sayılar ve konular denetlendi.</p>
+          )}
           <div className="flex flex-wrap gap-2">
             {lastReply.pictograms.map((name) => (
               <Pictogram key={name} name={name} className="size-10" />

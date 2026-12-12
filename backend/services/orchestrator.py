@@ -4,8 +4,10 @@ Stages run in order, each timed: intent/slot extraction → table-first routing 
 classifier is asked only when no intent was found) → RAG + CAG.
 Routing takes microseconds and the RAG about 70 ms, so running them concurrently would gain
 nothing. If the RAG fails, the draft is still returned, flagged `degraded: ["rag"]`, never
-a 500. The draft is only stored: nothing is final until the citizen confirms and staff
-approves.
+a 500. When the client asks (`use_llm`) and the local LLM is loaded, the sentence is then
+polished (Step 4.5); retrieval and routing always use the rule-based sentence, and a failed or
+rejected polish keeps it, flagged `degraded: ["llm"]`. The draft is only stored: nothing is
+final until the citizen confirms and staff approves.
 """
 
 from __future__ import annotations
@@ -25,7 +27,8 @@ from backend.schemas.request_api import (
     DraftLatency,
     DraftResponse,
 )
-from backend.services.intent_slot import OTHER, extract
+from backend.services.intent_slot import OTHER, PolishedSentence, extract, polish
+from backend.services.llm_ollama import LlmOutcome, StructuredLlm
 from backend.services.municipal_catalog import MunicipalCatalog
 from backend.services.rag_advanced import RagResult, build_query
 from backend.services.request_lifecycle import new_request_id
@@ -84,6 +87,14 @@ class Orchestrator:
     rag: Retriever
     classifier: Suggester | None
     min_confidence: float
+    llm: StructuredLlm | None = None
+
+    def _polish(
+        self, common: CommonRequest, asked: bool
+    ) -> tuple[CommonRequest, LlmOutcome[PolishedSentence] | None]:
+        if not asked or self.llm is None:
+            return common, None
+        return polish(common, self.catalog, self.llm)
 
     def _route(self, common: CommonRequest, query: str) -> tuple[Routing, float | None]:
         asks = common.intent == OTHER and self.classifier is not None
@@ -98,7 +109,9 @@ class Orchestrator:
         query = build_query(common, self.catalog)
         routing, confidence = self._route(common, query)
         context = _context(self.rag, query, routing.category)
+        common, polished = self._polish(common, body.use_llm)
         request = _stored(common, routing, context)
+        failed = [] if context else ["rag"]
         response = DraftResponse(
             request_id=request.id,
             common_schema=common,
@@ -115,10 +128,11 @@ class Orchestrator:
             ),
             rag_context=list(context.hits) if context else [],
             cag_policy_notes=list(context.notes) if context else [],
-            degraded=[] if context else ["rag"],
+            degraded=[*failed, "llm"] if polished and polished.error else failed,
             latency_ms=DraftLatency(
                 orchestrator_ms=round((time.perf_counter() - started) * MS_PER_SECOND, 1),
                 rag_ms=context.rag_ms if context else None,
+                llm_ms=polished.llm_ms if polished else None,
             ),
         )
         return request, response

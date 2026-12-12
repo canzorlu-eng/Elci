@@ -21,6 +21,7 @@ from backend.db.sqlite import init_db
 from backend.schemas.health import ComponentState
 from backend.services.classifier_ds6 import setup_classifier
 from backend.services.health import initial_components
+from backend.services.llm_ollama import setup_llm
 from backend.services.municipal_catalog import load_catalog
 from backend.services.orchestrator import Orchestrator
 from backend.services.rag_setup import load_rag
@@ -50,8 +51,9 @@ def _startup(app: FastAPI) -> None:
     rag = load_rag(settings, catalog)
     components["rag_hybrid_reranker"] = rag.state
     classifier, components["ds6_classifier"] = setup_classifier(settings.models_dir, catalog.routes)
+    app.state.llm, components["ollama_qwen35"] = setup_llm(settings)
     app.state.orchestrator = Orchestrator(
-        catalog, rag.service, classifier, settings.ds6_min_confidence
+        catalog, rag.service, classifier, settings.ds6_min_confidence, app.state.llm
     )
     signs = {entry.autsl_class_id: entry for entry in catalog.vocabulary}
     policy = RecognitionPolicy.from_settings(settings)
@@ -76,7 +78,10 @@ def _startup(app: FastAPI) -> None:
 @asynccontextmanager
 async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     _startup(app)
+    llm = app.state.llm  # close the client this startup opened, whatever replaced it later
     yield
+    if llm is not None:
+        llm.close()
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -87,6 +92,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     state.components = initial_components(ollama_enabled=resolved.ollama_enabled)
     state.recognizer = None
     state.transcriber = None
+    state.llm = None
     state.replies = ReplyStore(
         ttl_s=resolved.speech_reply_ttl_s, max_per_request=resolved.speech_max_replies
     )

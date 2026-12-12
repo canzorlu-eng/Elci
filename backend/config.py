@@ -56,6 +56,9 @@ class Settings(BaseSettings):
     whisper_enabled: bool = True
     ollama_enabled: bool = False
     ollama_url: str = "http://localhost:11434"
+    ollama_model: str = "qwen3.5:4b"
+    ollama_timeout_s: Annotated[float, Field(gt=0, le=30)] = 3.0  # PRD: < 4 s with the LLM on
+    ollama_keep_alive: str = "30m"  # keep the model in RAM between requests
 
     @model_validator(mode="after")
     def _check_threshold_order(self) -> Self:

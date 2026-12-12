@@ -103,8 +103,9 @@ export function post(body: unknown, signal?: AbortSignal): RequestInit {
   return { method: 'POST', body: JSON.stringify(body), signal }
 }
 
+/** `use_llm`: polish the sentence with the local LLM if the server has it on (Step 4.5). */
 export function createDraft(sessionId: string, glosses: string[], signal?: AbortSignal): Promise<Draft> {
-  return call('/requests/draft', draftSchema, post({ session_id: sessionId, glosses }, signal))
+  return call('/requests/draft', draftSchema, post({ session_id: sessionId, glosses, use_llm: true }, signal))
 }
 
 export function answerDraft(requestId: string, confirmed: boolean): Promise<ServiceRequest> {

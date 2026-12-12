@@ -3,11 +3,17 @@
 import io
 import wave
 from collections.abc import Callable
+from typing import TypeVar
 
 import numpy as np
 import pytest
+from pydantic import BaseModel
+
+from backend.services.llm_ollama import LlmOutcome
 
 WavMaker = Callable[..., bytes]
+T = TypeVar("T", bound=BaseModel)
+LLM_MS = 812.5
 
 
 def _wav_bytes(seconds: float, rate: int = 44_100, channels: int = 2) -> bytes:
@@ -27,3 +33,23 @@ def _wav_bytes(seconds: float, rate: int = 44_100, channels: int = 2) -> bytes:
 @pytest.fixture
 def wav() -> WavMaker:
     return _wav_bytes
+
+
+class FakeLlm:
+    """Scripted local LLM: answers `payload` in the requested schema, or fails with `error`."""
+
+    def __init__(self, payload: dict[str, object] | None = None, error: str = "timeout") -> None:
+        self.payload = payload
+        self.error = error
+        self.prompts: list[str] = []
+
+    def generate(self, system: str, prompt: str, schema: type[T]) -> LlmOutcome[T]:
+        self.prompts.append(prompt)
+        if self.payload is None:
+            return LlmOutcome(value=None, llm_ms=LLM_MS, error=self.error)
+        return LlmOutcome(value=schema.model_validate(self.payload), llm_ms=LLM_MS)
+
+
+@pytest.fixture
+def fake_llm() -> type[FakeLlm]:
+    return FakeLlm
