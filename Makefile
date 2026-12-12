@@ -4,7 +4,11 @@ UV        ?= uv
 NPM       ?= npm
 API_URL   ?= http://127.0.0.1:8000/api/v1
 
-.PHONY: help setup up down dev-backend dev-frontend test test-backend test-frontend \
+# Assets the running stack needs; `make up` fetches only the missing ones (no network otherwise).
+RUNTIME_ASSETS ?= poet_source,poet_weights,mediapipe_web,embeddings,reranker,whisper,ds6
+COMPOSE_TOOLS  := docker compose --profile tools run --rm tools
+
+.PHONY: help setup up down assets prepare logs dev-backend dev-frontend test test-backend test-frontend \
         lint format typecheck offline-check e2e \
         fetch-models extract-landmarks split export-slr replay-fixtures \
         train-slr synth-ds6 train-ds6 build-index eval latency-check live-check
@@ -16,8 +20,26 @@ setup: ## Install Python and frontend dependencies
 	$(UV) sync
 	cd frontend && $(NPM) ci
 
-up: ## Build and start the full offline stack (Docker)
-	docker compose up --build -d
+up: assets ## Fetch what is missing, build, prepare models and start the full stack with Qwen
+	docker compose build
+	$(MAKE) --no-print-directory prepare
+	docker compose up -d --wait
+	@$(MAKE) --no-print-directory offline-check
+	@echo "Kiosk: http://localhost:8080/kiosk · Staff: /staff · Dashboard: /dashboard"
+
+assets: ## Download only the missing runtime models (offline-safe once present)
+	@test -d frontend/node_modules/@mediapipe || (cd frontend && $(NPM) ci)
+	python3 -m scripts.fetch_assets --missing-only --only $(RUNTIME_ASSETS)
+
+prepare: ## Train the classifier, build the RAG index, export PoET (in Docker, only when missing)
+	@test -f models/ds6/category.joblib || $(COMPOSE_TOOLS) python -m ml.train_ds6
+	@# Chroma on a fresh Docker Desktop bind mount sometimes fails once with "disk I/O error".
+	@test -f data/chroma/chroma.sqlite3 || $(COMPOSE_TOOLS) python -m ml.build_index \
+		|| (rm -rf data/chroma && $(COMPOSE_TOOLS) python -m ml.build_index)
+	@test -f models/poet/poet_autsl.pt2 || $(COMPOSE_TOOLS) python -m ml.export_poet
+
+logs: ## Follow the stack's logs
+	docker compose logs -f --tail=50
 
 down: ## Stop and remove containers
 	docker compose down
@@ -53,7 +75,7 @@ e2e: ## Playwright flows in installed Chrome: replay signs, approve lifecycle, n
 	cd frontend && $(NPM) run e2e
 
 offline-check: ## Fail unless the running API reports offline_ready
-	@curl -fsS $(API_URL)/health | $(UV) run python -c "import json,sys; h=json.load(sys.stdin); print(json.dumps(h, indent=2)); sys.exit(0 if h['offline_ready'] else 1)"
+	@curl -fsS $(API_URL)/health | python3 -c "import json,sys; h=json.load(sys.stdin); print(json.dumps(h, indent=2)); sys.exit(0 if h['offline_ready'] else 1)"
 
 # ---- ML / data pipeline (implemented step by step, see docs/ROADMAP.md) ----
 define not_yet

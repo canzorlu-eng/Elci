@@ -1,39 +1,86 @@
-# Full offline stack. All ports bind to localhost only.
+# Full offline stack, Qwen included: `make up`. All ports bind to localhost only.
 services:
   backend:
     build:
       context: .
       dockerfile: backend/Dockerfile
+    image: elci-backend:latest
     env_file:
       - path: .env
         required: false
+    environment:
+      # The LLM runs in the `ollama` service. Turn it off with OLLAMA_ENABLED=false in .env
+      # (ROADMAP D22: on a slow CPU every call times out and the rule-based text is used).
+      OLLAMA_ENABLED: ${OLLAMA_ENABLED:-true}
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:4b}
     volumes:
       - ./data:/app/data
       - ./models:/app/models:ro
     ports:
       - "127.0.0.1:8000:8000"
+    depends_on:
+      ollama-model:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
       interval: 10s
       timeout: 3s
+      start_period: 120s # loading PoET, the embedder, the reranker and Whisper takes a while
       retries: 5
 
   frontend:
     build: ./frontend
+    image: elci-frontend:latest
     ports:
       - "127.0.0.1:8080:80"
     depends_on:
       backend:
         condition: service_healthy
 
-  # P2 only: docker compose --profile llm up -d
   ollama:
     image: ollama/ollama:latest
-    profiles: ["llm"]
     volumes:
       - ollama:/root/.ollama
     ports:
       - "127.0.0.1:11434:11434"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # One-shot: pulls the model into the `ollama` volume the first time, then never touches
+  # the network again, so later `make up` runs work in Airplane Mode.
+  ollama-model:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      MODEL: ${OLLAMA_MODEL:-qwen3.5:4b}
+      ENABLED: ${OLLAMA_ENABLED:-true}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - '[ "$$ENABLED" = false ] || ollama show "$$MODEL" >/dev/null 2>&1 || ollama pull "$$MODEL"'
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+  # Offline ML steps in the backend image (Intel Macs have no torch wheels for the host):
+  # `make prepare` trains the category classifier and builds the RAG index when missing.
+  tools:
+    image: elci-backend:latest
+    profiles: ["tools"]
+    working_dir: /app
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      GLOG_minloglevel: "2"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./ml:/app/ml
 
 volumes:
   ollama: {}

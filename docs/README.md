@@ -24,7 +24,7 @@ Elçi is an offline, on-device AI accessibility desk for Istanbul Metropolitan M
 - Python 3.11+ and [`uv`](https://docs.astral.sh/uv/)
 - Node.js 20+
 - Docker & Docker Compose
-- *(Optional for P2)* Ollama with `Qwen3.5-4B` pulled locally
+- Ollama and `Qwen3.5-4B` need no host install: `make up` runs them in Docker
 
 ### Environment Setup
 
@@ -38,7 +38,17 @@ uv sync
 ```bash
 make up        # Build and start the stack: UI on http://localhost:8080, API on :8000
 make down      # Stop and remove containers
+make logs      # Follow the containers' logs
 ```
+
+`make up` is self-contained. On the first run it downloads only what is missing (reranker,
+Whisper, Dataset #6, MediaPipe, PoET; about 1 GB) and pulls `qwen3.5:4b` into the `ollama`
+volume (about 3 GB). It trains the category classifier and builds the RAG index inside the
+backend image, then starts `ollama`, `backend` and `frontend`, and fails unless `/health`
+reports `offline_ready`. Later runs touch no network, so they work in Airplane Mode.
+
+Qwen is on by default in Docker. Set `OLLAMA_ENABLED=false` in `.env` to turn it off (ROADMAP
+D22: on a slow CPU every call times out and the rule-based text is used).
 
 ### Local Development & Evaluation
 

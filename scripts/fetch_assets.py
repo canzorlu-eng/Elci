@@ -7,6 +7,7 @@ before any project dependency is installed.
     make fetch-models                       # everything except the optional LLM
     uv run python -m scripts.fetch_assets --only poet_weights,mediapipe_web
     uv run python -m scripts.fetch_assets --skip-train --with-llm
+    python -m scripts.fetch_assets --missing-only --only reranker,whisper   # what `make up` runs
 """
 
 from __future__ import annotations
@@ -67,6 +68,13 @@ class Asset:
     target: str
     fetch: Callable[[Path, Options], None]
     optional: bool = False
+    # A file (relative to target) whose presence means the asset is complete. With
+    # --missing-only such assets are skipped without touching the network, so `make up`
+    # still works in Airplane Mode once everything has been fetched.
+    sentinel: str | None = None
+
+    def is_present(self, root: Path) -> bool:
+        return self.sentinel is not None and (root / self.target / self.sentinel).exists()
 
 
 # ---- pure helpers (unit tested) -------------------------------------------------------------
@@ -183,21 +191,33 @@ def fetch_ollama(_target: Path, _: Options) -> None:
 
 
 ASSETS: tuple[Asset, ...] = (
-    Asset("poet_source", "models/poet/src", fetch_poet_source),
-    Asset("poet_weights", "models/poet", fetch_poet_weights),
-    Asset("mediapipe_web", "frontend/public/mediapipe", fetch_mediapipe_web),
+    Asset("poet_source", "models/poet/src", fetch_poet_source, sentinel="model.py"),
+    Asset("poet_weights", "models/poet", fetch_poet_weights, sentinel="AUTSL/labels.json"),
+    Asset(
+        "mediapipe_web",
+        "frontend/public/mediapipe",
+        fetch_mediapipe_web,
+        sentinel="holistic_landmarker.task",
+    ),
     Asset(
         "embeddings",
         "models/embeddings",
         _hf_model("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", SAFETENSORS_ONLY),
+        sentinel="model.safetensors",
     ),
     Asset(
         "reranker",
         "models/reranker",
         _hf_model("cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", SAFETENSORS_ONLY),
+        sentinel="model.safetensors",
     ),
-    Asset("whisper", "models/whisper-small", _hf_model("Systran/faster-whisper-small")),
-    Asset("ds6", "data/raw/ds6", fetch_ds6),
+    Asset(
+        "whisper",
+        "models/whisper-small",
+        _hf_model("Systran/faster-whisper-small"),
+        sentinel="model.bin",
+    ),
+    Asset("ds6", "data/raw/ds6", fetch_ds6, sentinel="Comments.csv"),
     Asset("autsl", "data/raw/autsl", fetch_autsl),
     Asset("ollama_qwen", "-", fetch_ollama, optional=True),
 )
@@ -214,12 +234,20 @@ def main() -> int:
     parser.add_argument(
         "--with-llm", action="store_true", help="also pull the optional Ollama model"
     )
+    parser.add_argument(
+        "--missing-only",
+        action="store_true",
+        help="skip assets whose files are already present (no network for those)",
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
     only = set(args.only.split(",")) if args.only else None
     options = Options(skip_train=args.skip_train)
     for asset in select_assets(only, args.with_llm):
+        if args.missing_only and asset.is_present(ROOT):
+            logger.info("==> %s: present, skipping", asset.name)
+            continue
         target = ROOT / asset.target
         if asset.target != "-":
             target.mkdir(parents=True, exist_ok=True)

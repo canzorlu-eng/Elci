@@ -224,3 +224,31 @@ def test_text_models_download_safetensors_only(
     includes = [command[i + 1] for i, arg in enumerate(command) if arg == "--include"]
     assert "model.safetensors" in includes
     assert not any(".bin" in pattern or pattern in {"*", "*.*"} for pattern in includes)
+
+
+def test_missing_only_skips_assets_that_are_present(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fetched: list[str] = []
+
+    def record(target: Path, _o: fetch_assets.Options) -> None:
+        fetched.append(target.name)
+
+    present = fetch_assets.Asset(
+        "reranker", "models/reranker", record, sentinel="model.safetensors"
+    )
+    missing = fetch_assets.Asset("whisper", "models/whisper-small", record, sentinel="model.bin")
+    (tmp_path / "models" / "reranker").mkdir(parents=True)
+    (tmp_path / "models" / "reranker" / "model.safetensors").write_bytes(b"w")
+    monkeypatch.setattr(fetch_assets, "ASSETS", (present, missing))
+    monkeypatch.setattr(fetch_assets, "ROOT", tmp_path)
+    monkeypatch.setattr("sys.argv", ["fetch_assets", "--missing-only"])
+
+    assert fetch_assets.main() == 0
+    assert fetched == ["whisper-small"]
+
+
+def test_runtime_assets_have_a_sentinel() -> None:
+    runtime = {"poet_source", "poet_weights", "mediapipe_web", "embeddings", "reranker", "whisper"}
+
+    assert all(a.sentinel for a in ASSETS if a.name in runtime)
