@@ -157,17 +157,33 @@ Converts confirmed glosses into the Common Request Schema, then fans out to Adva
 
 ## 4. Human Approval & Request Creation
 
+Every draft is stored as `DRAFT` and moves only through two human steps (CLAUDE.md rule 3):
+
+```text
+DRAFT ──citizen confirmed:true──▶ CITIZEN_CONFIRMED ──staff-approve──▶ APPROVED
+  └────citizen confirmed:false──▶ REJECTED
+```
+
+Each transition reads and writes the row in one `BEGIN IMMEDIATE` transaction, so two staff windows cannot both approve, and a refused transition leaves the row unchanged. `request_id` matches `^req_[0-9a-f]{32}$`; anything else is a 422, an unknown id a 404 `REQUEST_NOT_FOUND`.
+
 ### `POST /api/v1/requests/{request_id}/citizen-confirm`
 
-Citizen explicitly confirms (`confirmed: true`) or rejects (`confirmed: false`) the draft.
+Body `{"confirmed": true}` or `{"confirmed": false}`. Returns the updated request. Answering a request that is no longer `DRAFT` → `409 INVALID_TRANSITION`.
 
 ### `POST /api/v1/requests/{request_id}/staff-approve`
 
-Staff reviews, optionally edits `category`, `department`, `urgency`, or `location`, and persists the approved request to SQLite. Fails with `409 Conflict` if `citizen_confirmed` is not `true`.
+Body: any of `category`, `department`, `urgency`, `location` (all optional; an empty body approves the suggestion as is). Returns the `APPROVED` request; `staff_edited` is `true` only if a value actually differs from the suggestion.
 
-### `GET /api/v1/requests`
+- A new `category` must exist in `department_routing.json` (else `422 UNKNOWN_CATEGORY`); its department follows unless `department` is also given.
+- `409 CITIZEN_CONFIRMATION_REQUIRED` while still `DRAFT`; `409 REQUEST_REJECTED` if the citizen said no; `409 ALREADY_APPROVED` on a second approval.
 
-Lists recent approved requests for the Staff Desk view.
+### `GET /api/v1/requests?status=APPROVED&limit=50`
+
+Newest first. `status` defaults to `APPROVED` (one of `DRAFT`, `CITIZEN_CONFIRMED`, `APPROVED`, `REJECTED`; the Staff Desk polls `CITIZEN_CONFIRMED` for its queue); `limit` is 1–200. Returns `{"items": [ServiceRequest, ...]}`.
+
+### `GET /api/v1/requests/{request_id}`
+
+One request, as stored (DATA_MODEL §3 fields).
 
 ## 5. Staff Speech-to-Citizen Visuals (P1)
 
@@ -193,4 +209,4 @@ Standard JSON error envelope for all `4xx`/`5xx` responses:
 }
 ```
 
-Codes used so far: `INVALID_REQUEST` (422; `details.errors` lists each failing field's `loc` and `msg`, never the submitted value), `SLR_NOT_READY` (503; model archive missing or failed to load), `NOT_FOUND` (404), `INTERNAL_ERROR` (500). Messages are Turkish, because the kiosk shows them.
+Codes used so far: `INVALID_REQUEST` (422; `details.errors` lists each failing field's `loc` and `msg`, never the submitted value), `SLR_NOT_READY` (503; model archive missing or failed to load), `NOT_FOUND` (404), `REQUEST_NOT_FOUND` (404), `UNKNOWN_CATEGORY` (422), `CITIZEN_CONFIRMATION_REQUIRED` / `REQUEST_REJECTED` / `ALREADY_APPROVED` / `INVALID_TRANSITION` (409), `INTERNAL_ERROR` (500). Messages are Turkish, because the kiosk shows them.

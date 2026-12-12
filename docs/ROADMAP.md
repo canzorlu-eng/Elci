@@ -237,6 +237,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 **Step 3.4 — Department routing**
 - **Files:** `backend/services/router_dept.py` (deterministic table first, classifier as fallback).
 - **Tests:** every category in `department_routing.json` resolves; `kayip_esya` → `Kayıp Eşya Bürosu`; `su_kesintisi` → `İSKİ`.
+- **Done 2026-12-12:** a known intent always routes through the table and the classifier cannot override it; only `other` asks the classifier, and only a confident (≥ 0.5) suggestion for a known category is used, else Beyaz Masa (`genel`). The water category is `su_tesisat`, not `su_kesintisi`.
 
 **Step 3.5 — Knowledge base + index build**
 - **Files:** finalize `data/kb/sops.jsonl`; `ml/build_index.py` *(new)*: contextual header `[Birim | Kategori | SLA]` on each child, ChromaDB persistent collection `ibb_municipal_kb`, BM25 corpus pickled to `data/bm25_index.pkl` (only ever loaded from this locally built file); `data/eval/rag_queries.jsonl`.
@@ -260,6 +261,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Files:** `backend/api/requests.py` (`draft`, `citizen-confirm`, `staff-approve`, `GET /requests?status=`), repositories for `service_requests`.
 - **Tests first:** state machine. Approving before citizen confirmation → `409` with `CITIZEN_CONFIRMATION_REQUIRED`; a rejected draft can't be approved; a staff edit sets `staff_edited=1`; only `APPROVED` rows appear in the default list.
 - **Traces:** FR-008 · **Commit:** `feat: add request draft, confirm and approve lifecycle`
+- **Done 2026-12-12** (built before 3.2–3.7, while the models downloaded): pure state machine in `backend/services/request_lifecycle.py`; atomic transitions in `backend/db/request_repository.py`; `/requests/draft` currently runs intent extraction + table routing only, and Step 3.7 adds the classifier and RAG branches to the same response. Staff changing `category` moves `department` with it.
 
 **Step 3.9 — Confirmation + Staff Desk UI**
 - **Files:** `frontend/src/features/kiosk/Confirm*` (plain Turkish sentence, pictograms, **EVET, Doğru / HAYIR, Düzelt**), `frontend/src/features/staff/*` (polls `status=CITIZEN_CONFIRMED`; editable category/department/urgency/location; RAG context + CAG notes; **Talebi Kaydet**). Routes: `/kiosk`, `/staff`, `/dashboard`. For the demo, open two windows on one device.

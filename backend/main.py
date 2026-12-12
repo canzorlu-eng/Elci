@@ -12,6 +12,7 @@ from fastapi import FastAPI
 
 from backend.api.errors import install_error_handlers
 from backend.api.health import router as health_router
+from backend.api.requests import router as requests_router
 from backend.api.sign import router as sign_router
 from backend.config import Settings, get_settings
 from backend.db.sqlite import init_db
@@ -36,6 +37,7 @@ def _startup(app: FastAPI) -> None:
         components["sqlite"] = ComponentState.ERROR
 
     catalog = load_catalog(settings.data_dir)
+    app.state.catalog = catalog
     signs = {entry.autsl_class_id: entry for entry in catalog.vocabulary}
     policy = RecognitionPolicy.from_settings(settings)
     app.state.recognizer_factory = lambda slr: SignRecognizer(slr, signs, policy)
@@ -70,5 +72,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_error_handlers(app)
     app.include_router(health_router, prefix=resolved.api_prefix)
     app.include_router(sign_router, prefix=resolved.api_prefix)
+    app.include_router(requests_router, prefix=resolved.api_prefix)
     logger.info("Elçi API created (prefix=%s)", resolved.api_prefix)
     return app
