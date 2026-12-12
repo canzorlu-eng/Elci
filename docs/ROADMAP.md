@@ -138,6 +138,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 
 ### Phase 0 Exit Gate
 - With Wi-Fi **off**: `make up` starts the stack, `GET /api/v1/health` responds, and the frontend loads MediaPipe from `/mediapipe/` (DevTools shows **zero** external requests).
+- **Partial check 2026-12-12:** the backend image (`--no-default-groups`, 2.84 GB) starts with `data/` and `models/` mounted. `/health` reports `slr_model` and `sqlite` ready, and a replay clip is recognized (confident CUZDAN, `slr_ms` 186). Still to do: the full `make up` with Wi-Fi off, plus the frontend container.
 
 ## 4. Phases 1–6 — The 24-Hour Clock
 
@@ -207,6 +208,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Tests first:** `tests/unit/test_augment_tid.py` (x-coordinates are never mirrored; augmentation only reads from the train manifest; output shapes are preserved), `tests/unit/test_samplers.py` (1,000 vs 100 sample classes → roughly equal expected batch share).
 - Launch with `make train-slr` and keep coding. The checkpoint goes to `models/poet/finetuned.pt`. Production loads it only if it beats the pretrained model on the val split.
 - **Traces:** FR-005 · **Commit:** `feat: add train-only tid augmentation and balanced samplers`
+- **Done 2026-12-12 (code):** augmentation runs on `PoetPoints`, the 94 raw points PoET reads (`poet_features` = `points_features(poet_points(clip))`, still exactly equal to PoET). PoET's per-part centring and clip-level scaling cancel translation and uniform scale, so only rotation (±10°), aspect (±10%), jitter, speed (0.8–1.2×), frame drop and crop are used. All of them keep undetected parts at zero. `ml/train_poet.py` trains the head on the vocabulary-masked loss with balanced, signer-weighted sampling and early stopping on val. It writes `models/poet/finetuned.pt` only if it beats the pretrained model on val; `make export-slr ARGS=--finetuned` then builds the archive. `ml/oov_check.py` measures how often out-of-vocabulary signs are answered confident (report: `ml/reports/oov_check.md`).
 
 **✅ Checkpoint `demo-h6`:** live webcam (or replay) → prediction on screen, with all three decision states reachable.
 
