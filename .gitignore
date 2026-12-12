@@ -28,6 +28,7 @@ ml/checkpoints/
 frontend/node_modules/
 frontend/dist/
 frontend/public/mediapipe/
+frontend/public/replay/
 frontend/test-results/
 frontend/playwright-report/
 

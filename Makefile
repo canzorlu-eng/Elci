@@ -6,7 +6,8 @@ API_URL   ?= http://127.0.0.1:8000/api/v1
 
 .PHONY: help setup up down dev-backend dev-frontend test test-backend test-frontend \
         lint format typecheck offline-check \
-        fetch-models extract-landmarks split train-slr train-ds6 build-index eval
+        fetch-models extract-landmarks split export-slr replay-fixtures \
+        train-slr train-ds6 build-index eval
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-18s %s\n", $$1, $$2}'
@@ -64,6 +65,12 @@ extract-landmarks: ## Extract Holistic landmarks for AUTSL, resumable (ARGS="--s
 
 split: ## Write the locked signer-independent split manifests (ARGS=--all-classes for all 226)
 	$(UV) run --no-sync python -m ml.split_signers $(ARGS)
+
+export-slr: ## Export PoET to the self-contained archive the backend loads (Step 2.4)
+	GLOG_minloglevel=2 $(UV) run --no-sync python -m ml.export_poet
+
+replay-fixtures: ## Write local ?replay= demo fixtures from held-out test clips (Step 2.6)
+	$(UV) run --no-sync python -m ml.replay_fixtures
 
 train-slr: ## Fine-tune PoET on augmented train split (Step 2.7)
 	$(call not_yet,Step 2.7)
