@@ -130,7 +130,8 @@ def main() -> int:
         result = slr.predict(load_clip(path)[0])
         decision = decide([p.probability for p in result.ranked], thresholds)
         in_vocab = class_id in vocab
-        signers.add(signer_of(video_id))
+        if not in_vocab:
+            signers.add(signer_of(video_id))
         rows.append(
             Row(
                 decision=Decision(decision).value,
@@ -139,7 +140,10 @@ def main() -> int:
                 correct=in_vocab and result.ranked[0].class_id == class_id,
             )
         )
-    note = f"{len(signers)} test signers; OOV clips are those extracted so far (shard order)"
+    note = (
+        f"OOV clips come from {len(signers)} of the 6 held-out test signers "
+        "(the first ones in shard order); in-vocabulary clips cover all 6"
+    )
     REPORT.write_text(render_report(rows, sweep(rows, MASS_FLOORS), note))
     logger.info("%s", REPORT.read_text())
     return 0

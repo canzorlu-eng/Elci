@@ -160,6 +160,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Fail path:** switch to Signa (TCN+Transformer), record it in `docs/decisions/ADR-0005-*.md`, and continue. The rest of the roadmap doesn't change: only the inside of `slr_poet.py` differs.
 - **Done when:** a real landmark file runs through the full SLR forward pass and gives a sensible Top-5.
 - **Passed 2026-12-12** (`ml/reports/poet_gate.md`): on 807 held-out test clips, Top-1 91.3% over 226 classes (PoET reports 93.3%), vocabulary Top-1 95.9% / Top-3 99.4%; 765 answered `confident` with 98.4% precision, 42 `ambiguous`, 0 `rejected`. No keypoint adapter and no Signa. **Open:** measure out-of-vocabulary signs, because masking logits to the vocabulary before softmax (D10) can make an unknown sign look confident.
+- **OOV measured 2026-12-12** (`ml/reports/oov_check.md`): under the current policy, **33.8%** of 600 out-of-vocabulary test clips are answered `confident` (a wrong sign goes straight to the tray), 62.8% `ambiguous`, 3.3% `rejected`. A floor on `vocab_mass` would catch most of them: at 0.10 it rejects 88.7% of the confident OOV answers and costs 2.5% of in-vocabulary clips (0.9% of correct confident ones). It is **not applied**: changing the reject rule is a policy decision (FR-004). Caveat: the OOV clips come from only 2 of the 6 test signers.
 
 **Step 1.4 — Dataset #6 mapping**
 - **Files:** `data/ds6_label_map.json`. Map nanelimon labels and İBB categories into Elçi categories that match `department_routing.json`.
@@ -209,6 +210,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - Launch with `make train-slr` and keep coding. The checkpoint goes to `models/poet/finetuned.pt`. Production loads it only if it beats the pretrained model on the val split.
 - **Traces:** FR-005 · **Commit:** `feat: add train-only tid augmentation and balanced samplers`
 - **Done 2026-12-12 (code):** augmentation runs on `PoetPoints`, the 94 raw points PoET reads (`poet_features` = `points_features(poet_points(clip))`, still exactly equal to PoET). PoET's per-part centring and clip-level scaling cancel translation and uniform scale, so only rotation (±10°), aspect (±10%), jitter, speed (0.8–1.2×), frame drop and crop are used. All of them keep undetected parts at zero. `ml/train_poet.py` trains the head on the vocabulary-masked loss with balanced, signer-weighted sampling and early stopping on val. It writes `models/poet/finetuned.pt` only if it beats the pretrained model on val; `make export-slr ARGS=--finetuned` then builds the archive. `ml/oov_check.py` measures how often out-of-vocabulary signs are answered confident (report: `ml/reports/oov_check.md`).
+- **Fine-tune skipped 2026-12-12 (owner's decision):** the remaining train-landmark extraction (~45 min of CPU) was stopped, so production keeps the pretrained PoET with the vocabulary mask (cut ladder item 5). The code stays, tested, for later: finish with `make extract-landmarks ARGS="--split train"`, then `make train-slr`.
 
 **✅ Checkpoint `demo-h6`:** live webcam (or replay) → prediction on screen, with all three decision states reachable.
 
