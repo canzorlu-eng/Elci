@@ -5,16 +5,16 @@ test.skip(!HAS_ASSETS, 'needs the PoET export and replay fixtures (make export-s
 const tray = (page: import('@playwright/test').Page) => page.getByRole('list', { name: 'Seçilen işaretler' })
 
 test('a confident sign joins the request without a question', async ({ page }) => {
-  await page.goto('/kiosk?replay=cuzdan')
+  await page.goto('/sahne?replay=cuzdan')
   await page.getByRole('button', { name: 'Başlat' }).click()
 
-  await expect(page.getByText('Anlaşıldı: Cüzdan')).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'Anlaşıldı' })).toContainText('Cüzdan')
   await expect(tray(page)).toContainText('Cüzdan')
   await expect(page.getByRole('heading', { name: 'Hangisini demek istediniz?' })).toHaveCount(0)
 })
 
 test('an ambiguous sign asks for one of three and keeps the second choice', async ({ page }) => {
-  await page.goto('/kiosk?replay=ambiguous')
+  await page.goto('/sahne?replay=ambiguous')
   await page.getByRole('button', { name: 'Başlat' }).click()
 
   const choices = page.getByRole('region', { name: 'Hangisini demek istediniz?' }).getByRole('button')
@@ -27,14 +27,16 @@ test('an ambiguous sign asks for one of three and keeps the second choice', asyn
 })
 
 test('an unclear sign is not guessed: the citizen can retry or ask for help', async ({ page }) => {
-  await page.goto('/kiosk?replay=no_hands')
+  await page.goto('/sahne?replay=no_hands')
+  await page.getByRole('button', { name: 'Bitir düğmesiyle' }).click() // hands-down mode never ends a handless clip
   await page.getByRole('button', { name: 'Başlat' }).click()
+  await page.getByRole('button', { name: 'Bitir', exact: true }).click()
 
   await expect(page.getByRole('alert')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Tercüman çağır' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Tercüman' })).toBeVisible()
   await page.getByRole('button', { name: 'Tekrar dene' }).click()
   await expect(page.getByRole('button', { name: 'Başlat' })).toBeEnabled()
-  await expect(tray(page).getByRole('listitem')).toHaveCount(0)
+  await expect(tray(page)).toHaveText('İşaret yaptıkça kelimeler buraya dizilir.') // nothing was guessed
 })
 
 test('the live camera path loads MediaPipe from this machine, never a CDN', async ({ page }) => {
@@ -42,7 +44,7 @@ test('the live camera path loads MediaPipe from this machine, never a CDN', asyn
   page.on('request', (request) => {
     if (new URL(request.url()).pathname.startsWith('/mediapipe/')) assets.push(request.url())
   })
-  await page.goto('/kiosk') // Chrome's fake camera (playwright.config.ts) stands in for a webcam
+  await page.goto('/sahne') // Chrome's fake camera (playwright.config.ts) stands in for a webcam
 
   await expect(page.getByRole('button', { name: 'Başlat' })).toBeEnabled({ timeout: 45_000 })
   expect(assets.some((url) => url.endsWith('/mediapipe/holistic_landmarker.task'))).toBe(true)
