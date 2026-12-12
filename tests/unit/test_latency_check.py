@@ -7,7 +7,7 @@ import pytest
 
 from ml.latency_check import BUDGET_MS, DRAFT_GLOSSES, Run, measure, render_report
 
-FRAMES = {"cuzdan": [{"pose": []}], "kimlik": [{"pose": []}]}
+FRAMES: dict[str, list[dict[str, object]]] = {"cuzdan": [{"pose": []}], "kimlik": [{"pose": []}]}
 
 
 def _fake_api(seen: list[tuple[str, dict[str, object]]]) -> httpx.Client:
@@ -31,7 +31,11 @@ def test_each_run_recognizes_one_sign_then_drafts_the_request_without_the_llm() 
     assert paths == ["/api/v1/sign/recognize", "/api/v1/requests/draft"] * 4
     recognize, draft = seen[0][1], seen[1][1]
     assert recognize["frames"] == FRAMES["cuzdan"]
-    assert draft == {"session_id": recognize["session_id"], "glosses": list(DRAFT_GLOSSES), "use_llm": False}
+    assert draft == {
+        "session_id": recognize["session_id"],
+        "glosses": list(DRAFT_GLOSSES),
+        "use_llm": False,
+    }
     assert seen[2][1]["frames"] == FRAMES["kimlik"]  # fixtures take turns
     assert {run.slr_ms for run in timed} == {4.0}
     assert all(run.total_ms == run.recognize_ms + run.draft_ms for run in timed)
@@ -40,7 +44,9 @@ def test_each_run_recognizes_one_sign_then_drafts_the_request_without_the_llm() 
 def test_an_api_error_stops_the_check() -> None:
     client = httpx.Client(
         base_url="http://api.test",
-        transport=httpx.MockTransport(lambda _: httpx.Response(503, json={"error_code": "SLR_NOT_READY"})),
+        transport=httpx.MockTransport(
+            lambda _: httpx.Response(503, json={"error_code": "SLR_NOT_READY"})
+        ),
     )
 
     with pytest.raises(httpx.HTTPStatusError):
@@ -48,7 +54,13 @@ def test_an_api_error_stops_the_check() -> None:
 
 
 def _run(total: float) -> Run:
-    return Run(recognize_ms=total * 0.2, draft_ms=total * 0.8, slr_ms=3.0, orchestrator_ms=70.0, rag_ms=60.0)
+    return Run(
+        recognize_ms=total * 0.2,
+        draft_ms=total * 0.8,
+        slr_ms=3.0,
+        orchestrator_ms=70.0,
+        rag_ms=60.0,
+    )
 
 
 def test_report_gives_the_chain_percentiles_and_the_verdict() -> None:

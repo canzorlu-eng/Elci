@@ -7,10 +7,10 @@ API_URL   ?= http://127.0.0.1:8000/api/v1
 .PHONY: help setup up down dev-backend dev-frontend test test-backend test-frontend \
         lint format typecheck offline-check e2e \
         fetch-models extract-landmarks split export-slr replay-fixtures \
-        train-slr synth-ds6 train-ds6 build-index eval
+        train-slr synth-ds6 train-ds6 build-index eval latency-check
 
 help: ## List targets
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-18s %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-18s %s\n", $$1, $$2}'
 
 setup: ## Install Python and frontend dependencies
 	$(UV) sync
@@ -89,3 +89,6 @@ build-index: ## Build the ChromaDB knowledge-base index (Step 3.5)
 
 eval: ## Score SLR, classifiers and RAG; store dashboard snapshots (Step 5.1; ARGS="--only rag")
 	GLOG_minloglevel=2 HF_HUB_OFFLINE=1 $(UV) run --no-sync python -m ml.eval_suite $(ARGS)
+
+latency-check: ## Time sign + draft over HTTP against the 1.5 s NFR; API must run with the LLM off on a throwaway DB (Step 5.4)
+	$(UV) run --no-sync python -m ml.latency_check --api $(API_URL) $(ARGS)

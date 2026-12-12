@@ -6,7 +6,7 @@ recognized (a replay fixture, posted exactly as the kiosk posts it) plus the dra
 four-sign request. Every run writes a DRAFT request, so point the API at a throwaway database:
 
     DATABASE_PATH=data/latency.db OLLAMA_ENABLED=false make dev-backend      # one shell
-    uv run python -m ml.latency_check --api http://127.0.0.1:8000/api/v1    # another
+    make latency-check                                                         # another
 """
 
 from __future__ import annotations
@@ -53,7 +53,9 @@ class Run:
         return self.recognize_ms + self.draft_ms
 
 
-def _post(client: httpx.Client, path: str, body: Mapping[str, object]) -> tuple[dict[str, Any], float]:
+def _post(
+    client: httpx.Client, path: str, body: Mapping[str, object]
+) -> tuple[dict[str, Any], float]:
     start = perf_counter()
     response = client.post(path, json=body)
     response.raise_for_status()
@@ -65,7 +67,12 @@ def time_once(client: httpx.Client, frames: Frames, session_id: str) -> Run:
     sign, recognize_ms = _post(
         client,
         "sign/recognize",
-        {"session_id": session_id, "kiosk_point": KIOSK_POINT, "mediapipe_ms": 0.0, "frames": frames},
+        {
+            "session_id": session_id,
+            "kiosk_point": KIOSK_POINT,
+            "mediapipe_ms": 0.0,
+            "frames": frames,
+        },
     )
     draft, draft_ms = _post(
         client,
@@ -145,12 +152,16 @@ def _machine() -> str:
 def load_frames(replay_dir: Path, names: Sequence[str]) -> dict[str, Frames]:
     missing = [name for name in names if not (replay_dir / f"{name}.json").exists()]
     if missing:
-        raise SystemExit(f"Missing replay fixtures {missing} in {replay_dir}: run `make replay-fixtures`.")
+        raise SystemExit(
+            f"Missing replay fixtures {missing} in {replay_dir}: run `make replay-fixtures`."
+        )
     return {name: json.loads((replay_dir / f"{name}.json").read_text())["frames"] for name in names}
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--api", default="http://127.0.0.1:8000/api/v1")
     parser.add_argument("--runs", type=int, default=DEFAULT_RUNS)
     parser.add_argument("--report", type=Path, default=REPORT)
