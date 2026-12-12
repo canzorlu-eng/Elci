@@ -148,7 +148,7 @@ describe('SahneKiosk', () => {
 
     await signOnce(user)
     expect(await screen.findByRole('heading', { name: 'Hangisini demek istediniz?' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Talebi gönder' })).toBeDisabled()
+    expect(screen.queryByRole('button', { name: 'Talebi gönder' })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: /Kimlik/ }))
 

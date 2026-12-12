@@ -146,7 +146,9 @@ export function SahneKiosk(props: Props) {
 
   const stage: Stage =
     view.kind === 'drafting' || view.kind === 'confirming' ? 2 : view.kind === 'sent' ? (reply ? 4 : 3) : 1
-  useEffect(() => onStage(stage), [onStage, stage])
+  useEffect(() => {
+    onStage(stage)
+  }, [onStage, stage])
 
   const handleCapture = useCallback(
     async ({ frames, mediapipeMs }: Capture) => {
