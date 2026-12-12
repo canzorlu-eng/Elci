@@ -5,7 +5,9 @@ import { describe, expect, it, vi } from 'vitest'
 import type { RequestStatus, ServiceRequest } from '../requests/requestApi'
 import { RequestApiError } from '../requests/requestApi'
 import { StaffDesk, type StaffApi } from './StaffDesk'
+import { REPLY } from '../replies/fixtures'
 import { CATEGORIES, WAITING } from './fixtures'
+import type { ReplyActions } from './ReplyComposer'
 
 const APPROVED: ServiceRequest = { ...WAITING, status: 'APPROVED', staff_approved: true }
 
@@ -29,8 +31,16 @@ function fakeApi(lists: Partial<Record<RequestStatus, ServiceRequest[] | Error>>
   }
 }
 
-function setup(api: StaffApi) {
-  render(<StaffDesk api={api} pollMs={60_000} />)
+function fakeReplies(): ReplyActions {
+  return {
+    startRecording: vi.fn(),
+    sendSpeech: vi.fn(),
+    sendText: vi.fn(async () => REPLY),
+  }
+}
+
+function setup(api: StaffApi, replies: ReplyActions = fakeReplies()) {
+  render(<StaffDesk api={api} replies={replies} pollMs={60_000} />)
   return userEvent.setup()
 }
 
@@ -56,6 +66,20 @@ describe('StaffDesk', () => {
     const saved = await screen.findByRole('list', { name: 'Kaydedilen talepler' })
     expect(within(saved).getByText('Kayıp Eşya Bürosu')).toBeInTheDocument()
     expect(screen.getByText('Onay bekleyen talep yok.')).toBeInTheDocument()
+  })
+
+  it('keeps answering the citizen after saving their request', async () => {
+    const api = fakeApi({ CITIZEN_CONFIRMED: [WAITING] })
+    const replies = fakeReplies()
+    const user = setup(api, replies)
+
+    await user.click(await screen.findByRole('button', { name: 'Talebi Kaydet' }))
+    await screen.findByText('Onay bekleyen talep yok.')
+    await user.type(screen.getByLabelText('Yazarak yanıtla'), 'Yarın gelin.')
+    await user.click(screen.getByRole('button', { name: 'Gönder' }))
+
+    expect(screen.getByText('Talep: Dün cüzdan ve kimlik kayboldu.')).toBeInTheDocument()
+    expect(replies.sendText).toHaveBeenCalledWith(WAITING.id, 'Yarın gelin.')
   })
 
   it('says so when nothing is waiting', async () => {

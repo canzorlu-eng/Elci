@@ -76,12 +76,13 @@ export class RequestApiError extends Error {
   }
 }
 
-async function call<T>(path: string, schema: z.ZodType<T>, init?: RequestInit): Promise<T> {
+/** fetch + envelope errors + zod check; a string body is sent as JSON, FormData as multipart. */
+export async function call<T>(path: string, schema: z.ZodType<T>, init?: RequestInit): Promise<T> {
   let response: Response
   try {
     response = await fetch(`${API}${path}`, {
       ...init,
-      headers: init?.body ? { 'Content-Type': 'application/json' } : undefined,
+      headers: typeof init?.body === 'string' ? { 'Content-Type': 'application/json' } : undefined,
     })
   } catch {
     throw new RequestApiError('Sunucuya ulaşılamadı. Lütfen görevliye haber verin.')
@@ -98,7 +99,7 @@ async function call<T>(path: string, schema: z.ZodType<T>, init?: RequestInit): 
   return parsed.data
 }
 
-function post(body: unknown, signal?: AbortSignal): RequestInit {
+export function post(body: unknown, signal?: AbortSignal): RequestInit {
   return { method: 'POST', body: JSON.stringify(body), signal }
 }
 

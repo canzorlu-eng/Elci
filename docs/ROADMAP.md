@@ -69,6 +69,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 | D18 | **PoET licensing & safety:** the repo has no LICENSE, so its code (pinned commit `dca74c3`) and weights stay in gitignored `models/poet/` and are never committed. Cite the VISAPP'26 paper. Label pickles are checked with `pickletools` and converted to JSON once, so the app never unpickles. Checkpoints load with `torch.load(..., weights_only=True)`. | `README.md` license table |
 | D19 | **Out-of-vocabulary floor:** reject when `vocab_mass` (the model's *unmasked* probability on the 49 vocabulary signs) is below `SLR_VOCAB_MASS_MIN` = 0.10, however confident the masked answer looks. Measured on held-out test clips (`ml/reports/oov_check.md`): without the floor, 33.8% of out-of-vocabulary signs are answered `confident`; at 0.10 the floor catches 88.7% of those (≈3.8% of OOV signs stay confident) and rejects 2.5% of in-vocabulary clips (0.9% of correct confident ones), which the citizen retries. Approved by the owner 2026-12-12. | `CLAUDE.md` rule 4, `API_SPEC.md` §2 |
 | D20 | **Dataset #6 is used for what it is.** `nanelimon/complaint-classification-dataset` holds e-commerce reviews labelled complaint/praise only, with no municipal categories. The same TF-IDF + LinearSVC pipeline is therefore trained twice: on the real Dataset #6 as a complaint-vs-praise model (reported, not served), and on curated Claude-written texts as the municipal **category** classifier, which is only asked when no intent was found and only used at ≥ `DS6_MIN_CONFIDENCE` (0.5). Reports say which data each model learned from. | `PRD.md` FR-007, `ARCHITECTURE.md` §2 |
+| D21 | **Staff replies are addressed to a request, not a session** (amends D11). The stored request carries no `session_id`, and the staff desk only knows requests, so `POST /speech/transcribe` and `POST /speech/replies` take a `request_id` (only `CITIZEN_CONFIRMED` or `APPROVED`), and the kiosk polls `GET /speech/replies?request_id=` for the request it just sent. The 128-bit id is unguessable, and the next citizen at the kiosk never sees an earlier citizen's replies. Replies stay in memory only (TTL `SPEECH_REPLY_TTL_S`). | `API_SPEC.md` §5 |
 
 ### Artifact Registry
 
@@ -300,14 +301,16 @@ These settle gaps and contradictions found when the docs were reviewed together.
 
 **Step 4.2 — Simplifier + pictogram mapper**
 - **Files:** `backend/services/simplify.py` *(new)*: split into sentences of at most ~10 words, map keywords to icons (`arıza` → `wrench`, `saat`/`akşam` → `clock`, `otobüs` → `bus`, …).
-- **Tests:** the reference sentence from PRD Journey 2 → short sentences plus `["wrench", "clock"]`.
+- **Tests:** the reference sentence from PRD Journey 2 → short sentences plus `["fault", "clock"]` (`fault` is the existing wrench pictogram key).
 
 **Step 4.3 — Speech endpoints**
 - **Files:** `backend/api/speech.py`: `POST /speech/transcribe` (multipart, `audio/wav` or `audio/webm`, size and duration caps per D13; stores the reply in memory per D11), `GET /speech/replies?session_id=`.
 - **Traces:** FR-009 · **Commit:** `feat: add offline staff speech transcription and simplification`
+- **Done 2026-12-12 (4.1–4.3).** `faster-whisper` 1.2.1 (`uv add`) loads `models/whisper-small` once at startup with `local_files_only`; `/health` reports `whisper` (optional, never blocks `offline_ready`). Audio is decoded in memory through PyAV (wav, webm/opus, ogg/opus), capped at 6 MB / 30 s, and short silence captions Whisper is known to invent ("Altyazı M.K.") are dropped. `backend/services/simplify.py` + `data/reply_pictograms.json` (26 keyword rules; short stems such as `su` and `ev` match whole words only, so `evet` is never a house). Replies are addressed to a request (D21) and kept in memory. A typed reply (`POST /speech/replies`) takes the same path, as the mic fallback from §6. Checked on the real stack: a webm/opus clip decodes and silence is refused as `NO_SPEECH`. **Not yet checked: real Turkish speech**, because there is no Turkish recording or synthesizer on this machine; record one into the gitignored `tests/fixtures/audio/staff_reply_tr.wav` and the slow test runs it.
 
 **Step 4.4 — Staff mic + citizen reply panel**
 - **Files:** `frontend/src/features/staff/MicButton*`, `frontend/src/features/kiosk/ReplyPanel*` (polling, large text + pictograms).
+- **Done 2026-12-12.** Staff: `ReplyComposer` (in `staff/`, replacing the planned `MicButton`) under the review panel. **Konuş** starts the MediaRecorder, **Bitir ve gönder** (or the 30 s limit) uploads the clip, a typed reply goes through **Gönder**, and staff see exactly what the citizen's screen shows. After **Talebi Kaydet** the composer stays on the saved request; any saved request can be picked to answer again. Kiosk: after **EVET, Doğru**, `ReplyPanel` polls every 2 s and shows the newest reply in large text with pictograms, until the citizen presses **Kapat**. **Not yet looked at in a browser, and the microphone is untested.**
 
 **Step 4.5 — (P2, only if everything above is green) Ollama Qwen3.5-4B**
 - **Files:** `backend/services/llm_ollama.py`: JSON Schema structured output (Pydantic model), 3s timeout, `OLLAMA_ENABLED` flag; used by `intent_slot` (polishing) and `simplify` (reply rewrite).
@@ -380,7 +383,7 @@ Cut from the top, one rung at a time, and re-check the schedule after each cut:
 | FR-006 Glosses → Common Request Schema | 3.1 | `tests/unit/test_intent_slot.py` |
 | FR-007 Classifier + routing + RAG | 3.3–3.7 | `tests/unit/test_rag_advanced.py`, `tests/integration/test_orchestrator.py` |
 | FR-008 No save without both approvals | 3.8 | `tests/unit/test_request_lifecycle.py`, `tests/integration/test_requests_api.py` (409 cases), `tests/integration/test_ac005_request_flow.py` |
-| FR-009 Offline STT + simplification | 4.1–4.3 | `tests/unit/test_simplify.py`, `tests/integration/test_speech.py` |
+| FR-009 Offline STT + simplification | 4.1–4.4 | `tests/unit/test_simplify.py`, `tests/unit/test_stt_whisper.py`, `tests/unit/test_reply_store.py`, `tests/integration/test_speech_api.py`, `frontend/src/features/{kiosk/ReplyPanel,staff/ReplyComposer}.test.tsx` |
 | FR-010 Dashboard metrics | 5.1, 5.2 | `tests/unit/test_eval_metrics.py`, `tests/integration/test_metrics.py` |
 | AC-001 Works in Airplane Mode | 0 exit gate, 5.3 | `make offline-check` + `TEST_PLAN.md` §6 checklist |
 | AC-002 Confident / ambiguous / rejected | 2.3 | `tests/unit/test_confidence_policy.py` |

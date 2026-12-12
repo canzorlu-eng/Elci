@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 import type { CategoryInfo, RequestStatus, ServiceRequest, StaffEdits } from '../requests/requestApi'
 import { RequestApiError } from '../requests/requestApi'
+import { ReplyComposer, type ReplyActions } from './ReplyComposer'
 import { StaffReview } from './StaffReview'
 import { URGENCY_LABELS } from './urgency'
 
@@ -13,6 +14,7 @@ export interface StaffApi {
 
 type Props = {
   api: StaffApi
+  replies: ReplyActions
   pollMs: number
 }
 
@@ -50,11 +52,13 @@ function RequestRow({ request }: { request: ServiceRequest }) {
 }
 
 /** Staff desk: citizen-confirmed requests in, reviewed and saved requests out (FR-008). */
-export function StaffDesk({ api, pollMs }: Props) {
+export function StaffDesk({ api, replies, pollMs }: Props) {
   const [queue, setQueue] = useState<ServiceRequest[]>([])
   const [saved, setSaved] = useState<ServiceRequest[]>([])
   const [categories, setCategories] = useState<CategoryInfo[]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  // Whom staff are answering: the request they opened or, after saving, the one just saved.
+  const [replyId, setReplyId] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
   const [notice, setNotice] = useState<Notice | null>(null)
 
@@ -94,6 +98,12 @@ export function StaffDesk({ api, pollMs }: Props) {
   }, [api, pollMs, refresh])
 
   const selected = queue.find((request) => request.id === selectedId) ?? queue[0]
+  const replyTarget = [...queue, ...saved].find((request) => request.id === replyId) ?? selected
+
+  const handleSelect = (requestId: string) => {
+    setSelectedId(requestId)
+    setReplyId(requestId)
+  }
 
   const handleApprove = async (request: ServiceRequest, edits: StaffEdits) => {
     setIsSaving(true)
@@ -101,6 +111,7 @@ export function StaffDesk({ api, pollMs }: Props) {
       await api.approveRequest(request.id, edits)
       setNotice({ text: `Kaydedildi: ${request.turkish_summary}`, isError: false })
       setSelectedId(null)
+      setReplyId(request.id)
       await refresh()
     } catch (error: unknown) {
       setNotice({ text: errorText(error), isError: true })
@@ -121,7 +132,7 @@ export function StaffDesk({ api, pollMs }: Props) {
                 <button
                   type="button"
                   aria-current={request.id === selected?.id}
-                  onClick={() => setSelectedId(request.id)}
+                  onClick={() => handleSelect(request.id)}
                   className="w-full space-y-1 rounded-lg border-2 border-ink/15 bg-white p-3 text-left hover:border-signal aria-[current=true]:border-signal aria-[current=true]:shadow-[6px_6px_0_var(--color-signal)]"
                 >
                   <RequestRow request={request} />
@@ -134,8 +145,15 @@ export function StaffDesk({ api, pollMs }: Props) {
           <h2 className="text-sm font-bold uppercase tracking-widest">Son kaydedilenler</h2>
           <ul aria-label="Kaydedilen talepler" className="space-y-2">
             {saved.map((request) => (
-              <li key={request.id} className="space-y-1 rounded-lg border-l-8 border-confident bg-white p-3">
-                <RequestRow request={request} />
+              <li key={request.id}>
+                <button
+                  type="button"
+                  aria-current={request.id === replyTarget?.id}
+                  onClick={() => setReplyId(request.id)}
+                  className="w-full space-y-1 rounded-lg border-l-8 border-confident bg-white p-3 text-left hover:bg-confident/10 aria-[current=true]:shadow-[6px_6px_0_var(--color-confident)]"
+                >
+                  <RequestRow request={request} />
+                </button>
               </li>
             ))}
           </ul>
@@ -157,6 +175,14 @@ export function StaffDesk({ api, pollMs }: Props) {
             categories={categories}
             isSaving={isSaving}
             onApprove={(edits) => void handleApprove(selected, edits)}
+          />
+        )}
+        {replyTarget && (
+          <ReplyComposer
+            key={replyTarget.id}
+            requestId={replyTarget.id}
+            summary={replyTarget.turkish_summary}
+            actions={replies}
           />
         )}
       </div>

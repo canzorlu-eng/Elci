@@ -1,12 +1,17 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
+import replyRulesJson from '../../../../data/reply_pictograms.json?raw'
 import vocabularyJson from '../../../../data/vocab_ibb.json?raw'
 import { Pictogram } from './Pictogram'
 import { PICTOGRAMS } from './pictogramMap'
 
 interface VocabularyFile {
   signs: { gloss: string; icon: string }[]
+}
+
+interface ReplyRulesFile {
+  rules: { icon: string }[]
 }
 
 describe('Pictogram', () => {
@@ -16,6 +21,14 @@ describe('Pictogram', () => {
     const missing = vocabulary.signs.filter((sign) => !(sign.icon in PICTOGRAMS))
 
     expect(missing.map((sign) => `${sign.gloss}:${sign.icon}`)).toEqual([])
+  })
+
+  it('has a pictogram for every icon a staff reply can show', () => {
+    const replyRules = JSON.parse(replyRulesJson) as ReplyRulesFile
+
+    const missing = replyRules.rules.filter((rule) => !(rule.icon in PICTOGRAMS))
+
+    expect(missing.map((rule) => rule.icon)).toEqual([])
   })
 
   it('is announced as an image with its Turkish label', () => {

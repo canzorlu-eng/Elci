@@ -57,7 +57,7 @@ describe('SubmitRequest', () => {
     await user.click(await screen.findByRole('button', { name: 'EVET, Doğru' }))
 
     expect(actions.answerDraft).toHaveBeenCalledWith(DRAFT.request_id, true)
-    expect(onSent).toHaveBeenCalledOnce()
+    expect(onSent).toHaveBeenCalledExactlyOnceWith(DRAFT.request_id)
     expect(await screen.findByRole('status')).toHaveTextContent('Talebiniz görevliye iletildi')
   })
 

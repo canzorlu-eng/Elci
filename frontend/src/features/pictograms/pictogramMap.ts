@@ -2,6 +2,7 @@ import {
   Ban,
   Banknote,
   Bridge,
+  Bus,
   CalendarMinus,
   CalendarPlus,
   CarFront,
@@ -53,8 +54,9 @@ import {
 } from 'lucide-react'
 
 /**
- * Pictogram keys shared with the backend (`icon` in data/vocab_ibb.json, `pictograms` in API
- * replies). Lucide (ISC) is bundled at build time, so nothing is fetched at runtime (AC-001).
+ * Pictogram keys shared with the backend: `icon` in data/vocab_ibb.json, `rules[].icon` in
+ * data/reply_pictograms.json, and `pictograms` in API replies. Lucide (ISC) is bundled at build
+ * time, so nothing is fetched at runtime (AC-001).
  */
 export const PICTOGRAMS: Readonly<Record<string, LucideIcon>> = {
   absent: CircleSlash,
@@ -63,6 +65,7 @@ export const PICTOGRAMS: Readonly<Record<string, LucideIcon>> = {
   bad: ThumbsDown,
   bill: Receipt,
   bridge: Bridge,
+  bus: Bus,
   calendar_next: CalendarPlus,
   calendar_past: CalendarMinus,
   clock: Clock,

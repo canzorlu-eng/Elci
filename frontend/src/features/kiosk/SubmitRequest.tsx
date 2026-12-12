@@ -13,7 +13,7 @@ type Props = {
   glosses: string[]
   sessionId: string
   actions: RequestActions
-  onSent: () => void
+  onSent: (requestId: string) => void
 }
 
 type Step =
@@ -51,7 +51,7 @@ export function SubmitRequest({ glosses, sessionId, actions, onSent }: Props) {
     try {
       await actions.answerDraft(draft.request_id, confirmed)
       if (confirmed) {
-        onSent()
+        onSent(draft.request_id)
       }
       const text = confirmed ? MESSAGES.sent : MESSAGES.correct
       setStep({ kind: 'idle', notice: { text, isError: false } })

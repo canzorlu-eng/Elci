@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useSearchParams } from 'react-router'
 
+import { listReplies } from '../replies/replyApi'
 import { answerDraft, createDraft } from '../requests/requestApi'
 import { KioskScreen } from './KioskScreen'
 import { recognizeSign } from './signApi'
@@ -43,6 +44,7 @@ export function KioskPage() {
         sourceError={error}
         recognize={recognizeSign}
         requests={REQUESTS}
+        listReplies={listReplies}
         kioskPoint={KIOSK_POINT}
         preview={preview}
       />

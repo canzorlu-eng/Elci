@@ -2,6 +2,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { REPLY, REQUEST } from '../replies/fixtures'
 import type { CaptureSource, CapturedFrame } from './captureSource'
 import { KioskScreen } from './KioskScreen'
 import type { LandmarkFrame, RecognizeRequest, RecognizeResponse } from './signApi'
@@ -59,9 +60,25 @@ function setup(response: RecognizeResponse | Error, source: CaptureSource | null
     }
     return response
   })
-  const requests = { createDraft: vi.fn(), answerDraft: vi.fn() }
-  render(<KioskScreen source={source} recognize={recognize} requests={requests} kioskPoint="pilot_1" />)
-  return { recognize, user: userEvent.setup() }
+  const requests = {
+    createDraft: vi.fn(async () => ({
+      request_id: REQUEST,
+      status: 'DRAFT' as const,
+      citizen_confirmation: { question_tr: 'Yok. Doğru mu?', pictograms: [] },
+    })),
+    answerDraft: vi.fn(),
+  }
+  const listReplies = vi.fn(async () => [REPLY])
+  render(
+    <KioskScreen
+      source={source}
+      recognize={recognize}
+      requests={requests}
+      listReplies={listReplies}
+      kioskPoint="pilot_1"
+    />,
+  )
+  return { recognize, listReplies, user: userEvent.setup() }
 }
 
 function tray(): HTMLElement {
@@ -106,6 +123,20 @@ describe('KioskScreen', () => {
 
     expect(await screen.findByText('Anlaşıldı: Yok')).toBeInTheDocument()
     expect(within(tray()).getByText('Yok')).toBeInTheDocument()
+  })
+
+  it('shows the staff reply for the request it just sent, until the citizen closes it', async () => {
+    const { listReplies, user } = setup(CONFIDENT)
+
+    await captureOnce(user)
+    await user.click(await screen.findByRole('button', { name: 'Talebi Gönder' }))
+    await user.click(await screen.findByRole('button', { name: 'EVET, Doğru' }))
+
+    expect(await screen.findByText('Bölgenizde arıza var.')).toBeInTheDocument()
+    expect(listReplies).toHaveBeenCalledWith(REQUEST, expect.anything())
+    expect(within(tray()).queryByText('Yok')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Kapat' }))
+    expect(screen.queryByText('Bölgenizde arıza var.')).not.toBeInTheDocument()
   })
 
   it('adds nothing for a rejected sign and lets the citizen retry', async () => {

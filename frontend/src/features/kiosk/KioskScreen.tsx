@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { CaptureSource } from './captureSource'
 import { DecisionPanel } from './DecisionPanel'
 import { GlossTray, type TrayItem } from './GlossTray'
+import { ReplyPanel, type ListReplies } from './ReplyPanel'
 import type {
   Candidate,
   FallbackOption,
@@ -20,6 +21,7 @@ type Props = {
   sourceError?: string
   recognize: Recognize
   requests: RequestActions
+  listReplies: ListReplies
   kioskPoint: string
   preview?: ReactNode
 }
@@ -40,6 +42,7 @@ const MESSAGES = {
   unexpected: 'Beklenmeyen bir hata oluştu.',
 }
 
+const REPLY_POLL_MS = 2000 // D11: short REST polling, no WebSockets
 const INTERACTIVE = 'button, input, textarea, select, a, [contenteditable="true"]'
 
 function toTrayItem({ gloss, label_tr, icon }: TrayItem): TrayItem {
@@ -63,9 +66,19 @@ function useSpaceToggle(toggle: () => void) {
 }
 
 /** Citizen kiosk: Push-to-Sign capture → decision → gloss tray → draft → citizen's yes/no (FR-002–008). */
-export function KioskScreen({ source, sourceError, recognize, requests, kioskPoint, preview }: Props) {
+export function KioskScreen({
+  source,
+  sourceError,
+  recognize,
+  requests,
+  listReplies,
+  kioskPoint,
+  preview,
+}: Props) {
   const [view, setView] = useState<View>({ kind: 'ready' })
   const [tray, setTray] = useState<TrayItem[]>([])
+  // The request this kiosk last sent; its staff replies show until the citizen closes them.
+  const [replyTo, setReplyTo] = useState<string | null>(null)
   const [sessionId] = useState(() => crypto.randomUUID())
   const inFlight = useRef<AbortController | null>(null)
 
@@ -171,8 +184,20 @@ export function KioskScreen({ source, sourceError, recognize, requests, kioskPoi
           glosses={tray.map((item) => item.gloss)}
           sessionId={sessionId}
           actions={requests}
-          onSent={() => setTray([])}
+          onSent={(requestId) => {
+            setTray([])
+            setReplyTo(requestId)
+          }}
         />
+        {replyTo && (
+          <ReplyPanel
+            key={replyTo}
+            requestId={replyTo}
+            listReplies={listReplies}
+            pollMs={REPLY_POLL_MS}
+            onClose={() => setReplyTo(null)}
+          />
+        )}
       </div>
     </div>
   )
