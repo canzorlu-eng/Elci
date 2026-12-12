@@ -42,8 +42,8 @@ services:
     image: ollama/ollama:latest
     volumes:
       - ollama:/root/.ollama
-    ports:
-      - "127.0.0.1:11434:11434"
+    # No host port: the backend reaches it over the compose network (http://ollama:11434), and
+    # publishing 11434 clashes with a host-installed Ollama service.
     healthcheck:
       test: ["CMD", "ollama", "list"]
       interval: 5s
