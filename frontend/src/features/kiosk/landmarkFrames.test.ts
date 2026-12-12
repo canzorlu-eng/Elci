@@ -1,7 +1,14 @@
 import type { HolisticLandmarkerResult, NormalizedLandmark } from '@mediapipe/tasks-vision'
 import { describe, expect, it } from 'vitest'
 
-import { hasAnyHand, limitFrames, MAX_FRAMES, toLandmarkFrame } from './landmarkFrames'
+import {
+  COORD_MAX,
+  COORD_MIN,
+  hasAnyHand,
+  limitFrames,
+  MAX_FRAMES,
+  toLandmarkFrame,
+} from './landmarkFrames'
 import type { LandmarkFrame } from './signApi'
 
 function points(count: number, x = 0.123456, y = 0.654321): NormalizedLandmark[] {
@@ -32,6 +39,14 @@ describe('toLandmarkFrame', () => {
     expect(frame.pose).toHaveLength(33)
     expect(frame.pose[0]).toEqual([0.1235, 0.6543])
     expect(frame.right_hand).toHaveLength(21)
+  })
+
+  it('clamps off-screen extrapolations to the API bounds instead of failing the request', () => {
+    const offScreen = [...points(31), { x: 0.5, y: 3.4, z: 0, visibility: 0 }, { x: -1.7, y: 0.5, z: 0, visibility: 0 }]
+    const frame = toLandmarkFrame(result({ poseLandmarks: [offScreen] }))
+
+    expect(frame.pose[31]).toEqual([0.5, COORD_MAX])
+    expect(frame.pose[32]).toEqual([COORD_MIN, 0.5])
   })
 
   it('sends undetected parts as empty arrays', () => {
