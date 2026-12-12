@@ -82,4 +82,4 @@ ignore = ["RUF001", "RUF002", "RUF003"] # Turkish letters (ı, İ, ş, ğ) are i
 python_version = "3.11"
 strict = true
 plugins = ["pydantic.mypy"]
-exclude = ["frontend/", "models/", "data/"]
+exclude = ["frontend/", "models/", "data/", "ml/diagnostics/"]  # one-off diagnostic scripts

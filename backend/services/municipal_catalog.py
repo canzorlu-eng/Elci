@@ -93,9 +93,9 @@ def _require_unique(values: Iterable[Hashable], field: str) -> None:
         raise ValueError(f"duplicate {field}: {duplicates}")
 
 
-def load_catalog(data_dir: Path) -> MunicipalCatalog:
+def load_catalog(data_dir: Path, vocabulary_file: str = VOCABULARY_FILE) -> MunicipalCatalog:
     """Read the four JSON files from `data_dir`; raises ValidationError on any inconsistency."""
-    vocabulary = VocabularyFile.model_validate_json(_read(data_dir / VOCABULARY_FILE))
+    vocabulary = VocabularyFile.model_validate_json(_read(data_dir / vocabulary_file))
     intents = IntentsFile.model_validate_json(_read(data_dir / INTENTS_FILE))
     routing = RoutingFile.model_validate_json(_read(data_dir / ROUTING_FILE))
     policies = PoliciesFile.model_validate_json(_read(data_dir / POLICIES_FILE))
