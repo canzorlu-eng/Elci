@@ -170,7 +170,7 @@ export function StaffDesk({ api, replies, pollMs }: Props) {
         )}
         {selected && (
           <StaffReview
-            key={selected.id}
+            key={`review-${selected.id}`} // siblings: the composer may target the same request
             request={selected}
             categories={categories}
             isSaving={isSaving}
@@ -179,7 +179,7 @@ export function StaffDesk({ api, replies, pollMs }: Props) {
         )}
         {replyTarget && (
           <ReplyComposer
-            key={replyTarget.id}
+            key={`reply-${replyTarget.id}`}
             requestId={replyTarget.id}
             summary={replyTarget.turkish_summary}
             actions={replies}
