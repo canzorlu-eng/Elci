@@ -17,7 +17,7 @@ type Props = {
 
 /**
  * Draws the points Elçi actually sends — hands and arms, never the face — in Elçi yellow over
- * the camera while a sign is being captured. `slice` matches the video's object-cover crop.
+ * the camera while a sign is being captured. `meet` matches the video's object-contain fit.
  */
 export function LandmarkOverlay({ frame, video, isActive }: Props) {
   const svg = useRef<SVGSVGElement | null>(null)
@@ -75,7 +75,7 @@ export function LandmarkOverlay({ frame, video, isActive }: Props) {
     <svg
       ref={svg}
       opacity={0}
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
       focusable="false"
       className="pointer-events-none absolute inset-0 size-full transition-opacity duration-300"
