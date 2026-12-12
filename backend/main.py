@@ -15,6 +15,7 @@ from backend.api.errors import install_error_handlers
 from backend.api.health import router as health_router
 from backend.api.requests import router as requests_router
 from backend.api.sign import router as sign_router
+from backend.api.speech import router as speech_router
 from backend.config import Settings, get_settings
 from backend.db.sqlite import init_db
 from backend.schemas.health import ComponentState
@@ -23,8 +24,11 @@ from backend.services.health import initial_components
 from backend.services.municipal_catalog import load_catalog
 from backend.services.orchestrator import Orchestrator
 from backend.services.rag_setup import load_rag
+from backend.services.reply_store import ReplyStore
 from backend.services.sign_recognition import RecognitionPolicy, SignRecognizer, SlrPredictor
+from backend.services.simplify import load_pictogram_rules
 from backend.services.slr_poet import ARCHIVE_NAME, load_slr
+from backend.services.stt_whisper import setup_transcriber
 
 logger = logging.getLogger("elci")
 
@@ -52,6 +56,8 @@ def _startup(app: FastAPI) -> None:
     signs = {entry.autsl_class_id: entry for entry in catalog.vocabulary}
     policy = RecognitionPolicy.from_settings(settings)
     app.state.recognizer_factory = lambda slr: SignRecognizer(slr, signs, policy)
+    app.state.reply_rules = load_pictogram_rules(settings.data_dir)
+    app.state.transcriber, components["whisper"] = setup_transcriber(settings)
 
     archive = settings.models_dir / ARCHIVE_NAME
     if archive.exists():
@@ -80,10 +86,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     state.settings = resolved
     state.components = initial_components(ollama_enabled=resolved.ollama_enabled)
     state.recognizer = None
+    state.transcriber = None
+    state.replies = ReplyStore(
+        ttl_s=resolved.speech_reply_ttl_s, max_per_request=resolved.speech_max_replies
+    )
     install_error_handlers(app)
     app.include_router(health_router, prefix=resolved.api_prefix)
     app.include_router(sign_router, prefix=resolved.api_prefix)
     app.include_router(requests_router, prefix=resolved.api_prefix)
     app.include_router(catalog_router, prefix=resolved.api_prefix)
+    app.include_router(speech_router, prefix=resolved.api_prefix)
     logger.info("Elçi API created (prefix=%s)", resolved.api_prefix)
     return app

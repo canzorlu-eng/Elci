@@ -35,3 +35,4 @@ frontend/playwright-report/
 .DS_Store
 .idea/
 .vscode/
+tests/fixtures/audio/

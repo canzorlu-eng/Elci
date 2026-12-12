@@ -46,6 +46,12 @@ class Settings(BaseSettings):
     models_dir: Path = Path("models")
     database_path: Path = Path("data/elci.db")
 
+    # Staff replies (Phase 4, D11/D13/D21): audio caps, in-memory reply lifetime
+    speech_max_bytes: Annotated[int, Field(ge=1)] = 6_000_000
+    speech_max_seconds: Annotated[float, Field(gt=0, le=120)] = 30.0
+    speech_reply_ttl_s: Annotated[float, Field(gt=0)] = 900.0
+    speech_max_replies: Annotated[int, Field(ge=1, le=100)] = 10
+
     # Optional components
     whisper_enabled: bool = True
     ollama_enabled: bool = False

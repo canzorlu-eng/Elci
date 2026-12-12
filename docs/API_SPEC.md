@@ -205,9 +205,40 @@ A stored request's `rag_references` holds the full SOPs its draft retrieved (the
 
 ## 5. Staff Speech-to-Citizen Visuals (P1)
 
+A staff reply belongs to **one request** (ROADMAP D21): staff answer the request they have open (or the one they just saved), and the kiosk that sent it polls for replies with its `request_id`. Only `CITIZEN_CONFIRMED` and `APPROVED` requests can be answered. Replies live **in memory only** (`SPEECH_REPLY_TTL_S`, default 15 min; at most `SPEECH_MAX_REPLIES` per request) and are never written to SQLite or disk.
+
 ### `POST /api/v1/speech/transcribe`
 
-Multipart `audio/wav` upload from Staff microphone. Runs offline `faster-whisper` (`small`, `int8`) and simplifies for Citizen Kiosk.
+Multipart form: `request_id` plus `audio`, either `audio/wav` or what the browser's MediaRecorder produces (`audio/webm` or `audio/ogg`, Opus). Audio is decoded in memory, capped at `SPEECH_MAX_BYTES` (6 MB) and `SPEECH_MAX_SECONDS` (30 s), and transcribed offline by `faster-whisper` (`small`, `int8`, `language="tr"`, VAD filter). The transcript is then simplified:
+- it is cut into sentences at sentence ends and clause commas, and a clause over 10 words is cut once more before a connector (`ama`, `çünkü`, …);
+- keyword rules in `data/reply_pictograms.json` pick at most 4 pictograms, in order of first mention.
+
+**Response `201 Created`:**
+
+```json
+{
+  "reply": {
+    "reply_id": "rep_5f0c…",
+    "request_id": "req_8c1f…",
+    "created_at": "2026-12-12T12:40:00+00:00",
+    "source": "speech",
+    "transcript": "Bölgenizde arıza var, akşam 6'ya kadar düzelecek.",
+    "sentences": ["Bölgenizde arıza var.", "Akşam 6'ya kadar düzelecek."],
+    "pictograms": ["fault", "clock"]
+  },
+  "latency_ms": { "stt_ms": 950.0, "simplify_ms": 0.2 }
+}
+```
+
+### `POST /api/v1/speech/replies`
+
+A **typed** staff reply, `{"request_id": "req_…", "text": "…"}` (1–500 characters). It uses the same simplifier and the same store; it is the fallback when there is no microphone or STT (ROADMAP §6). `source` is `"text"` and `stt_ms` is `null`.
+
+### `GET /api/v1/speech/replies?request_id=req_…`
+
+`{"items": [StaffReply, …]}`, oldest first. The citizen kiosk polls this every 2 s (D11) and shows the newest reply in large text with its pictograms.
+
+**Errors:** `REQUEST_NOT_FOUND` (404), `REQUEST_NOT_OPEN` (409; a draft or a rejected request), `UNSUPPORTED_AUDIO` (415), `AUDIO_TOO_LARGE` (413), `INVALID_AUDIO` / `AUDIO_TOO_LONG` / `NO_SPEECH` (422; nothing reaches the citizen), `STT_UNAVAILABLE` (503; the message asks staff to type instead).
 
 ## 6. Institutional Dashboard Metrics (P1)
 
@@ -227,4 +258,4 @@ Standard JSON error envelope for all `4xx`/`5xx` responses:
 }
 ```
 
-Codes used so far: `INVALID_REQUEST` (422; `details.errors` lists each failing field's `loc` and `msg`, never the submitted value), `SLR_NOT_READY` (503; model archive missing or failed to load), `NOT_FOUND` (404), `REQUEST_NOT_FOUND` (404), `UNKNOWN_CATEGORY` (422), `CITIZEN_CONFIRMATION_REQUIRED` / `REQUEST_REJECTED` / `ALREADY_APPROVED` / `INVALID_TRANSITION` (409), `INTERNAL_ERROR` (500). Messages are Turkish, because the kiosk shows them.
+Codes used so far: `INVALID_REQUEST` (422; `details.errors` lists each failing field's `loc` and `msg`, never the submitted value), `SLR_NOT_READY` (503; model archive missing or failed to load), `NOT_FOUND` (404), `REQUEST_NOT_FOUND` (404), `UNKNOWN_CATEGORY` (422), `CITIZEN_CONFIRMATION_REQUIRED` / `REQUEST_REJECTED` / `ALREADY_APPROVED` / `INVALID_TRANSITION` (409), the speech codes in §5, `INTERNAL_ERROR` (500). Messages are Turkish, because the kiosk shows them.

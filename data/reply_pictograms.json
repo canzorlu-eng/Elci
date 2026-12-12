@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "description": "Keyword -> pictogram rules for staff replies shown on the citizen kiosk (Roadmap Step 4.2, FR-009). Icon keys are shared with data/vocab_ibb.json and frontend/src/features/pictograms/pictogramMap.ts.",
+    "matching": "Text is Turkish-lowercased and split into words. A word matches when it equals an entry of `words` or starts with an entry of `prefixes`. Short stems that would match unrelated words (su -> sunmak, ev -> evet) belong in `words`, spelled out with their common suffixes.",
+    "source": "hand-written"
+  },
+  "rules": [
+    {"icon": "fault", "prefixes": ["arıza", "tamir", "onarı", "onarıl", "bakım"], "words": []},
+    {"icon": "clock", "prefixes": ["saat", "akşam", "sabah", "öğle", "dakika"], "words": ["gece", "gecesi", "geceye"]},
+    {"icon": "calendar_next", "prefixes": ["yarın", "haftaya"], "words": []},
+    {"icon": "bus", "prefixes": ["otobüs", "metrobüs", "iett", "durağ", "durak"], "words": []},
+    {"icon": "tap", "prefixes": ["iski"], "words": ["su", "suyu", "suyun", "suyunuz", "sular", "suları", "sulara"]},
+    {"icon": "light", "prefixes": ["elektrik", "lamba", "ışık", "aydınlat"], "words": []},
+    {"icon": "road", "prefixes": ["yol", "kaldırım", "asfalt"], "words": []},
+    {"icon": "where", "prefixes": ["mahalle", "adres", "sokak", "cadde", "konum"], "words": []},
+    {"icon": "money", "prefixes": ["ücret", "lira", "ödeme", "öden"], "words": ["para", "parası", "tl"]},
+    {"icon": "bill", "prefixes": ["fatura"], "words": []},
+    {"icon": "id_card", "prefixes": ["kimlik", "nüfus"], "words": []},
+    {"icon": "wallet", "prefixes": ["cüzdan"], "words": []},
+    {"icon": "home", "prefixes": [], "words": ["ev", "evde", "evin", "eviniz", "evinize", "evinizde", "eve"]},
+    {"icon": "danger", "prefixes": ["tehlike", "dikkat"], "words": ["acil"]},
+    {"icon": "hospital", "prefixes": ["hastane"], "words": []},
+    {"icon": "doctor", "prefixes": ["doktor"], "words": []},
+    {"icon": "pharmacy", "prefixes": ["eczane"], "words": []},
+    {"icon": "police", "prefixes": ["polis", "zabıta"], "words": []},
+    {"icon": "phone", "prefixes": ["telefon", "arayın", "arayacağ", "arayacak"], "words": []},
+    {"icon": "time", "prefixes": ["bekley", "bekle"], "words": []},
+    {"icon": "ok", "prefixes": ["tamam"], "words": []},
+    {"icon": "school", "prefixes": ["okul"], "words": []},
+    {"icon": "tree", "prefixes": ["ağaç"], "words": []},
+    {"icon": "garden", "prefixes": ["park"], "words": []},
+    {"icon": "animal", "prefixes": ["hayvan"], "words": []},
+    {"icon": "dog", "prefixes": ["köpek"], "words": []}
+  ]
+}
