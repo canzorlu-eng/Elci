@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "description": "Category → İBB unit routing for the demo (Roadmap Step 0.8, D7).",
+    "caveat": "Demo routing table. Unit names are plausible İBB/affiliate units; verify with İBB before any real use. Routing is advisory until staff approve."
+  },
+  "routes": {
+    "kayip_esya": {"department": "Kayıp Eşya Bürosu", "default_urgency": "medium"},
+    "su_tesisat": {"department": "İSKİ", "default_urgency": "medium"},
+    "isinma": {"department": "İGDAŞ", "default_urgency": "medium"},
+    "aydinlatma": {"department": "Aydınlatma ve Enerji Müdürlüğü", "default_urgency": "low"},
+    "yol_altyapi": {"department": "Yol Bakım ve Altyapı", "default_urgency": "medium"},
+    "acil_tehlike": {"department": "AKOM", "default_urgency": "high"},
+    "sokak_hayvani": {"department": "Veteriner Hizmetleri Müdürlüğü", "default_urgency": "low"},
+    "park_bahce": {"department": "Park, Bahçe ve Yeşil Alanlar", "default_urgency": "low"},
+    "saglik_yonlendirme": {"department": "Sağlık Daire Başkanlığı", "default_urgency": "medium"},
+    "guvenlik_yonlendirme": {"department": "Zabıta", "default_urgency": "high"},
+    "sosyal_destek": {"department": "Sosyal Hizmetler", "default_urgency": "medium"},
+    "vergi_odeme": {"department": "Gelirler Müdürlüğü", "default_urgency": "low"},
+    "genel": {"department": "Beyaz Masa", "default_urgency": "low"}
+  }
+}

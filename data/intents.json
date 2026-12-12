@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "description": "Intent taxonomy for the Common Request Schema (Roadmap Step 0.8, D7)."
+  },
+  "intents": {
+    "lost_item": {"label_tr": "Kayıp eşya", "category": "kayip_esya", "required_slots": ["location", "duration"]},
+    "water_issue": {"label_tr": "Su / tesisat sorunu", "category": "su_tesisat", "required_slots": ["location", "duration"]},
+    "heating_issue": {"label_tr": "Isınma sorunu", "category": "isinma", "required_slots": ["location"]},
+    "lighting_issue": {"label_tr": "Aydınlatma arızası", "category": "aydinlatma", "required_slots": ["location"]},
+    "road_damage": {"label_tr": "Yol / altyapı hasarı", "category": "yol_altyapi", "required_slots": ["location"]},
+    "danger_report": {"label_tr": "Tehlike / kaza bildirimi", "category": "acil_tehlike", "required_slots": ["location"]},
+    "stray_animal": {"label_tr": "Sokak hayvanı", "category": "sokak_hayvani", "required_slots": ["location"]},
+    "park_tree": {"label_tr": "Park / ağaç", "category": "park_bahce", "required_slots": ["location"]},
+    "health_referral": {"label_tr": "Sağlık yönlendirme", "category": "saglik_yonlendirme", "required_slots": []},
+    "security_referral": {"label_tr": "Güvenlik yönlendirme", "category": "guvenlik_yonlendirme", "required_slots": ["location"]},
+    "social_support": {"label_tr": "Sosyal destek", "category": "sosyal_destek", "required_slots": []},
+    "payment_tax": {"label_tr": "Vergi / ödeme", "category": "vergi_odeme", "required_slots": []},
+    "other": {"label_tr": "Diğer", "category": "genel", "required_slots": []}
+  }
+}
