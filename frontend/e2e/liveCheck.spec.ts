@@ -5,7 +5,7 @@ import { expect, test } from './offlineGuard.ts'
 
 /**
  * Live-camera diagnosis (docs/LIVE_CHECK.md §2), not a regular e2e test: runs only with
- * LIVE_CHECK=1. Every video exported by `make live-check ARGS=export` goes through the kiosk's
+ * LIVE_CHECK=1. Every video exported by `make live-check ARGS=export` goes through the stage's
  * `?video=1` mode — the browser's MediaPipe, the same as the camera — and the session is saved
  * for `make live-check ARGS="score …"` / `compare`.
  *
@@ -25,7 +25,7 @@ test.skip(process.env.LIVE_CHECK !== '1' || !existsSync(VIDEO_DIR), 'diagnosis o
 test(`AUTSL test videos through the browser path (${MODE})`, async ({ page }) => {
   const videos = readdirSync(VIDEO_DIR).filter((name) => name.endsWith('.mp4')).sort().slice(0, LIMIT)
   test.setTimeout(videos.length * 90_000 + 60_000)
-  await page.goto(MODE === 'every' ? '/kiosk?video=1&every=1' : '/kiosk?video=1')
+  await page.goto(MODE === 'every' ? '/sahne?video=1&every=1' : '/sahne?video=1')
   const panel = page.getByRole('region', { name: 'Teşhis paneli' })
   const start = page.getByRole('button', { name: 'Başlat' })
 

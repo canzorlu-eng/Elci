@@ -25,7 +25,7 @@ up: assets ## Fetch what is missing, build, prepare models and start the full st
 	$(MAKE) --no-print-directory prepare
 	docker compose up -d --wait
 	@$(MAKE) --no-print-directory offline-check
-	@echo "Kiosk: http://localhost:8080/kiosk · Staff: /staff · Dashboard: /dashboard"
+	@echo "Sahne: http://localhost:8080/sahne · Staff: /staff · Dashboard: /dashboard"
 
 assets: ## Download only the missing runtime models (offline-safe once present)
 	@test -d frontend/node_modules/@mediapipe || (cd frontend && $(NPM) ci)

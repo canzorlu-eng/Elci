@@ -40,7 +40,7 @@ export default defineConfig({
     {
       command: `npx vite --port ${WEB_PORT} --strictPort`,
       env: { ELCI_API_URL: API_URL },
-      url: `http://localhost:${WEB_PORT}/kiosk`,
+      url: `http://localhost:${WEB_PORT}/sahne`,
       timeout: 60_000,
       reuseExistingServer: false,
     },

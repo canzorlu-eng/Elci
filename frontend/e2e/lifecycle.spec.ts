@@ -8,14 +8,14 @@ test('sign → citizen confirms → staff approves and replies → kiosk shows i
   page: kiosk,
   context,
 }) => {
-  await kiosk.goto('/kiosk?replay=cuzdan')
+  await kiosk.goto('/sahne?replay=cuzdan')
   await kiosk.getByRole('button', { name: 'Başlat' }).click()
-  await expect(kiosk.getByText('Anlaşıldı: Cüzdan')).toBeVisible()
+  await expect(kiosk.getByRole('status').filter({ hasText: 'Anlaşıldı' })).toContainText('Cüzdan')
 
-  await kiosk.getByRole('button', { name: 'Talebi Gönder' }).click()
-  await expect(kiosk.getByRole('region', { name: 'Talebiniz' })).toBeVisible()
-  await kiosk.getByRole('button', { name: 'EVET, Doğru' }).click()
-  await expect(kiosk.getByText('Talebiniz görevliye iletildi.')).toBeVisible()
+  await kiosk.getByRole('button', { name: 'Talebi gönder' }).click()
+  await expect(kiosk.getByRole('region', { name: 'Talebiniz bu mu?' })).toBeVisible()
+  await kiosk.getByRole('button', { name: 'Evet, doğru' }).click()
+  await expect(kiosk.getByText('Talebiniz görevliye gitti.')).toBeVisible()
 
   const staff = await context.newPage()
   await staff.goto('/staff')
@@ -27,8 +27,9 @@ test('sign → citizen confirms → staff approves and replies → kiosk shows i
 
   await staff.getByLabel('Yazarak yanıtla').fill(STAFF_REPLY)
   await staff.getByRole('button', { name: 'Gönder' }).click()
-  const reply = kiosk.getByRole('region', { name: 'Görevlinin yanıtı' })
+  const reply = kiosk.getByRole('region', { name: 'Görevliden yanıt' })
   await expect(reply).toBeVisible()
+  await reply.getByRole('button', { name: 'Yazı ve resim' }).click()
   await expect(reply).toContainText('Cüzdan')
 
   const dashboard = await context.newPage()
