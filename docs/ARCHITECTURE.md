@@ -131,7 +131,7 @@ We evaluated 17 RAG patterns (`Hybrid`, `HyDE`, `Multi-Query`, `RAG-Fusion`, `Co
 
 ### Selected 5-Layer Pipeline
 
-1. **Query-Routing RAG + Step-Back / Gloss Expansion:** Uses the predicted `intent` and candidate `department` to filter metadata (`İSKİ`, `İETT`, `Yol Bakım`, `Zabıta`) before searching, while expanding telegraphic glosses (`EV SU YOK DÜN`) into clean Turkish symptom queries.
+1. **Query-Routing RAG + Step-Back / Gloss Expansion:** Uses the predicted `intent` and candidate `department` to filter metadata (`İSKİ`, `İETT`, `Yol Bakım`, `Zabıta`) before searching, while expanding telegraphic glosses (`CUZDAN KIMLIK YOK DUN`) into clean Turkish symptom queries.
 2. **Contextual Retrieval + Hybrid Search (ChromaDB Dense + BM25 Sparse):**
    - *Index time (Contextual Retrieval):* Prepends each chunk with its department, category, and SLA header (e.g., `[Birim: İSKİ | Kategori: Su Kesintisi | SLA: 24 Saat]`) so embeddings retain administrative context.
    - *Query time (Hybrid Search):* Fuses dense multilingual embeddings (`paraphrase-multilingual-MiniLM-L12-v2`) with sparse lexical `rank_bm25` via Reciprocal Rank Fusion (RRF), preserving exact Turkish morphological roots and İBB terms (`İstanbulkart`, `153`, `İSKİ`).

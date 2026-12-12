@@ -50,7 +50,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 | # | Decision | Amends |
 | --- | --- | --- |
 | D1 | **Drafts are stored in SQLite.** `service_requests.status` follows `DRAFT → CITIZEN_CONFIRMED → APPROVED \| REJECTED`. `GET /api/v1/requests?status=` filters by status (default `APPROVED`); the Staff Desk polls `status=CITIZEN_CONFIRMED`. | `DATA_MODEL.md`, `API_SPEC.md` §4 |
-| D2 | **One Push-to-Sign capture = one sign.** The kiosk keeps a "gloss tray" of confirmed glosses (`EV`, `SU`, `YOK`, `DÜN`) and sends the whole list to `POST /requests/draft`. | `PRD.md` Journey 1 |
+| D2 | **One Push-to-Sign capture = one sign.** The kiosk keeps a "gloss tray" of confirmed glosses (`CUZDAN`, `KIMLIK`, `YOK`, `DUN`) and sends the whole list to `POST /requests/draft`. | `PRD.md` Journey 1 |
 | D3 | **Landmark + temporal augmentation is primary.** Frame-level spatial augmentation means re-running MediaPipe on videos, so it's optional and limited to the vocabulary subset. Horizontal flip stays **off**. | `ARCHITECTURE.md` §6.1 |
 | D4 | **MediaPipe Tasks Vision WASM and `.task` models are served from `frontend/public/mediapipe/`**, never a CDN. Otherwise AC-001 fails. | `ARCHITECTURE.md` §2 |
 | D5 | **Every model weight is pre-fetched** into `models/` (gitignored) by `make fetch-models`. At runtime, set `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`, so any accidental download fails loudly. | `README.md` Quickstart |
@@ -63,6 +63,10 @@ These settle gaps and contradictions found when the docs were reviewed together.
 | D12 | **Dataset #6 confidence:** `LinearSVC` has no probabilities, so wrap it in `CalibratedClassifierCV` to get the `classification.confidence` the API returns. | `ARCHITECTURE.md` §2 |
 | D13 | **Staff audio:** accept `audio/webm` (the browser `MediaRecorder` default) as well as `audio/wav`; faster-whisper decodes both through PyAV. Enforce a size cap and a duration cap (≤ 30s). | `API_SPEC.md` §5 |
 | D14 | **Split source:** if Dataset #2 is AUTSL, reuse its official signer-independent split. `split_signers.py` still writes manifests and a test still asserts zero signer overlap. | `TEST_PLAN.md` §5 |
+| D15 | **Demo phrase is `CÜZDAN KİMLİK YOK DÜN`** (lost wallet + ID → `lost_item` → `Kayıp Eşya Bürosu`, with a Nüfus Müdürlüğü referral note for the ID card). AUTSL's 226 signs include `EV`, `YOK`, `DÜN` but **no `SU`**, so the original water-outage phrase can't be recognized. | `PRD.md` AC-005, `API_SPEC.md`, `DATA_MODEL.md` |
+| D16 | **Gloss IDs are ASCII, uppercased from AUTSL's own labels** (`CUZDAN`, `KIMLIK`, `DUN`). Turkish diacritics appear only in `label_tr` (`Cüzdan`, `Kimlik`, `Dün`). Identifiers are never case-folded, so the dotted/dotless-i problem can't touch them. Free text still goes through one Turkish-aware normalizer (İ→i, I→ı before lowercasing). | `API_SPEC.md` §2–3 |
+| D17 | **Keypoint layout (pre-check for D6):** PoET extracts with legacy MediaPipe Holistic: pose 33 + face 468 + left hand 21 + right hand 21 (x, y, z). The browser's Tasks Vision `HolisticLandmarker` returns 478 face points (468 + 10 iris), so the adapter keeps the first 468. Still to confirm at Step 1.3: PoET's own normalization and sequence length (its training uses `max_seq_length 128`), which may override the 48-frame default in FR-003. | ADR-0004, `ARCHITECTURE.md` §3 |
+| D18 | **PoET licensing & safety:** the repo has no LICENSE, so its code (pinned commit `dca74c3`) and weights stay in gitignored `models/poet/` and are never committed. Cite the VISAPP'26 paper. Label pickles are checked with `pickletools` and converted to JSON once, so the app never unpickles. Checkpoints load with `torch.load(..., weights_only=True)`. | `README.md` license table |
 
 ### Artifact Registry
 
@@ -76,7 +80,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 | `data/kb/sops.jsonl` | parent SOP docs + sentence-window children, with `source` tag | Phase 0/3 |
 | `data/eval/rag_queries.jsonl` | 30 labelled queries → expected `parent_id` | Phase 3 |
 | `ml/manifests/{train,val,test}.json` | signer-independent splits (committed, immutable) | Phase 1 |
-| `frontend/public/pictograms/*.svg` | `water_drop`, `water_off`, `bolt`, `wrench`, `home`, `clock`, `bus`, `road`, … | Phase 0 |
+| `frontend/public/pictograms/*.svg` | `wallet`, `id_card`, `money`, `home`, `clock`, `road`, `danger`, `tap`, `light`, `wrench`, `bus`, … | Phase 0 |
 | `frontend/public/mediapipe/` | Tasks Vision WASM + holistic landmarker model | Phase 0 |
 | `models/` *(gitignored)* | PoET, embeddings, cross-encoder, whisper, DS6 artifacts | Phase 0+ |
 
@@ -101,7 +105,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
   - `faster-whisper` `small` (CTranslate2) → `models/whisper-small/`
   - `ollama pull` of the Qwen3.5-4B tag (P2 only)
   - MediaPipe Tasks Vision WASM + holistic model → `frontend/public/mediapipe/`
-  - Datasets → `data/raw/` (AUTSL target-vocabulary subset first, then the rest; nanelimon complaints; İBB Çözüm Merkezi stats; road-issues images if used)
+  - Datasets → `data/raw/` (AUTSL from the Hugging Face dataset `aipieces/AUTSL`: label CSVs, then test, val and train shards, about 25 GB, skipping the duplicate 13 GB `AUTSL.zip`; nanelimon complaints from Hugging Face; İBB Çözüm Merkezi stats). The road-issues image dataset isn't publicly reachable and is dropped.
   - Docker base images (`docker compose pull` / `build`)
 - **Done when:** `make fetch-models` is idempotent (a second run downloads nothing), and every path above exists.
 
@@ -110,7 +114,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Done when:** 5/5 clips produce predictions, and the keypoint layout is written down in `ml/reports/poet_input.md` *(new)*.
 
 ### Step 0.5 — Select the İBB Vocabulary
-- Pick 30–50 AUTSL classes useful for municipal requests (objects, problems, time words, yes/no). **Check that every demo-phrase sign (`EV`, `SU`, `YOK`, `DÜN`) actually exists in AUTSL.** If one doesn't, change the demo phrase now, not at Hour 20.
+- Pick 30–50 AUTSL classes useful for municipal requests (objects, problems, time words, yes/no). **Check that every demo-phrase sign actually exists in AUTSL.** (Done 2026-12-12: `SU` is missing, so the demo phrase changed to `CÜZDAN KİMLİK YOK DÜN`; see D15.)
 - **Files:** `data/vocab_ibb.json`.
 - **Done when:** each entry has an `autsl_class_id`, `label_tr`, `icon`, and `intent_hints`.
 
@@ -200,7 +204,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 
 **Step 3.1 — Intent & slot extraction**
 - **Files:** `backend/schemas/request.py` (Common Request Schema), `backend/services/intent_slot.py` (rules from `vocab_ibb.json` + `intents.json`; time glosses → `duration`).
-- **Tests first:** `EV SU YOK DÜN` → `water_outage`, `since_yesterday`, a Turkish description; unknown glosses → `intent: "other"` with no invented slots.
+- **Tests first:** `CUZDAN KIMLIK YOK DUN` → `lost_item`, `since_yesterday`, a Turkish description; unknown glosses → `intent: "other"` with no invented slots.
 - **Traces:** FR-006
 
 **Step 3.2 — Synthetic Dataset #6 expansion**
@@ -215,7 +219,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 
 **Step 3.4 — Department routing**
 - **Files:** `backend/services/router_dept.py` (deterministic table first, classifier as fallback).
-- **Tests:** every category in `department_routing.json` resolves; `su_kesintisi` → `İSKİ`.
+- **Tests:** every category in `department_routing.json` resolves; `kayip_esya` → `Kayıp Eşya Bürosu`; `su_kesintisi` → `İSKİ`.
 
 **Step 3.5 — Knowledge base + index build**
 - **Files:** finalize `data/kb/sops.jsonl`; `ml/build_index.py` *(new)*: contextual header `[Birim | Kategori | SLA]` on each child, ChromaDB persistent collection `ibb_municipal_kb`, BM25 corpus pickled to `data/bm25_index.pkl` (only ever loaded from this locally built file); `data/eval/rag_queries.jsonl`.
@@ -227,7 +231,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
   2. Sentence-window → parent-doc expansion. *Test:* a child hit returns the full `parent_sop`.
   3. Cross-encoder rerank, top-10 → top-3. *Test:* the reranker is called once per query, output has length ≤ 3, and it can be disabled by config.
   4. CAG policies loaded once into memory. *Test:* notes for the routed department are returned with no index access.
-  5. Query routing + gloss expansion. *Test:* the department filter is applied; `EV SU YOK DÜN` expands to a clean Turkish query.
+  5. Query routing + gloss expansion. *Test:* the department filter is applied; `CUZDAN KIMLIK YOK DUN` expands to a clean Turkish query.
 - **Done when:** `rag_ms` < 100ms (p95) on the 30-query set, measured.
 - **Traces:** FR-007 · **Commit:** `feat: add hybrid reranked parent-doc rag with cag`
 
@@ -244,7 +248,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Files:** `frontend/src/features/kiosk/Confirm*` (plain Turkish sentence, pictograms, **EVET, Doğru / HAYIR, Düzelt**), `frontend/src/features/staff/*` (polls `status=CITIZEN_CONFIRMED`; editable category/department/urgency/location; RAG context + CAG notes; **Talebi Kaydet**). Routes: `/kiosk`, `/staff`, `/dashboard`. For the demo, open two windows on one device.
 - **Tests:** RTL. The Approve button is disabled until the draft is citizen-confirmed; edits are sent in the approve payload.
 
-**✅ Checkpoint `demo-h12`:** AC-005 passes. `tests/integration/test_request_lifecycle.py` runs `recognize → draft → citizen-confirm → staff-approve → GET /requests` and checks the routing to `İSKİ`.
+**✅ Checkpoint `demo-h12`:** AC-005 passes. `tests/integration/test_request_lifecycle.py` runs `recognize → draft → citizen-confirm → staff-approve → GET /requests` and checks the routing to `Kayıp Eşya Bürosu`.
 
 ### Phase 4 (Hours 12–17): Two-Way Communication (P1) & Optional LLM (P2)
 
@@ -340,7 +344,7 @@ Cut from the top, one rung at a time, and re-check the schedule after each cut:
 | AC-002 Confident / ambiguous / rejected | 2.3 | `tests/unit/test_confidence_policy.py` |
 | AC-003 Zero video/image uploads | 2.6, 5.3 | `tests/e2e/` request-payload assertion |
 | AC-004 Zero signer overlap, no augmented val/test | 1.2, 2.7 | `tests/unit/test_split_signers.py` |
-| AC-005 `EV SU YOK DÜN` → İSKİ, saved only after both approvals | 3.1–3.9 | `tests/integration/test_request_lifecycle.py` |
+| AC-005 `CÜZDAN KİMLİK YOK DÜN` → Kayıp Eşya Bürosu, saved only after both approvals | 3.1–3.9 | `tests/integration/test_request_lifecycle.py` |
 
 ## 8. Risk Register
 

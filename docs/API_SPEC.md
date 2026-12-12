@@ -55,10 +55,10 @@ Condition: `top1 >= 0.75` AND `(top1 - top2) >= 0.20`
 {
   "decision": "confident",
   "selected": {
-    "gloss": "SU",
-    "label_tr": "Su",
+    "gloss": "CUZDAN",
+    "label_tr": "Cüzdan",
     "confidence": 0.91,
-    "icon": "water_drop"
+    "icon": "wallet"
   },
   "candidates": [],
   "latency_ms": { "slr_ms": 24.3 }
@@ -73,9 +73,9 @@ Condition: `0.25 <= top1 < 0.75` OR `(top1 - top2) < 0.20` (e.g., 35% vs 30%)
   "decision": "ambiguous",
   "selected": null,
   "candidates": [
-    { "rank": 1, "gloss": "SU", "label_tr": "Su", "confidence": 0.35, "icon": "water_drop" },
-    { "rank": 2, "gloss": "ELEKTRIK", "label_tr": "Elektrik", "confidence": 0.30, "icon": "bolt" },
-    { "rank": 3, "gloss": "ARIZA", "label_tr": "Arıza", "confidence": 0.18, "icon": "wrench" }
+    { "rank": 1, "gloss": "CUZDAN", "label_tr": "Cüzdan", "confidence": 0.35, "icon": "wallet" },
+    { "rank": 2, "gloss": "KIMLIK", "label_tr": "Kimlik", "confidence": 0.30, "icon": "id_card" },
+    { "rank": 3, "gloss": "PARA", "label_tr": "Para", "confidence": 0.18, "icon": "money" }
   ],
   "latency_ms": { "slr_ms": 25.1 }
 }
@@ -106,7 +106,7 @@ Converts confirmed glosses into the Common Request Schema, then fans out to Adva
 ```json
 {
   "session_id": "sess_01",
-  "glosses": ["EV", "SU", "YOK", "DÜN"],
+  "glosses": ["CUZDAN", "KIMLIK", "YOK", "DUN"],
   "location": "Kadıköy",
   "use_llm": true
 }
@@ -119,34 +119,34 @@ Converts confirmed glosses into the Common Request Schema, then fans out to Adva
   "request_id": "req_9f8a7b",
   "status": "DRAFT",
   "common_schema": {
-    "intent": "water_outage",
+    "intent": "lost_item",
     "location": "Kadıköy",
     "duration": "since_yesterday",
-    "description": "Dünden beri evimde su yok.",
+    "description": "Dün cüzdanımı ve kimliğimi kaybettim.",
     "urgency": "medium"
   },
   "classification": {
-    "category": "Su Kesintisi / Arıza",
-    "department": "İSKİ",
+    "category": "Kayıp Eşya",
+    "department": "Kayıp Eşya Bürosu",
     "suggested_urgency": "medium",
     "confidence": 0.88,
     "advisory_only": true
   },
   "citizen_confirmation": {
-    "question_tr": "Dünden beri evinizde su yok, doğru mu?",
-    "pictograms": ["water_off", "home", "clock"]
+    "question_tr": "Dün cüzdanınızı ve kimliğinizi kaybettiniz, doğru mu?",
+    "pictograms": ["wallet", "id_card", "clock"]
   },
   "rag_context": [
     {
-      "parent_id": "iski_water_outage_01",
+      "parent_id": "lost_item_wallet_id_01",
       "retrieval_mode": "hybrid_reranked_parent_doc",
       "rerank_score": 0.94,
-      "title": "İSKİ Planlı/Plansız Su Kesintisi Bildirimi",
-      "parent_sop": "24 saati aşan bireysel veya bölgesel kesintilerde ilçe/mahalle bilgisi alınarak İSKİ arıza kaydı açılır; bina içi tesisat arızası hariç tutulur."
+      "title": "Kayıp Cüzdan ve Kimlik Bildirimi",
+      "parent_sop": "Eşyanın kaybolduğu yer (toplu taşıma hattı/durak veya cadde) ve zaman sorulur; toplu taşımada kaybolduysa kayıp eşya kaydı açılır. Kimlik kaybında vatandaş ayrıca Nüfus Müdürlüğü'ne yönlendirilir."
     }
   ],
   "cag_policy_notes": [
-    "Zorunlu alanlar: İlçe/Mahalle ve arıza süresi. Hayati tehlike/su baskını varsa Acil statüsüne yükselt."
+    "Zorunlu alanlar: kaybolma yeri ve zamanı. Kimlik kaybı Beyaz Masa'da yalnızca yönlendirme gerektirir; yeni kimlik Nüfus Müdürlüğü'nden alınır."
   ],
   "latency_ms": { "rag_ms": 42.1, "orchestrator_ms": 68.4, "llm_ms": 410.0 }
 }

@@ -37,7 +37,7 @@
 ### Journey 1: Citizen Submits a TİD Request (Flow 1)
 
 1. Citizen stands in front of the kiosk tablet and taps **"İşarete Başla"** (Push-to-Sign) or holds Spacebar.
-2. Citizen performs TİD signs (e.g., `EV`, `SU`, `YOK`, `DÜN`) and taps **"Bitir"**.
+2. Citizen performs TİD signs (e.g., `CÜZDAN`, `KİMLİK`, `YOK`, `DÜN` — "I lost my wallet and ID yesterday"), tapping **"Bitir"** after each sign.
 3. Browser extracts MediaPipe Holistic landmarks locally, resamples to 48 frames per sign (deterministic uniform sampling at inference), and sends only coordinates to FastAPI via REST POST.
 4. Backend runs PoET recognition and evaluates confidence:
    - **Clear Winner:** Proceeds directly without asking.
@@ -110,7 +110,7 @@
 - **AC-002:** Submitting an ambiguous sign sequence (e.g., top-1 = 0.35, top-2 = 0.30) returns `decision: "ambiguous"` with exactly 3 ranked candidates; submitting a clear sign (top-1 >= 0.75, margin >= 0.20) returns `decision: "confident"` with 1 auto-selected result; submitting noise (top-1 < 0.25) returns `decision: "rejected"`.
 - **AC-003:** Network inspection proves zero video frames or images are sent to the backend during TİD capture.
 - **AC-004:** Dataset #2 split audit proves zero signer overlap and zero augmented samples in `val`/`test` sets.
-- **AC-005:** A confirmed TİD request (`EV SU YOK DÜN`) produces a structured Beyaz Masa draft routed to the correct unit (`İSKİ`) with reranked Parent-Doc RAG procedure context and is only saved to SQLite after both citizen and staff approval.
+- **AC-005:** A confirmed TİD request (`CÜZDAN KİMLİK YOK DÜN`, gloss IDs `CUZDAN KIMLIK YOK DUN`) produces a structured Beyaz Masa `lost_item` draft routed to the correct unit (`Kayıp Eşya Bürosu`, with the ID-card Nüfus Müdürlüğü referral note) with reranked Parent-Doc RAG procedure context and is only saved to SQLite after both citizen and staff approval. (AUTSL has no `SU` sign, so the original water-outage phrase is not recognizable — see `docs/ROADMAP.md` D15.)
 
 ## 9. Risks & Assumptions
 

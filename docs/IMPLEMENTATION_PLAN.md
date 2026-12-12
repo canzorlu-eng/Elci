@@ -10,7 +10,7 @@ Coordinated by **working vertical product milestones** rather than isolated silo
   2. Run `ml/inspect_datasets.py` on Dataset #2 (AUTSL / hackathon set): verify format (video vs keypoints), class count, AUTSL overlap, signer count, duration distribution, FPS/resolution.
   3. Run `ml/split_signers.py` to create immutable signer-independent `train / val / test` manifests **before** any augmentation.
   4. Load PoET pretrained checkpoint and run inference on 5 sample clips. **Gate:** If PoET fails within 60 minutes, immediately switch to Signa (TCN+Transformer) Plan B.
-  5. Inspect Dataset #6 (`nanelimon/complaint-classification-dataset`, `İBB Çözüm Merkezi İstatistikleri`, `road-issues-detection-dataset`).
+  5. Inspect Dataset #6 (`nanelimon/complaint-classification-dataset` on Hugging Face, `İBB Çözüm Merkezi İstatistikleri`). The road-issues image dataset is not publicly reachable and is dropped (Elçi does no image classification).
 - **Deliverables:** Running PoET smoke test; immutable signer split manifests; working `make up` skeleton.
 
 ## Phase 2 (Hours 2–6): Vertical Slice 1 + Augmentation & Balanced Sampling Pipeline
@@ -39,7 +39,7 @@ Coordinated by **working vertical product milestones** rather than isolated silo
 - **Objective:** Add Staff → Citizen offline speech translation and optionally enable `Qwen3.5-4B` polishing.
 - **Tasks:**
   1. Integrate `faster-whisper` (`small`, `int8`) behind `POST /api/v1/speech/transcribe`.
-  2. Build rule-based Turkish simplifier + pictogram mapper (`clock`, `wrench`, `bus`, `water_off`, `home`).
+  2. Build rule-based Turkish simplifier + pictogram mapper (`clock`, `wrench`, `bus`, `wallet`, `id_card`, `home`).
   3. Add Staff microphone button and Citizen large-text/pictogram response panel.
   4. *(P2 — only if P0 & P1 are green)* Enable Ollama `Qwen3.5-4B` Structured Outputs for gloss-to-Turkish polishing and staff-reply simplification, keeping deterministic fallback intact.
 - **Deliverables:** Full two-way offline communication working on one device.

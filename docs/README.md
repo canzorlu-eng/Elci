@@ -57,12 +57,11 @@ All software components are free and open-source; zero paid APIs are used.
 
 | Resource | Purpose | License / Notes |
 | --- | --- | --- |
-| **AUTSL** (`aipieces/AUTSL`) | 226 isolated TİD signs, 43 signers, 38,336 videos (Dataset #2) | Academic / Research only (non-commercial) |
+| **AUTSL** (Hugging Face dataset `aipieces/AUTSL`) | 226 isolated TİD signs, 43 signers, 38,336 videos (Dataset #2); official signer-independent train/val/test split | Academic / Research only (non-commercial) |
 | **TSL Alfabe Veri Seti** (GitHub) | 22 static TİD letters, 27,064 images (Dataset #2) | MIT |
 | **Google Isolated SLR** (Kaggle) | 250 ASL signs, 543 MediaPipe landmarks (pretraining reference) | Kaggle competition rules |
-| **PoET** (`JulieLascar/PoET`) | Primary pose-based TİD model (AUTSL pretrained) | Check repo code/weights license (paper: CC BY-NC-ND) |
-| **nanelimon/complaint-classification-dataset** | 6,914 Turkish complaint texts (Dataset #6) | Apache-2.0 |
-| **Programmer-RD-AIL/road-issues-detection-dataset** | 9,660 images, 7 municipal issue classes (Dataset #6) | CC0-1.0 (verify upstream sources) |
+| **PoET** (GitHub `JulieLascar/PoET`, commit `dca74c3`; AUTSL weights from the authors' Nextcloud) | Primary pose-based TİD model (AUTSL pretrained, 93.3% Top-1 reported) | **No LICENSE file in the repo** (all rights reserved by default). Used only for this non-commercial prototype, with citation (Lascar et al., VISAPP'26). Code and weights are fetched into gitignored `models/` and are **not** redistributed in this repo. |
+| **nanelimon/complaint-classification-dataset** (Hugging Face dataset) | 6,914 Turkish complaint texts (Dataset #6) | Apache-2.0 (verify on the dataset card) |
 | **İBB Çözüm Merkezi İstatistikleri** | Beyaz Masa category & channel distributions (Dataset #6) | İBB Açık Veri Lisansı |
 | **MediaPipe Holistic**, **ChromaDB**, **Rank-BM25**, **FastAPI**, **React**, **faster-whisper**, **Ollama + Qwen3.5-4B** | Core offline runtime stack | Apache-2.0 / MIT |
 

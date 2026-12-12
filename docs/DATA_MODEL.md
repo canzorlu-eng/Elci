@@ -6,12 +6,12 @@ All recognized TİD sequences are normalized into this canonical structure befor
 
 ```json
 {
-  "intent": "water_outage",
+  "intent": "lost_item",
   "location": "Kadıköy / Caferağa (optional or staff-filled)",
   "duration": "since_yesterday",
-  "description": "Dünden beri evimde su yok.",
+  "description": "Dün cüzdanımı ve kimliğimi kaybettim.",
   "urgency": "medium",
-  "source_glosses": ["EV", "SU", "YOK", "DÜN"]
+  "source_glosses": ["CUZDAN", "KIMLIK", "YOK", "DUN"]
 }
 ```
 
@@ -87,8 +87,8 @@ Stores offline signer-independent evaluation runs so the Institutional Dashboard
   - **Parent Document (`parent_text` in metadata/store):** Full İBB Beyaz Masa SOP, required citizen fields, SLA window, and escalation protocol.
 - **Static CAG Cache (`data/cag_core_policies.json`):** Pre-loaded core municipal routing and emergency escalation rules held in RAM for instant lookup.
 - **Metadata Fields:**
-  - `parent_id`: e.g., `"iski_water_outage_01"`
-  - `department`: e.g., `"İSKİ"`, `"İETT"`, `"Yol Bakım ve Altyapı"`, `"Zabıta"`
-  - `category`: e.g., `"su_kesintisi"`, `"ulasim_kart"`, `"yol_hasari"`
+  - `parent_id`: e.g., `"lost_item_wallet_id_01"`, `"iski_water_outage_01"`
+  - `department`: e.g., `"Kayıp Eşya Bürosu"`, `"İSKİ"`, `"İETT"`, `"Yol Bakım ve Altyapı"`, `"Zabıta"`
+  - `category`: e.g., `"kayip_esya"`, `"su_kesintisi"`, `"ulasim_kart"`, `"yol_hasari"`
   - `default_urgency`: `"low" | "medium" | "high"`
   - `source`: `"ibb_cozum_merkezi" | "dataset_6_curated" | "claude_synthetic_validated"`
