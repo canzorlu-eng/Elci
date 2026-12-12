@@ -14,10 +14,10 @@ function renderAt(path: string) {
 const KIOSK_HEADING = 'İşaret Dili Masası'
 
 describe('app routes', () => {
-  it('redirects the root path to the citizen kiosk', async () => {
+  it('redirects the root path to the stage screen', async () => {
     renderAt('/')
 
-    expect(await screen.findByRole('heading', { level: 1, name: KIOSK_HEADING })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Elçi' })).toBeInTheDocument()
   })
 
   it.each([
