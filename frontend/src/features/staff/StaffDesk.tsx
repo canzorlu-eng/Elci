@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Inbox } from 'lucide-react'
 
 import type { CategoryInfo, RequestStatus, ServiceRequest, StaffEdits } from '../requests/requestApi'
 import { RequestApiError } from '../requests/requestApi'
@@ -176,6 +177,15 @@ export function StaffDesk({ api, replies, pollMs }: Props) {
             isSaving={isSaving}
             onApprove={(edits) => void handleApprove(selected, edits)}
           />
+        )}
+        {!replyTarget && (
+          <div className="flex min-h-80 flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-ink/20 p-8 text-center">
+            <Inbox aria-hidden="true" className="size-12 text-ink/40" />
+            <p className="text-2xl font-bold">Yeni talep bekleniyor</p>
+            <p className="max-w-md text-lg text-ink/70">
+              Vatandaş “Evet, doğru” dediğinde talep burada açılır. Kaydedilmiş bir talebe yanıt vermek için soldan seçin.
+            </p>
+          </div>
         )}
         {replyTarget && (
           <ReplyComposer

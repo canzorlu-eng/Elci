@@ -307,10 +307,11 @@ export function SahneKiosk(props: Props) {
         </div>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-[1.5em]">
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[1.5em]">
         {/* Camera + Push-to-Sign */}
-        <div className="flex min-w-0 flex-col gap-[0.9em]">
-          <div className="relative aspect-4/3 w-full overflow-hidden rounded-[1.1em] bg-murekkep">
+        <div className="flex min-h-0 min-w-0 flex-col gap-[0.9em]">
+          {/* Fills the column's height: the camera is the citizen's main surface. */}
+          <div className="relative min-h-[12em] w-full flex-1 overflow-hidden rounded-[1.1em] bg-murekkep">
             {/* Mirrored for the citizen's comfort only; landmarks come from the unmirrored stream. */}
             <div className="absolute inset-0 -scale-x-100">
               <video ref={video} muted playsInline aria-label="Kamera görüntüsü" className="size-full object-cover" />

@@ -79,6 +79,15 @@
 
 .sahne :focus-visible { outline-color: var(--color-sari); }
 
+/* Light panels on the stage (/staff, /dashboard): the older parts take the stage palette. */
+.sahne-acik {
+  --color-ink: var(--color-murekkep);
+  --color-paper: var(--color-kagit);
+  --color-signal: var(--color-gece-2);
+  font-family: var(--font-elci);
+}
+.sahne .sahne-acik :focus-visible { outline-color: var(--color-gece-2); }
+
 :root {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
