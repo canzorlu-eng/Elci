@@ -19,6 +19,7 @@ from backend.db.sqlite import init_db
 from backend.schemas.health import ComponentState
 from backend.services.health import initial_components
 from backend.services.municipal_catalog import load_catalog
+from backend.services.rag_setup import load_rag
 from backend.services.sign_recognition import RecognitionPolicy, SignRecognizer, SlrPredictor
 from backend.services.slr_poet import ARCHIVE_NAME, load_slr
 
@@ -26,7 +27,7 @@ logger = logging.getLogger("elci")
 
 
 def _startup(app: FastAPI) -> None:
-    """Prepare the database and load the SLR model once; /health reports each part."""
+    """Prepare the database and load the models once; /health reports each part."""
     settings: Settings = app.state.settings
     components = dict(app.state.components)
     try:
@@ -38,6 +39,10 @@ def _startup(app: FastAPI) -> None:
 
     catalog = load_catalog(settings.data_dir)
     app.state.catalog = catalog
+    components["cag_cache"] = ComponentState.READY  # core policies validated with the catalog
+    rag = load_rag(settings, catalog)
+    app.state.rag = rag.service
+    components["rag_hybrid_reranker"] = rag.state
     signs = {entry.autsl_class_id: entry for entry in catalog.vocabulary}
     policy = RecognitionPolicy.from_settings(settings)
     app.state.recognizer_factory = lambda slr: SignRecognizer(slr, signs, policy)

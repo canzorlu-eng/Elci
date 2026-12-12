@@ -53,6 +53,41 @@ def test_demo_phrase_drafts_a_lost_item_request_for_the_right_office(client: Tes
     assert body["citizen_confirmation"]["pictograms"][:2] == ["wallet", "id_card"]
 
 
+def test_draft_carries_the_routed_sop_and_its_core_rules(client: TestClient) -> None:
+    body = _draft(client)
+
+    assert body["rag_context"][0]["parent_id"] == "lost_item_wallet_id_01"
+    assert body["rag_context"][0]["department"] == "Kayıp Eşya Bürosu"
+    assert any("Nüfus Müdürlüğü" in note for note in body["cag_policy_notes"])
+    assert body["latency_ms"]["rag_ms"] >= 0
+    assert body["degraded"] == []
+    stored = client.get(f"/api/v1/requests/{body['request_id']}").json()
+    assert stored["rag_references"][0]["parent_id"] == "lost_item_wallet_id_01"
+
+
+class _BrokenRag:
+    def retrieve(self, query: str, category: str | None) -> None:
+        raise RuntimeError("index corrupted")
+
+
+def test_failing_rag_still_drafts_a_routed_request(client: TestClient) -> None:
+    client.app.state.rag = _BrokenRag()  # type: ignore[attr-defined]
+
+    body = _draft(client)
+
+    assert body["degraded"] == ["rag"]
+    assert body["rag_context"] == []
+    assert body["latency_ms"]["rag_ms"] is None
+    assert body["classification"]["department"] == "Kayıp Eşya Bürosu"
+
+
+def test_startup_reports_cag_ready_and_rag_without_models(client: TestClient) -> None:
+    components = client.get("/api/v1/health").json()["components"]
+
+    assert components["cag_cache"] == "ready"
+    assert components["rag_hybrid_reranker"] == "not_loaded"
+
+
 def test_staff_cannot_approve_before_citizen_confirmation(client: TestClient) -> None:
     request_id = _draft(client)["request_id"]
 

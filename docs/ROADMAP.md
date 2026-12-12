@@ -266,6 +266,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 **Step 3.7 — Orchestrator**
 - **Files:** `backend/services/orchestrator.py`: `asyncio.gather` over RAG, classifier and router (CPU-bound work through `asyncio.to_thread`); per-stage timings; if one branch fails, return a partial result flagged in the response instead of a 500.
 - **Tests:** integration test shows all three branches run and timings are present; a failing RAG still yields a classification and routing.
+- **Done 2026-12-12**, with one deliberate change: stages run **in order**, not through `asyncio.gather`. Routing takes microseconds and a TF-IDF classifier under 1 ms, so only the RAG (~30–70 ms) matters and concurrency would gain nothing. The endpoint is a plain `def` (FastAPI's thread pool). A failing RAG returns the routed draft with `degraded: ["rag"]`, never a 500. Measured with the real models: app startup 2.9 s, draft 29–72 ms end to end. The classifier branch waits on the Dataset #6 decision (Step 3.3).
 
 **Step 3.8 — Request lifecycle API**
 - **Files:** `backend/api/requests.py` (`draft`, `citizen-confirm`, `staff-approve`, `GET /requests?status=`), repositories for `service_requests`.

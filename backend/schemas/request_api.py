@@ -7,6 +7,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from backend.schemas.catalog import GlossId, Key, Urgency
+from backend.schemas.rag import RagHit
 from backend.schemas.request import CommonRequest, Location, ServiceRequest
 from backend.schemas.sign import PlainId
 
@@ -40,6 +41,7 @@ class CitizenConfirmation(_Strict):
 
 class DraftLatency(_Strict):
     orchestrator_ms: Annotated[float, Field(ge=0)]
+    rag_ms: Annotated[float, Field(ge=0)] | None = None  # None when the RAG stage failed
 
 
 class DraftResponse(_Strict):
@@ -48,8 +50,9 @@ class DraftResponse(_Strict):
     common_schema: CommonRequest
     classification: Classification
     citizen_confirmation: CitizenConfirmation
-    rag_context: list[dict[str, object]] = Field(default_factory=list)
+    rag_context: list[RagHit] = Field(default_factory=list)
     cag_policy_notes: list[str] = Field(default_factory=list)
+    degraded: list[Literal["rag"]] = Field(default_factory=list)  # stages that failed
     latency_ms: DraftLatency
 
 

@@ -115,45 +115,57 @@ Converts confirmed glosses into the Common Request Schema, then fans out to Adva
 }
 ```
 
-**Response:**
+**Response (`201`)**, abridged from a real run:
 
 ```json
 {
-  "request_id": "req_9f8a7b",
+  "request_id": "req_3b0c…",
   "status": "DRAFT",
   "common_schema": {
     "intent": "lost_item",
     "location": "Kadıköy",
     "duration": "since_yesterday",
-    "description": "Dün cüzdanımı ve kimliğimi kaybettim.",
-    "urgency": "medium"
+    "description": "Dün cüzdan ve kimlik kayboldu.",
+    "urgency": "medium",
+    "source_glosses": ["CUZDAN", "KIMLIK", "YOK", "DUN"],
+    "missing_slots": []
   },
   "classification": {
-    "category": "Kayıp Eşya",
+    "category": "kayip_esya",
     "department": "Kayıp Eşya Bürosu",
     "suggested_urgency": "medium",
-    "confidence": 0.88,
+    "routing_source": "intent",
+    "confidence": null,
     "advisory_only": true
   },
   "citizen_confirmation": {
-    "question_tr": "Dün cüzdanınızı ve kimliğinizi kaybettiniz, doğru mu?",
+    "question_tr": "Dün cüzdan ve kimlik kayboldu. Doğru mu?",
     "pictograms": ["wallet", "id_card", "clock"]
   },
   "rag_context": [
     {
       "parent_id": "lost_item_wallet_id_01",
-      "retrieval_mode": "hybrid_reranked_parent_doc",
-      "rerank_score": 0.94,
       "title": "Kayıp Cüzdan ve Kimlik Bildirimi",
-      "parent_sop": "Eşyanın kaybolduğu yer (toplu taşıma hattı/durak veya cadde) ve zaman sorulur; toplu taşımada kaybolduysa kayıp eşya kaydı açılır. Kimlik kaybında vatandaş ayrıca Nüfus Müdürlüğü'ne yönlendirilir."
+      "department": "Kayıp Eşya Bürosu",
+      "category": "kayip_esya",
+      "sla": "3 iş günü",
+      "text": "Vatandaşa eşyanın kaybolduğu yer … ve zaman sorulur. …",
+      "score": 0.4233
     }
   ],
   "cag_policy_notes": [
-    "Zorunlu alanlar: kaybolma yeri ve zamanı. Kimlik kaybı Beyaz Masa'da yalnızca yönlendirme gerektirir; yeni kimlik Nüfus Müdürlüğü'nden alınır."
+    "Toplu taşımada kaybolan eşya için kayıp eşya kaydı açılır.",
+    "Gerekli bilgi: kaybolma yeri (hat/durak veya cadde), kaybolma zamanı, eşyanın tanımı."
   ],
-  "latency_ms": { "rag_ms": 42.1, "orchestrator_ms": 68.4, "llm_ms": 410.0 }
+  "degraded": [],
+  "latency_ms": { "orchestrator_ms": 72.0, "rag_ms": 71.7 }
 }
 ```
+
+- `routing_source`: `intent` (routing table), `classifier` or `fallback` (Beyaz Masa); see ROADMAP Step 3.4. `confidence` is set only when the classifier routed.
+- `rag_context` is at most `RAG_TOP_K` SOPs (default 3), restricted to the routed category; `score` is the cross-encoder logit (only the order matters), or the RRF score with reranking off.
+- `degraded: ["rag"]` means retrieval failed: the draft is still valid and routed, `rag_context` is empty and `rag_ms` is `null`.
+- `glosses`: 1–20 vocabulary-style ids (`^[A-Z_]+$`); unknown glosses are kept but never invent slots.
 
 ## 4. Human Approval & Request Creation
 

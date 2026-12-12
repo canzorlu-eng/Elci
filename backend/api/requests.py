@@ -65,7 +65,7 @@ def _resolve_edits(edits: StaffEdits, catalog: MunicipalCatalog) -> StaffEdits:
 
 @router.post("/draft", status_code=201, response_model=DraftResponse)
 def create_draft(body: DraftCreate, request: Request) -> DraftResponse:
-    stored, response = draft_request(body, _catalog(request))
+    stored, response = draft_request(body, _catalog(request), request.app.state.rag)
     insert_request(_db(request), stored)
     return response
 
