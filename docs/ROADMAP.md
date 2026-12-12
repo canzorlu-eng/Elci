@@ -80,7 +80,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 | `data/kb/sops.jsonl` | parent SOP docs + sentence-window children, with `source` tag | Phase 0/3 |
 | `data/eval/rag_queries.jsonl` | 30 labelled queries → expected `parent_id` | Phase 3 |
 | `ml/manifests/{train,val,test}.json` | signer-independent splits (committed, immutable) | Phase 1 |
-| `frontend/public/pictograms/*.svg` | `wallet`, `id_card`, `money`, `home`, `clock`, `road`, `danger`, `tap`, `light`, `wrench`, `bus`, … | Phase 0 |
+| `frontend/src/features/pictograms/pictogramMap.ts` | One pictogram per `icon` key in `vocab_ibb.json` (`wallet`, `id_card`, `money`, `clock`, `danger`, `tap`, …), drawn from Lucide (ISC) and bundled at build time; unknown keys fall back to a generic symbol. A test fails if a vocabulary icon has no pictogram. | Phase 0 |
 | `frontend/public/mediapipe/` | Tasks Vision WASM + holistic landmarker model | Phase 0 |
 | `models/` *(gitignored)* | PoET, embeddings, cross-encoder, whisper, DS6 artifacts | Phase 0+ |
 

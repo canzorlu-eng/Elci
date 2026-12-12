@@ -1,3 +1,4 @@
+import { Pictogram } from '../pictograms/Pictogram'
 import type { Candidate, FallbackOption, RecognizeResponse } from './signApi'
 
 type Props = {
@@ -20,7 +21,8 @@ function percent(confidence: number): string {
 export function DecisionPanel({ result, onSelect, onFallback }: Props) {
   if (result.decision === 'confident') {
     return (
-      <p role="status" className="text-kiosk-lg font-bold text-confident">
+      <p role="status" className="flex items-center gap-6 text-kiosk-lg font-bold text-confident">
+        <Pictogram name={result.selected.icon} className="size-20" />
         Anlaşıldı: {result.selected.label_tr}
       </p>
     )
@@ -64,6 +66,7 @@ export function DecisionPanel({ result, onSelect, onFallback }: Props) {
             onClick={() => onSelect(candidate)}
             className="flex min-h-40 flex-col items-start justify-between rounded-xl border-4 border-ink bg-paper p-6 text-left hover:bg-ink hover:text-paper"
           >
+            <Pictogram name={candidate.icon} />
             <span className="text-kiosk-lg font-black">{candidate.label_tr}</span>{' '}
             <span className="text-kiosk-sm tabular-nums">{percent(candidate.confidence)}</span>
           </button>

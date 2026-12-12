@@ -63,6 +63,7 @@ All software components are free and open-source; zero paid APIs are used.
 | **PoET** (GitHub `JulieLascar/PoET`, commit `dca74c3`; AUTSL weights from the authors' Nextcloud) | Primary pose-based TİD model (AUTSL pretrained, 93.3% Top-1 reported) | **No LICENSE file in the repo** (all rights reserved by default). Used only for this non-commercial prototype, with citation (Lascar et al., VISAPP'26). Code and weights are fetched into gitignored `models/` and are **not** redistributed in this repo. |
 | **nanelimon/complaint-classification-dataset** (Hugging Face dataset) | 6,914 Turkish complaint texts (Dataset #6) | Apache-2.0 (verify on the dataset card) |
 | **İBB Çözüm Merkezi İstatistikleri** | Beyaz Masa category & channel distributions (Dataset #6) | İBB Açık Veri Lisansı |
+| **Lucide** (`lucide-react`) | Citizen-facing pictograms, bundled into the frontend build (no runtime fetch) | ISC |
 | **MediaPipe Holistic**, **ChromaDB**, **Rank-BM25**, **FastAPI**, **React**, **faster-whisper**, **Ollama + Qwen3.5-4B** | Core offline runtime stack | Apache-2.0 / MIT |
 
 > **Licensing Note:** AUTSL and PoET pretrained weights are strictly used for this non-commercial hackathon prototype. Any future commercial deployment requires re-training on commercially licensed or İBB-collected TİD data.

@@ -1,3 +1,5 @@
+import { Pictogram } from '../pictograms/Pictogram'
+
 export interface TrayItem {
   gloss: string
   label_tr: string
@@ -18,8 +20,9 @@ export function GlossTray({ items, onRemoveLast }: Props) {
           // Index is part of the key: the same sign may legitimately appear twice.
           <li
             key={`${index}-${item.gloss}`}
-            className="rounded-lg bg-ink px-5 py-3 text-kiosk-sm font-bold text-paper"
+            className="flex items-center gap-3 rounded-lg bg-ink px-5 py-3 text-kiosk-sm font-bold text-paper"
           >
+            <Pictogram name={item.icon} className="size-8" />
             {item.label_tr}
           </li>
         ))}
