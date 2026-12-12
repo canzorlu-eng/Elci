@@ -166,8 +166,12 @@ def fetch_mediapipe_web(target: Path, _: Options) -> None:
         task.write_bytes(_download(HOLISTIC_TASK_URL))
 
 
-def _hf_model(repo: str) -> Callable[[Path, Options], None]:
-    return lambda target, _options: _hf(repo, target, repo_type="model")
+# Safetensors and tokenizer/config only: no pickled pytorch_model.bin, no TF/ONNX/OpenVINO copies.
+SAFETENSORS_ONLY = ("*.json", "model.safetensors", "sentencepiece.bpe.model", "1_Pooling/*")
+
+
+def _hf_model(repo: str, include: tuple[str, ...] = ()) -> Callable[[Path, Options], None]:
+    return lambda target, _options: _hf(repo, target, repo_type="model", include=include)
 
 
 def fetch_ds6(target: Path, _: Options) -> None:
@@ -185,9 +189,13 @@ ASSETS: tuple[Asset, ...] = (
     Asset(
         "embeddings",
         "models/embeddings",
-        _hf_model("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"),
+        _hf_model("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", SAFETENSORS_ONLY),
     ),
-    Asset("reranker", "models/reranker", _hf_model("cross-encoder/mmarco-mMiniLMv2-L12-H384-v1")),
+    Asset(
+        "reranker",
+        "models/reranker",
+        _hf_model("cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", SAFETENSORS_ONLY),
+    ),
     Asset("whisper", "models/whisper-small", _hf_model("Systran/faster-whisper-small")),
     Asset("ds6", "data/raw/ds6", fetch_ds6),
     Asset("autsl", "data/raw/autsl", fetch_autsl),

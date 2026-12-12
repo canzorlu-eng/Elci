@@ -210,3 +210,17 @@ def test_main_runs_only_the_requested_assets(
 
     assert fetch_assets.main() == 0
     assert fetched == ["poet"]
+
+
+@pytest.mark.parametrize("name", ["embeddings", "reranker"])
+def test_text_models_download_safetensors_only(
+    tmp_path: Path, commands: list[tuple[str, ...]], name: str
+) -> None:
+    asset = next(a for a in fetch_assets.ASSETS if a.name == name)
+
+    asset.fetch(tmp_path, fetch_assets.Options(skip_train=False))
+
+    [command] = commands
+    includes = [command[i + 1] for i, arg in enumerate(command) if arg == "--include"]
+    assert "model.safetensors" in includes
+    assert not any(".bin" in pattern or pattern in {"*", "*.*"} for pattern in includes)
