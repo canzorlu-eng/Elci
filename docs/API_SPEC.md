@@ -29,7 +29,9 @@ Returns service readiness and offline component status.
 
 ### `POST /api/v1/sign/recognize`
 
-Accepts one Push-to-Sign landmark sequence, resamples deterministically to 48 frames, runs PoET, and applies the 3-tier confidence policy.
+Accepts one Push-to-Sign landmark sequence (1–300 frames; one capture = one sign), prepares it with PoET's own recipe (ROADMAP D17: cut hand-less ends, copy-pad or downsample to 128 frames), runs PoET with the vocabulary mask, and applies the 3-tier confidence policy.
+
+Each frame carries the four MediaPipe Holistic groups as normalized `[x, y]` or `[x, y, z]` points in `[-1, 2]`. A group is either empty (not detected) or complete: `pose` 33, `face` 468–478, each hand 21. Any other field is refused, so images can never be sent. If no frame contains a hand, the clip is rejected without running the model.
 
 **Request:**
 
@@ -40,9 +42,10 @@ Accepts one Push-to-Sign landmark sequence, resamples deterministically to 48 fr
   "mediapipe_ms": 142.5,
   "frames": [
     {
-      "pose": [[0.51, 0.42, -0.10]],
-      "left_hand": [[0.32, 0.55, -0.05]],
-      "right_hand": [[0.68, 0.54, -0.04]]
+      "pose": [[0.51, 0.42], "… 33 points"],
+      "face": [[0.50, 0.30], "… 478 points"],
+      "left_hand": [],
+      "right_hand": [[0.68, 0.54], "… 21 points"]
     }
   ]
 }
@@ -189,3 +192,5 @@ Standard JSON error envelope for all `4xx`/`5xx` responses:
   "details": {}
 }
 ```
+
+Codes used so far: `INVALID_REQUEST` (422; `details.errors` lists each failing field's `loc` and `msg`, never the submitted value), `SLR_NOT_READY` (503; model archive missing or failed to load), `NOT_FOUND` (404), `INTERNAL_ERROR` (500). Messages are Turkish, because the kiosk shows them.

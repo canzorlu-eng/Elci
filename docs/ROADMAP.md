@@ -170,11 +170,13 @@ These settle gaps and contradictions found when the docs were reviewed together.
 **Step 2.1 — Schemas & validation**
 - **Files:** `backend/schemas/sign.py` (`LandmarkFrame`, `RecognizeRequest`, `RecognizeResponse`, `Candidate`).
 - **Tests first:** reject an empty `frames` list, more than 300 frames, NaN or out-of-range coordinates, and missing landmark groups. All errors use the standard envelope (`API_SPEC.md` §7).
+- **Done 2026-12-12:** `extra="forbid"` also refuses any field besides landmarks (KVKK). Each group is empty or has the exact Holistic point count. Responses form a discriminated union that matches the kiosk's zod schema.
 
 **Step 2.2 — Preprocessing**
 - **Files:** `backend/services/preprocessing.py`.
 - **Tests first:** `tests/unit/test_preprocessing.py`: shoulder-centred, scale-normalized output; any input length T → exactly 48 frames by linear interpolation (no zero padding); deterministic indices on repeated calls; missing-hand frames handled (interpolate, else zero plus mask).
 - **Traces:** FR-003 · **Commit:** `feat: add landmark normalization and 48-frame resampling`
+- **Superseded by D17 (2026-12-12):** PoET was trained on its own recipe, not the 48-frame linear resample. `poet_features` (Step 1.3) plus `backend/services/sequence.py` reproduce it: cut hand-less ends, copy-pad or downsample to 128 frames. `tests/unit/test_sequence.py` checks exact equality with PoET's `preprocess`. Commit: `feat: add poet-compatible sequence preparation`.
 
 **Step 2.3 — Confidence policy**
 - **Files:** `backend/services/confidence_policy.py` *(new, pure function; thresholds from D9)*.
@@ -184,11 +186,13 @@ These settle gaps and contradictions found when the docs were reviewed together.
 **Step 2.4 — SLR service**
 - **Files:** `backend/services/slr_poet.py`. The model loads once at app startup (lifespan), applies the vocabulary mask (D10), returns top-k plus `slr_ms`, and `/health` reports `slr_model`.
 - **Tests:** a unit test with a stub model checks that masking and re-normalization sum to 1 and that out-of-vocabulary classes are never returned.
+- **Done 2026-12-12:** `ml/export_poet.py` writes a `torch.export` archive (`models/poet/poet_autsl.pt2`, gitignored; max difference from PoET 6e-6). The backend loads only that archive, with no PoET source and no unpickling. Backend path on the 807 test clips: vocabulary Top-1 95.9% (same as the gate); `slr_ms` p50 163 / p95 279 on CPU. `vocab_mass` (unmasked probability inside the vocabulary) is returned for the open OOV risk; its p5 on in-vocabulary clips is 0.32, so it isn't a reject signal yet.
 
 **Step 2.5 — Recognize endpoint + DB bootstrap**
 - **Files:** `backend/api/sign.py`, `backend/db/sqlite.py` (schema from `DATA_MODEL.md` §3, created at startup), `backend/db/repositories.py` (telemetry insert).
 - **Tests first:** `tests/integration/test_sign_recognize.py`: a fixture landmark JSON returns a valid response, and one `telemetry_events` row is written with `decision_type`, `top1_confidence`, `margin` and `slr_ms`.
 - **Traces:** FR-002, FR-004 · **Commit:** `feat: add sign recognition endpoint with telemetry`
+- **Done 2026-12-12:** a clip with no hand in any frame is rejected without running the model. Body validation runs before the model-ready check (422 before 503). Validation errors list fields but never echo values. A failed telemetry insert is logged and doesn't fail the citizen's request.
 
 **Step 2.6 — Citizen Kiosk: Push-to-Sign**
 - **Files:** `frontend/src/features/kiosk/*` (MediaPipe loader from `/mediapipe/`, a capture hook with a Start/Stop button and Spacebar, the API client, decision views: confident, Top-3 cards, reject prompt with retry/text/interpreter, the gloss tray).
@@ -337,7 +341,7 @@ Cut from the top, one rung at a time, and re-check the schedule after each cut:
 | --- | --- | --- |
 | FR-001 Landmarks in browser, no video | 0.3 (D4), 2.6 | `tests/e2e/` network assertion + manual DevTools check |
 | FR-002 Push-to-Sign over REST | 2.5, 2.6 | `tests/integration/test_sign_recognize.py` |
-| FR-003 Normalize + 48-frame resample | 2.2 | `tests/unit/test_preprocessing.py` |
+| FR-003 Normalize + resample (PoET recipe, D17) | 1.3, 2.2 | `tests/unit/test_preprocessing.py`, `tests/unit/test_sequence.py` |
 | FR-004 3-tier confidence policy | 2.3, 2.4 | `tests/unit/test_confidence_policy.py` |
 | FR-005 Split before augmentation, no flip | 1.2, 2.7 | `tests/unit/test_split_signers.py`, `tests/unit/test_augment_tid.py` |
 | FR-006 Glosses → Common Request Schema | 3.1 | `tests/unit/test_intent_slot.py` |

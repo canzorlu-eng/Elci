@@ -22,7 +22,8 @@ from numpy.typing import NDArray
 from backend.services.preprocessing import FEATURE_DIM, HolisticClip, poet_features
 from backend.services.sequence import SequenceConfig, prepare_sequence
 
-SLR_ARCHIVE = Path("models/poet/poet_autsl.pt2")
+ARCHIVE_NAME = Path("poet/poet_autsl.pt2")  # relative to Settings.models_dir
+SLR_ARCHIVE = Path("models") / ARCHIVE_NAME
 META_FILE = "elci_meta.json"
 MS_PER_SECOND = 1000.0
 
