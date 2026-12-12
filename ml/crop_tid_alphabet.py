@@ -91,9 +91,9 @@ def crop_letters(source: Path, out_dir: Path) -> dict[str, str]:
     for top, bottom, letters in ROWS:
         for letter, left, right in letters:
             crop = image.crop((left, top, right, bottom))
-            crop = crop.resize((crop.width * SCALE, crop.height * SCALE), Image.LANCZOS)
+            crop = crop.resize((crop.width * SCALE, crop.height * SCALE), Image.Resampling.LANCZOS)
             corner = image.crop((left, top, left + 6, top + 6))
-            background = corner.resize((1, 1), Image.BOX).getpixel((0, 0))
+            background = corner.resize((1, 1), Image.Resampling.BOX).getpixel((0, 0))
             card = Image.new("RGB", CARD, background)
             card.paste(crop, ((CARD[0] - crop.width) // 2, (CARD[1] - crop.height) // 2))
             name = f"{SLUGS.get(letter, letter.lower())}.webp"
