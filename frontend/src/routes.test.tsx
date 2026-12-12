@@ -24,6 +24,7 @@ describe('app routes', () => {
     ['/kiosk', KIOSK_HEADING],
     ['/staff', 'Görevli Ekranı'],
     ['/dashboard', 'Kurumsal Panel'],
+    ['/sahne', 'Elçi'],
   ])('renders %s', async (path, heading) => {
     renderAt(path)
 
