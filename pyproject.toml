@@ -35,8 +35,9 @@ markers = [
 ]
 
 [tool.coverage.run]
-source = ["backend", "ml"]
-omit = ["*/__init__.py"]
+source = ["backend", "ml", "scripts"]
+# poet_smoke_test is a by-hand diagnostic that needs PoET and a 2.8 GB AUTSL shard (Step 0.4).
+omit = ["*/__init__.py", "ml/poet_smoke_test.py"]
 
 [tool.ruff]
 line-length = 100

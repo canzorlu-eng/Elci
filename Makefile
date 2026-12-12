@@ -56,8 +56,8 @@ define not_yet
 	@echo "'$@' is not implemented yet — see docs/ROADMAP.md $(1)"; exit 1
 endef
 
-fetch-models: ## Download all models, datasets and MediaPipe assets (Step 0.3)
-	$(call not_yet,Step 0.3)
+fetch-models: ## Download all models, datasets and MediaPipe assets (idempotent; ARGS="--skip-train --with-llm")
+	$(UV) run --no-sync python -m scripts.fetch_assets $(ARGS)
 
 extract-landmarks: ## Extract MediaPipe Holistic landmarks from Dataset #2 (Step 0.6)
 	$(call not_yet,Step 0.6)
