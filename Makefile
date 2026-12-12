@@ -62,8 +62,8 @@ fetch-models: ## Download all models, datasets and MediaPipe assets (idempotent;
 extract-landmarks: ## Extract MediaPipe Holistic landmarks from Dataset #2 (Step 0.6)
 	$(call not_yet,Step 0.6)
 
-split: ## Write signer-independent split manifests (Step 1.2)
-	$(call not_yet,Step 1.2)
+split: ## Write the locked signer-independent split manifests (ARGS=--all-classes for all 226)
+	$(UV) run --no-sync python -m ml.split_signers $(ARGS)
 
 train-slr: ## Fine-tune PoET on augmented train split (Step 2.7)
 	$(call not_yet,Step 2.7)

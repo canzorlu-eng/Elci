@@ -1,0 +1,4053 @@
+{
+ "meta": {
+  "source": "AUTSL official signer-independent split (verified, not re-drawn)",
+  "split": "test",
+  "classes": "vocab_ibb",
+  "clips": 807,
+  "signers": [
+   "signer14",
+   "signer27",
+   "signer30",
+   "signer34",
+   "signer39",
+   "signer6"
+  ]
+ },
+ "samples": [
+  {
+   "video_id": "signer14_sample100",
+   "signer_id": "signer14",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer14_sample109",
+   "signer_id": "signer14",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer14_sample11",
+   "signer_id": "signer14",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer14_sample118",
+   "signer_id": "signer14",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer14_sample119",
+   "signer_id": "signer14",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer14_sample133",
+   "signer_id": "signer14",
+   "class_id": 52
+  },
+  {
+   "video_id": "signer14_sample137",
+   "signer_id": "signer14",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer14_sample138",
+   "signer_id": "signer14",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer14_sample141",
+   "signer_id": "signer14",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer14_sample148",
+   "signer_id": "signer14",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer14_sample15",
+   "signer_id": "signer14",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer14_sample154",
+   "signer_id": "signer14",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer14_sample156",
+   "signer_id": "signer14",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer14_sample158",
+   "signer_id": "signer14",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer14_sample163",
+   "signer_id": "signer14",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer14_sample167",
+   "signer_id": "signer14",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer14_sample187",
+   "signer_id": "signer14",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer14_sample188",
+   "signer_id": "signer14",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer14_sample189",
+   "signer_id": "signer14",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer14_sample19",
+   "signer_id": "signer14",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer14_sample194",
+   "signer_id": "signer14",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer14_sample196",
+   "signer_id": "signer14",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer14_sample198",
+   "signer_id": "signer14",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer14_sample206",
+   "signer_id": "signer14",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer14_sample21",
+   "signer_id": "signer14",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer14_sample214",
+   "signer_id": "signer14",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer14_sample215",
+   "signer_id": "signer14",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer14_sample217",
+   "signer_id": "signer14",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer14_sample218",
+   "signer_id": "signer14",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer14_sample223",
+   "signer_id": "signer14",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer14_sample225",
+   "signer_id": "signer14",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer14_sample229",
+   "signer_id": "signer14",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer14_sample23",
+   "signer_id": "signer14",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer14_sample232",
+   "signer_id": "signer14",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer14_sample241",
+   "signer_id": "signer14",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer14_sample242",
+   "signer_id": "signer14",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer14_sample244",
+   "signer_id": "signer14",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer14_sample248",
+   "signer_id": "signer14",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer14_sample257",
+   "signer_id": "signer14",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer14_sample258",
+   "signer_id": "signer14",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer14_sample26",
+   "signer_id": "signer14",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer14_sample268",
+   "signer_id": "signer14",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer14_sample271",
+   "signer_id": "signer14",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer14_sample272",
+   "signer_id": "signer14",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer14_sample273",
+   "signer_id": "signer14",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer14_sample275",
+   "signer_id": "signer14",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer14_sample276",
+   "signer_id": "signer14",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer14_sample283",
+   "signer_id": "signer14",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer14_sample286",
+   "signer_id": "signer14",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer14_sample296",
+   "signer_id": "signer14",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer14_sample298",
+   "signer_id": "signer14",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer14_sample299",
+   "signer_id": "signer14",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer14_sample302",
+   "signer_id": "signer14",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer14_sample309",
+   "signer_id": "signer14",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer14_sample310",
+   "signer_id": "signer14",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer14_sample312",
+   "signer_id": "signer14",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer14_sample321",
+   "signer_id": "signer14",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer14_sample323",
+   "signer_id": "signer14",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer14_sample324",
+   "signer_id": "signer14",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer14_sample339",
+   "signer_id": "signer14",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer14_sample34",
+   "signer_id": "signer14",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer14_sample340",
+   "signer_id": "signer14",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer14_sample343",
+   "signer_id": "signer14",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer14_sample344",
+   "signer_id": "signer14",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer14_sample36",
+   "signer_id": "signer14",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer14_sample363",
+   "signer_id": "signer14",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer14_sample364",
+   "signer_id": "signer14",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer14_sample367",
+   "signer_id": "signer14",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer14_sample374",
+   "signer_id": "signer14",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer14_sample377",
+   "signer_id": "signer14",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer14_sample388",
+   "signer_id": "signer14",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer14_sample392",
+   "signer_id": "signer14",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer14_sample4",
+   "signer_id": "signer14",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer14_sample41",
+   "signer_id": "signer14",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer14_sample416",
+   "signer_id": "signer14",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer14_sample419",
+   "signer_id": "signer14",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer14_sample420",
+   "signer_id": "signer14",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer14_sample425",
+   "signer_id": "signer14",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer14_sample428",
+   "signer_id": "signer14",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer14_sample46",
+   "signer_id": "signer14",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer14_sample47",
+   "signer_id": "signer14",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer14_sample48",
+   "signer_id": "signer14",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer14_sample50",
+   "signer_id": "signer14",
+   "class_id": 52
+  },
+  {
+   "video_id": "signer14_sample55",
+   "signer_id": "signer14",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer14_sample56",
+   "signer_id": "signer14",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer14_sample58",
+   "signer_id": "signer14",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer14_sample7",
+   "signer_id": "signer14",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer14_sample73",
+   "signer_id": "signer14",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer14_sample77",
+   "signer_id": "signer14",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer14_sample78",
+   "signer_id": "signer14",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer14_sample79",
+   "signer_id": "signer14",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer14_sample80",
+   "signer_id": "signer14",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer14_sample85",
+   "signer_id": "signer14",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer14_sample89",
+   "signer_id": "signer14",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer14_sample95",
+   "signer_id": "signer14",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer14_sample97",
+   "signer_id": "signer14",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer27_sample101",
+   "signer_id": "signer27",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer27_sample108",
+   "signer_id": "signer27",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer27_sample110",
+   "signer_id": "signer27",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer27_sample111",
+   "signer_id": "signer27",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer27_sample117",
+   "signer_id": "signer27",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer27_sample118",
+   "signer_id": "signer27",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer27_sample119",
+   "signer_id": "signer27",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer27_sample126",
+   "signer_id": "signer27",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer27_sample13",
+   "signer_id": "signer27",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer27_sample130",
+   "signer_id": "signer27",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer27_sample132",
+   "signer_id": "signer27",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer27_sample14",
+   "signer_id": "signer27",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer27_sample145",
+   "signer_id": "signer27",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer27_sample149",
+   "signer_id": "signer27",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer27_sample158",
+   "signer_id": "signer27",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer27_sample16",
+   "signer_id": "signer27",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer27_sample162",
+   "signer_id": "signer27",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer27_sample164",
+   "signer_id": "signer27",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer27_sample165",
+   "signer_id": "signer27",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer27_sample169",
+   "signer_id": "signer27",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer27_sample170",
+   "signer_id": "signer27",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer27_sample178",
+   "signer_id": "signer27",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer27_sample181",
+   "signer_id": "signer27",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer27_sample186",
+   "signer_id": "signer27",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer27_sample189",
+   "signer_id": "signer27",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer27_sample197",
+   "signer_id": "signer27",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer27_sample205",
+   "signer_id": "signer27",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer27_sample206",
+   "signer_id": "signer27",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer27_sample215",
+   "signer_id": "signer27",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer27_sample217",
+   "signer_id": "signer27",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer27_sample218",
+   "signer_id": "signer27",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer27_sample222",
+   "signer_id": "signer27",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer27_sample228",
+   "signer_id": "signer27",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer27_sample230",
+   "signer_id": "signer27",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer27_sample236",
+   "signer_id": "signer27",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer27_sample241",
+   "signer_id": "signer27",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer27_sample247",
+   "signer_id": "signer27",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer27_sample25",
+   "signer_id": "signer27",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer27_sample250",
+   "signer_id": "signer27",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer27_sample251",
+   "signer_id": "signer27",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer27_sample262",
+   "signer_id": "signer27",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer27_sample263",
+   "signer_id": "signer27",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer27_sample264",
+   "signer_id": "signer27",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer27_sample268",
+   "signer_id": "signer27",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer27_sample270",
+   "signer_id": "signer27",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer27_sample272",
+   "signer_id": "signer27",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer27_sample28",
+   "signer_id": "signer27",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer27_sample280",
+   "signer_id": "signer27",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer27_sample287",
+   "signer_id": "signer27",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer27_sample288",
+   "signer_id": "signer27",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer27_sample29",
+   "signer_id": "signer27",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer27_sample292",
+   "signer_id": "signer27",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer27_sample299",
+   "signer_id": "signer27",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer27_sample300",
+   "signer_id": "signer27",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer27_sample304",
+   "signer_id": "signer27",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer27_sample311",
+   "signer_id": "signer27",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer27_sample318",
+   "signer_id": "signer27",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer27_sample319",
+   "signer_id": "signer27",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer27_sample325",
+   "signer_id": "signer27",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer27_sample326",
+   "signer_id": "signer27",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer27_sample331",
+   "signer_id": "signer27",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer27_sample336",
+   "signer_id": "signer27",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer27_sample342",
+   "signer_id": "signer27",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer27_sample343",
+   "signer_id": "signer27",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer27_sample347",
+   "signer_id": "signer27",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer27_sample36",
+   "signer_id": "signer27",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer27_sample370",
+   "signer_id": "signer27",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer27_sample374",
+   "signer_id": "signer27",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer27_sample389",
+   "signer_id": "signer27",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer27_sample391",
+   "signer_id": "signer27",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer27_sample395",
+   "signer_id": "signer27",
+   "class_id": 52
+  },
+  {
+   "video_id": "signer27_sample396",
+   "signer_id": "signer27",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer27_sample398",
+   "signer_id": "signer27",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer27_sample401",
+   "signer_id": "signer27",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer27_sample403",
+   "signer_id": "signer27",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer27_sample404",
+   "signer_id": "signer27",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer27_sample405",
+   "signer_id": "signer27",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer27_sample406",
+   "signer_id": "signer27",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer27_sample407",
+   "signer_id": "signer27",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer27_sample411",
+   "signer_id": "signer27",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer27_sample414",
+   "signer_id": "signer27",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer27_sample422",
+   "signer_id": "signer27",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer27_sample423",
+   "signer_id": "signer27",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer27_sample427",
+   "signer_id": "signer27",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer27_sample43",
+   "signer_id": "signer27",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer27_sample438",
+   "signer_id": "signer27",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer27_sample440",
+   "signer_id": "signer27",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer27_sample452",
+   "signer_id": "signer27",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer27_sample453",
+   "signer_id": "signer27",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer27_sample454",
+   "signer_id": "signer27",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer27_sample460",
+   "signer_id": "signer27",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer27_sample461",
+   "signer_id": "signer27",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer27_sample469",
+   "signer_id": "signer27",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer27_sample478",
+   "signer_id": "signer27",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer27_sample480",
+   "signer_id": "signer27",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer27_sample481",
+   "signer_id": "signer27",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer27_sample484",
+   "signer_id": "signer27",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer27_sample492",
+   "signer_id": "signer27",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer27_sample498",
+   "signer_id": "signer27",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer27_sample499",
+   "signer_id": "signer27",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer27_sample502",
+   "signer_id": "signer27",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer27_sample507",
+   "signer_id": "signer27",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer27_sample509",
+   "signer_id": "signer27",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer27_sample52",
+   "signer_id": "signer27",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer27_sample523",
+   "signer_id": "signer27",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer27_sample531",
+   "signer_id": "signer27",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer27_sample534",
+   "signer_id": "signer27",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer27_sample539",
+   "signer_id": "signer27",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer27_sample54",
+   "signer_id": "signer27",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer27_sample546",
+   "signer_id": "signer27",
+   "class_id": 52
+  },
+  {
+   "video_id": "signer27_sample547",
+   "signer_id": "signer27",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer27_sample55",
+   "signer_id": "signer27",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer27_sample568",
+   "signer_id": "signer27",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer27_sample57",
+   "signer_id": "signer27",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer27_sample579",
+   "signer_id": "signer27",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer27_sample582",
+   "signer_id": "signer27",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer27_sample586",
+   "signer_id": "signer27",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer27_sample601",
+   "signer_id": "signer27",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer27_sample604",
+   "signer_id": "signer27",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer27_sample606",
+   "signer_id": "signer27",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer27_sample612",
+   "signer_id": "signer27",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer27_sample615",
+   "signer_id": "signer27",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer27_sample621",
+   "signer_id": "signer27",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer27_sample622",
+   "signer_id": "signer27",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer27_sample629",
+   "signer_id": "signer27",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer27_sample630",
+   "signer_id": "signer27",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer27_sample632",
+   "signer_id": "signer27",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer27_sample633",
+   "signer_id": "signer27",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer27_sample634",
+   "signer_id": "signer27",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer27_sample637",
+   "signer_id": "signer27",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer27_sample65",
+   "signer_id": "signer27",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer27_sample67",
+   "signer_id": "signer27",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer27_sample7",
+   "signer_id": "signer27",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer27_sample70",
+   "signer_id": "signer27",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer27_sample79",
+   "signer_id": "signer27",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer27_sample83",
+   "signer_id": "signer27",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer27_sample84",
+   "signer_id": "signer27",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer27_sample86",
+   "signer_id": "signer27",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer30_sample103",
+   "signer_id": "signer30",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer30_sample106",
+   "signer_id": "signer30",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer30_sample113",
+   "signer_id": "signer30",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer30_sample122",
+   "signer_id": "signer30",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer30_sample127",
+   "signer_id": "signer30",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer30_sample131",
+   "signer_id": "signer30",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer30_sample145",
+   "signer_id": "signer30",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer30_sample146",
+   "signer_id": "signer30",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer30_sample15",
+   "signer_id": "signer30",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer30_sample153",
+   "signer_id": "signer30",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer30_sample158",
+   "signer_id": "signer30",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer30_sample16",
+   "signer_id": "signer30",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer30_sample160",
+   "signer_id": "signer30",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer30_sample169",
+   "signer_id": "signer30",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer30_sample17",
+   "signer_id": "signer30",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer30_sample174",
+   "signer_id": "signer30",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer30_sample179",
+   "signer_id": "signer30",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer30_sample182",
+   "signer_id": "signer30",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer30_sample185",
+   "signer_id": "signer30",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer30_sample186",
+   "signer_id": "signer30",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer30_sample191",
+   "signer_id": "signer30",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer30_sample194",
+   "signer_id": "signer30",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer30_sample199",
+   "signer_id": "signer30",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer30_sample200",
+   "signer_id": "signer30",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer30_sample203",
+   "signer_id": "signer30",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer30_sample204",
+   "signer_id": "signer30",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer30_sample205",
+   "signer_id": "signer30",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer30_sample206",
+   "signer_id": "signer30",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer30_sample208",
+   "signer_id": "signer30",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer30_sample217",
+   "signer_id": "signer30",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer30_sample225",
+   "signer_id": "signer30",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer30_sample226",
+   "signer_id": "signer30",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer30_sample229",
+   "signer_id": "signer30",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer30_sample232",
+   "signer_id": "signer30",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer30_sample237",
+   "signer_id": "signer30",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer30_sample240",
+   "signer_id": "signer30",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer30_sample242",
+   "signer_id": "signer30",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer30_sample246",
+   "signer_id": "signer30",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer30_sample249",
+   "signer_id": "signer30",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer30_sample253",
+   "signer_id": "signer30",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer30_sample282",
+   "signer_id": "signer30",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer30_sample294",
+   "signer_id": "signer30",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer30_sample295",
+   "signer_id": "signer30",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer30_sample296",
+   "signer_id": "signer30",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer30_sample299",
+   "signer_id": "signer30",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer30_sample308",
+   "signer_id": "signer30",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer30_sample318",
+   "signer_id": "signer30",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer30_sample337",
+   "signer_id": "signer30",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer30_sample338",
+   "signer_id": "signer30",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer30_sample34",
+   "signer_id": "signer30",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer30_sample340",
+   "signer_id": "signer30",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer30_sample347",
+   "signer_id": "signer30",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer30_sample355",
+   "signer_id": "signer30",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer30_sample361",
+   "signer_id": "signer30",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer30_sample367",
+   "signer_id": "signer30",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer30_sample377",
+   "signer_id": "signer30",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer30_sample389",
+   "signer_id": "signer30",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer30_sample390",
+   "signer_id": "signer30",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer30_sample393",
+   "signer_id": "signer30",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer30_sample396",
+   "signer_id": "signer30",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer30_sample397",
+   "signer_id": "signer30",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer30_sample4",
+   "signer_id": "signer30",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer30_sample40",
+   "signer_id": "signer30",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer30_sample400",
+   "signer_id": "signer30",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer30_sample405",
+   "signer_id": "signer30",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer30_sample419",
+   "signer_id": "signer30",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer30_sample420",
+   "signer_id": "signer30",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer30_sample421",
+   "signer_id": "signer30",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer30_sample427",
+   "signer_id": "signer30",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer30_sample428",
+   "signer_id": "signer30",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer30_sample431",
+   "signer_id": "signer30",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer30_sample432",
+   "signer_id": "signer30",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer30_sample433",
+   "signer_id": "signer30",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer30_sample436",
+   "signer_id": "signer30",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer30_sample437",
+   "signer_id": "signer30",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer30_sample451",
+   "signer_id": "signer30",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer30_sample455",
+   "signer_id": "signer30",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer30_sample457",
+   "signer_id": "signer30",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer30_sample46",
+   "signer_id": "signer30",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer30_sample460",
+   "signer_id": "signer30",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer30_sample463",
+   "signer_id": "signer30",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer30_sample464",
+   "signer_id": "signer30",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer30_sample465",
+   "signer_id": "signer30",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer30_sample47",
+   "signer_id": "signer30",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer30_sample473",
+   "signer_id": "signer30",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer30_sample480",
+   "signer_id": "signer30",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer30_sample487",
+   "signer_id": "signer30",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer30_sample488",
+   "signer_id": "signer30",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer30_sample490",
+   "signer_id": "signer30",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer30_sample492",
+   "signer_id": "signer30",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer30_sample493",
+   "signer_id": "signer30",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer30_sample495",
+   "signer_id": "signer30",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer30_sample497",
+   "signer_id": "signer30",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer30_sample504",
+   "signer_id": "signer30",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer30_sample507",
+   "signer_id": "signer30",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer30_sample508",
+   "signer_id": "signer30",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer30_sample515",
+   "signer_id": "signer30",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer30_sample523",
+   "signer_id": "signer30",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer30_sample526",
+   "signer_id": "signer30",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer30_sample535",
+   "signer_id": "signer30",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer30_sample536",
+   "signer_id": "signer30",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer30_sample545",
+   "signer_id": "signer30",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer30_sample547",
+   "signer_id": "signer30",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer30_sample548",
+   "signer_id": "signer30",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer30_sample561",
+   "signer_id": "signer30",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer30_sample573",
+   "signer_id": "signer30",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer30_sample575",
+   "signer_id": "signer30",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer30_sample58",
+   "signer_id": "signer30",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer30_sample582",
+   "signer_id": "signer30",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer30_sample587",
+   "signer_id": "signer30",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer30_sample597",
+   "signer_id": "signer30",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer30_sample60",
+   "signer_id": "signer30",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer30_sample600",
+   "signer_id": "signer30",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer30_sample603",
+   "signer_id": "signer30",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer30_sample607",
+   "signer_id": "signer30",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer30_sample608",
+   "signer_id": "signer30",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer30_sample618",
+   "signer_id": "signer30",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer30_sample620",
+   "signer_id": "signer30",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer30_sample622",
+   "signer_id": "signer30",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer30_sample623",
+   "signer_id": "signer30",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer30_sample633",
+   "signer_id": "signer30",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer30_sample637",
+   "signer_id": "signer30",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer30_sample638",
+   "signer_id": "signer30",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer30_sample639",
+   "signer_id": "signer30",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer30_sample64",
+   "signer_id": "signer30",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer30_sample640",
+   "signer_id": "signer30",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer30_sample641",
+   "signer_id": "signer30",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer30_sample644",
+   "signer_id": "signer30",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer30_sample647",
+   "signer_id": "signer30",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer30_sample648",
+   "signer_id": "signer30",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer30_sample649",
+   "signer_id": "signer30",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer30_sample656",
+   "signer_id": "signer30",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer30_sample657",
+   "signer_id": "signer30",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer30_sample73",
+   "signer_id": "signer30",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer30_sample77",
+   "signer_id": "signer30",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer30_sample8",
+   "signer_id": "signer30",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer30_sample87",
+   "signer_id": "signer30",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer30_sample92",
+   "signer_id": "signer30",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer30_sample95",
+   "signer_id": "signer30",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer34_sample100",
+   "signer_id": "signer34",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer34_sample101",
+   "signer_id": "signer34",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer34_sample103",
+   "signer_id": "signer34",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer34_sample104",
+   "signer_id": "signer34",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer34_sample105",
+   "signer_id": "signer34",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer34_sample108",
+   "signer_id": "signer34",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer34_sample109",
+   "signer_id": "signer34",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer34_sample126",
+   "signer_id": "signer34",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer34_sample127",
+   "signer_id": "signer34",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer34_sample128",
+   "signer_id": "signer34",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer34_sample129",
+   "signer_id": "signer34",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer34_sample134",
+   "signer_id": "signer34",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer34_sample136",
+   "signer_id": "signer34",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer34_sample140",
+   "signer_id": "signer34",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer34_sample141",
+   "signer_id": "signer34",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer34_sample143",
+   "signer_id": "signer34",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer34_sample15",
+   "signer_id": "signer34",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer34_sample155",
+   "signer_id": "signer34",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer34_sample164",
+   "signer_id": "signer34",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer34_sample165",
+   "signer_id": "signer34",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer34_sample17",
+   "signer_id": "signer34",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer34_sample18",
+   "signer_id": "signer34",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer34_sample181",
+   "signer_id": "signer34",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer34_sample186",
+   "signer_id": "signer34",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer34_sample188",
+   "signer_id": "signer34",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer34_sample190",
+   "signer_id": "signer34",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer34_sample191",
+   "signer_id": "signer34",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer34_sample194",
+   "signer_id": "signer34",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer34_sample197",
+   "signer_id": "signer34",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer34_sample213",
+   "signer_id": "signer34",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer34_sample216",
+   "signer_id": "signer34",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer34_sample217",
+   "signer_id": "signer34",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer34_sample219",
+   "signer_id": "signer34",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer34_sample225",
+   "signer_id": "signer34",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer34_sample226",
+   "signer_id": "signer34",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer34_sample233",
+   "signer_id": "signer34",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer34_sample236",
+   "signer_id": "signer34",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer34_sample239",
+   "signer_id": "signer34",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer34_sample249",
+   "signer_id": "signer34",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer34_sample254",
+   "signer_id": "signer34",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer34_sample255",
+   "signer_id": "signer34",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer34_sample257",
+   "signer_id": "signer34",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer34_sample261",
+   "signer_id": "signer34",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer34_sample264",
+   "signer_id": "signer34",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer34_sample267",
+   "signer_id": "signer34",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer34_sample275",
+   "signer_id": "signer34",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer34_sample284",
+   "signer_id": "signer34",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer34_sample29",
+   "signer_id": "signer34",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer34_sample297",
+   "signer_id": "signer34",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer34_sample302",
+   "signer_id": "signer34",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer34_sample303",
+   "signer_id": "signer34",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer34_sample306",
+   "signer_id": "signer34",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer34_sample31",
+   "signer_id": "signer34",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer34_sample311",
+   "signer_id": "signer34",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer34_sample312",
+   "signer_id": "signer34",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer34_sample313",
+   "signer_id": "signer34",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer34_sample314",
+   "signer_id": "signer34",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer34_sample317",
+   "signer_id": "signer34",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer34_sample327",
+   "signer_id": "signer34",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer34_sample332",
+   "signer_id": "signer34",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer34_sample333",
+   "signer_id": "signer34",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer34_sample336",
+   "signer_id": "signer34",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer34_sample341",
+   "signer_id": "signer34",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer34_sample342",
+   "signer_id": "signer34",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer34_sample349",
+   "signer_id": "signer34",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer34_sample35",
+   "signer_id": "signer34",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer34_sample355",
+   "signer_id": "signer34",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer34_sample360",
+   "signer_id": "signer34",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer34_sample361",
+   "signer_id": "signer34",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer34_sample364",
+   "signer_id": "signer34",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer34_sample372",
+   "signer_id": "signer34",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer34_sample375",
+   "signer_id": "signer34",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer34_sample377",
+   "signer_id": "signer34",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer34_sample379",
+   "signer_id": "signer34",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer34_sample38",
+   "signer_id": "signer34",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer34_sample389",
+   "signer_id": "signer34",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer34_sample390",
+   "signer_id": "signer34",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer34_sample391",
+   "signer_id": "signer34",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer34_sample395",
+   "signer_id": "signer34",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer34_sample396",
+   "signer_id": "signer34",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer34_sample398",
+   "signer_id": "signer34",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer34_sample404",
+   "signer_id": "signer34",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer34_sample405",
+   "signer_id": "signer34",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer34_sample409",
+   "signer_id": "signer34",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer34_sample41",
+   "signer_id": "signer34",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer34_sample412",
+   "signer_id": "signer34",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer34_sample419",
+   "signer_id": "signer34",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer34_sample43",
+   "signer_id": "signer34",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer34_sample439",
+   "signer_id": "signer34",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer34_sample44",
+   "signer_id": "signer34",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer34_sample442",
+   "signer_id": "signer34",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer34_sample444",
+   "signer_id": "signer34",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer34_sample445",
+   "signer_id": "signer34",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer34_sample457",
+   "signer_id": "signer34",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer34_sample46",
+   "signer_id": "signer34",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer34_sample460",
+   "signer_id": "signer34",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer34_sample463",
+   "signer_id": "signer34",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer34_sample475",
+   "signer_id": "signer34",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer34_sample479",
+   "signer_id": "signer34",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer34_sample482",
+   "signer_id": "signer34",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer34_sample500",
+   "signer_id": "signer34",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer34_sample509",
+   "signer_id": "signer34",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer34_sample51",
+   "signer_id": "signer34",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer34_sample510",
+   "signer_id": "signer34",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer34_sample515",
+   "signer_id": "signer34",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer34_sample518",
+   "signer_id": "signer34",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer34_sample525",
+   "signer_id": "signer34",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer34_sample539",
+   "signer_id": "signer34",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer34_sample541",
+   "signer_id": "signer34",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer34_sample543",
+   "signer_id": "signer34",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer34_sample544",
+   "signer_id": "signer34",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer34_sample545",
+   "signer_id": "signer34",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer34_sample549",
+   "signer_id": "signer34",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer34_sample552",
+   "signer_id": "signer34",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer34_sample558",
+   "signer_id": "signer34",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer34_sample559",
+   "signer_id": "signer34",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer34_sample56",
+   "signer_id": "signer34",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer34_sample565",
+   "signer_id": "signer34",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer34_sample57",
+   "signer_id": "signer34",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer34_sample570",
+   "signer_id": "signer34",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer34_sample571",
+   "signer_id": "signer34",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer34_sample577",
+   "signer_id": "signer34",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer34_sample579",
+   "signer_id": "signer34",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer34_sample582",
+   "signer_id": "signer34",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer34_sample583",
+   "signer_id": "signer34",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer34_sample590",
+   "signer_id": "signer34",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer34_sample60",
+   "signer_id": "signer34",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer34_sample612",
+   "signer_id": "signer34",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer34_sample614",
+   "signer_id": "signer34",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer34_sample618",
+   "signer_id": "signer34",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer34_sample621",
+   "signer_id": "signer34",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer34_sample623",
+   "signer_id": "signer34",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer34_sample628",
+   "signer_id": "signer34",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer34_sample637",
+   "signer_id": "signer34",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer34_sample641",
+   "signer_id": "signer34",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer34_sample642",
+   "signer_id": "signer34",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer34_sample657",
+   "signer_id": "signer34",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer34_sample67",
+   "signer_id": "signer34",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer34_sample71",
+   "signer_id": "signer34",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer34_sample75",
+   "signer_id": "signer34",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer34_sample85",
+   "signer_id": "signer34",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer34_sample9",
+   "signer_id": "signer34",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer34_sample92",
+   "signer_id": "signer34",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer39_sample1",
+   "signer_id": "signer39",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer39_sample10",
+   "signer_id": "signer39",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer39_sample100",
+   "signer_id": "signer39",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer39_sample115",
+   "signer_id": "signer39",
+   "class_id": 52
+  },
+  {
+   "video_id": "signer39_sample117",
+   "signer_id": "signer39",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer39_sample124",
+   "signer_id": "signer39",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer39_sample129",
+   "signer_id": "signer39",
+   "class_id": 52
+  },
+  {
+   "video_id": "signer39_sample132",
+   "signer_id": "signer39",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer39_sample134",
+   "signer_id": "signer39",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer39_sample136",
+   "signer_id": "signer39",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer39_sample139",
+   "signer_id": "signer39",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer39_sample144",
+   "signer_id": "signer39",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer39_sample145",
+   "signer_id": "signer39",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer39_sample153",
+   "signer_id": "signer39",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer39_sample162",
+   "signer_id": "signer39",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer39_sample169",
+   "signer_id": "signer39",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer39_sample182",
+   "signer_id": "signer39",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer39_sample183",
+   "signer_id": "signer39",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer39_sample187",
+   "signer_id": "signer39",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer39_sample194",
+   "signer_id": "signer39",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer39_sample196",
+   "signer_id": "signer39",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer39_sample20",
+   "signer_id": "signer39",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer39_sample210",
+   "signer_id": "signer39",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer39_sample212",
+   "signer_id": "signer39",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer39_sample225",
+   "signer_id": "signer39",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer39_sample229",
+   "signer_id": "signer39",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer39_sample236",
+   "signer_id": "signer39",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer39_sample237",
+   "signer_id": "signer39",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer39_sample245",
+   "signer_id": "signer39",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer39_sample246",
+   "signer_id": "signer39",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer39_sample253",
+   "signer_id": "signer39",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer39_sample26",
+   "signer_id": "signer39",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer39_sample265",
+   "signer_id": "signer39",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer39_sample267",
+   "signer_id": "signer39",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer39_sample27",
+   "signer_id": "signer39",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer39_sample270",
+   "signer_id": "signer39",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer39_sample273",
+   "signer_id": "signer39",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer39_sample278",
+   "signer_id": "signer39",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer39_sample279",
+   "signer_id": "signer39",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer39_sample28",
+   "signer_id": "signer39",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer39_sample280",
+   "signer_id": "signer39",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer39_sample281",
+   "signer_id": "signer39",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer39_sample287",
+   "signer_id": "signer39",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer39_sample288",
+   "signer_id": "signer39",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer39_sample295",
+   "signer_id": "signer39",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer39_sample299",
+   "signer_id": "signer39",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer39_sample303",
+   "signer_id": "signer39",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer39_sample304",
+   "signer_id": "signer39",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer39_sample306",
+   "signer_id": "signer39",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer39_sample324",
+   "signer_id": "signer39",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer39_sample328",
+   "signer_id": "signer39",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer39_sample332",
+   "signer_id": "signer39",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer39_sample334",
+   "signer_id": "signer39",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer39_sample338",
+   "signer_id": "signer39",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer39_sample342",
+   "signer_id": "signer39",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer39_sample345",
+   "signer_id": "signer39",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer39_sample363",
+   "signer_id": "signer39",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer39_sample376",
+   "signer_id": "signer39",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer39_sample383",
+   "signer_id": "signer39",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer39_sample385",
+   "signer_id": "signer39",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer39_sample386",
+   "signer_id": "signer39",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer39_sample393",
+   "signer_id": "signer39",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer39_sample394",
+   "signer_id": "signer39",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer39_sample395",
+   "signer_id": "signer39",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer39_sample40",
+   "signer_id": "signer39",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer39_sample402",
+   "signer_id": "signer39",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer39_sample403",
+   "signer_id": "signer39",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer39_sample417",
+   "signer_id": "signer39",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer39_sample432",
+   "signer_id": "signer39",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer39_sample438",
+   "signer_id": "signer39",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer39_sample446",
+   "signer_id": "signer39",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer39_sample447",
+   "signer_id": "signer39",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer39_sample450",
+   "signer_id": "signer39",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer39_sample457",
+   "signer_id": "signer39",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer39_sample463",
+   "signer_id": "signer39",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer39_sample464",
+   "signer_id": "signer39",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer39_sample470",
+   "signer_id": "signer39",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer39_sample471",
+   "signer_id": "signer39",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer39_sample473",
+   "signer_id": "signer39",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer39_sample479",
+   "signer_id": "signer39",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer39_sample48",
+   "signer_id": "signer39",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer39_sample484",
+   "signer_id": "signer39",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer39_sample489",
+   "signer_id": "signer39",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer39_sample49",
+   "signer_id": "signer39",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer39_sample490",
+   "signer_id": "signer39",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer39_sample491",
+   "signer_id": "signer39",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer39_sample493",
+   "signer_id": "signer39",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer39_sample498",
+   "signer_id": "signer39",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer39_sample50",
+   "signer_id": "signer39",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer39_sample500",
+   "signer_id": "signer39",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer39_sample501",
+   "signer_id": "signer39",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer39_sample504",
+   "signer_id": "signer39",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer39_sample505",
+   "signer_id": "signer39",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer39_sample508",
+   "signer_id": "signer39",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer39_sample51",
+   "signer_id": "signer39",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer39_sample514",
+   "signer_id": "signer39",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer39_sample52",
+   "signer_id": "signer39",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer39_sample520",
+   "signer_id": "signer39",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer39_sample529",
+   "signer_id": "signer39",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer39_sample530",
+   "signer_id": "signer39",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer39_sample531",
+   "signer_id": "signer39",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer39_sample537",
+   "signer_id": "signer39",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer39_sample538",
+   "signer_id": "signer39",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer39_sample545",
+   "signer_id": "signer39",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer39_sample546",
+   "signer_id": "signer39",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer39_sample551",
+   "signer_id": "signer39",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer39_sample553",
+   "signer_id": "signer39",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer39_sample555",
+   "signer_id": "signer39",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer39_sample557",
+   "signer_id": "signer39",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer39_sample563",
+   "signer_id": "signer39",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer39_sample575",
+   "signer_id": "signer39",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer39_sample580",
+   "signer_id": "signer39",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer39_sample581",
+   "signer_id": "signer39",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer39_sample583",
+   "signer_id": "signer39",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer39_sample584",
+   "signer_id": "signer39",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer39_sample585",
+   "signer_id": "signer39",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer39_sample588",
+   "signer_id": "signer39",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer39_sample590",
+   "signer_id": "signer39",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer39_sample591",
+   "signer_id": "signer39",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer39_sample598",
+   "signer_id": "signer39",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer39_sample602",
+   "signer_id": "signer39",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer39_sample614",
+   "signer_id": "signer39",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer39_sample617",
+   "signer_id": "signer39",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer39_sample621",
+   "signer_id": "signer39",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer39_sample629",
+   "signer_id": "signer39",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer39_sample636",
+   "signer_id": "signer39",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer39_sample637",
+   "signer_id": "signer39",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer39_sample641",
+   "signer_id": "signer39",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer39_sample643",
+   "signer_id": "signer39",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer39_sample652",
+   "signer_id": "signer39",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer39_sample653",
+   "signer_id": "signer39",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer39_sample654",
+   "signer_id": "signer39",
+   "class_id": 52
+  },
+  {
+   "video_id": "signer39_sample659",
+   "signer_id": "signer39",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer39_sample660",
+   "signer_id": "signer39",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer39_sample661",
+   "signer_id": "signer39",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer39_sample69",
+   "signer_id": "signer39",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer39_sample8",
+   "signer_id": "signer39",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer39_sample84",
+   "signer_id": "signer39",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer39_sample85",
+   "signer_id": "signer39",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer39_sample87",
+   "signer_id": "signer39",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer39_sample89",
+   "signer_id": "signer39",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer39_sample92",
+   "signer_id": "signer39",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer39_sample96",
+   "signer_id": "signer39",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer39_sample98",
+   "signer_id": "signer39",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer6_sample108",
+   "signer_id": "signer6",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer6_sample110",
+   "signer_id": "signer6",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer6_sample114",
+   "signer_id": "signer6",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer6_sample117",
+   "signer_id": "signer6",
+   "class_id": 52
+  },
+  {
+   "video_id": "signer6_sample119",
+   "signer_id": "signer6",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer6_sample122",
+   "signer_id": "signer6",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer6_sample123",
+   "signer_id": "signer6",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer6_sample124",
+   "signer_id": "signer6",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer6_sample125",
+   "signer_id": "signer6",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer6_sample128",
+   "signer_id": "signer6",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer6_sample129",
+   "signer_id": "signer6",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer6_sample139",
+   "signer_id": "signer6",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer6_sample14",
+   "signer_id": "signer6",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer6_sample140",
+   "signer_id": "signer6",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer6_sample149",
+   "signer_id": "signer6",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer6_sample154",
+   "signer_id": "signer6",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer6_sample155",
+   "signer_id": "signer6",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer6_sample16",
+   "signer_id": "signer6",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer6_sample161",
+   "signer_id": "signer6",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer6_sample162",
+   "signer_id": "signer6",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer6_sample168",
+   "signer_id": "signer6",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer6_sample178",
+   "signer_id": "signer6",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer6_sample179",
+   "signer_id": "signer6",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer6_sample187",
+   "signer_id": "signer6",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer6_sample188",
+   "signer_id": "signer6",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer6_sample193",
+   "signer_id": "signer6",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer6_sample198",
+   "signer_id": "signer6",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer6_sample213",
+   "signer_id": "signer6",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer6_sample225",
+   "signer_id": "signer6",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer6_sample231",
+   "signer_id": "signer6",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer6_sample254",
+   "signer_id": "signer6",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer6_sample255",
+   "signer_id": "signer6",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer6_sample256",
+   "signer_id": "signer6",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer6_sample266",
+   "signer_id": "signer6",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer6_sample269",
+   "signer_id": "signer6",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer6_sample274",
+   "signer_id": "signer6",
+   "class_id": 21
+  },
+  {
+   "video_id": "signer6_sample279",
+   "signer_id": "signer6",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer6_sample281",
+   "signer_id": "signer6",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer6_sample286",
+   "signer_id": "signer6",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer6_sample29",
+   "signer_id": "signer6",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer6_sample292",
+   "signer_id": "signer6",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer6_sample293",
+   "signer_id": "signer6",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer6_sample297",
+   "signer_id": "signer6",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer6_sample298",
+   "signer_id": "signer6",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer6_sample299",
+   "signer_id": "signer6",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer6_sample300",
+   "signer_id": "signer6",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer6_sample303",
+   "signer_id": "signer6",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer6_sample308",
+   "signer_id": "signer6",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer6_sample311",
+   "signer_id": "signer6",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer6_sample314",
+   "signer_id": "signer6",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer6_sample320",
+   "signer_id": "signer6",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer6_sample322",
+   "signer_id": "signer6",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer6_sample33",
+   "signer_id": "signer6",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer6_sample333",
+   "signer_id": "signer6",
+   "class_id": 113
+  },
+  {
+   "video_id": "signer6_sample334",
+   "signer_id": "signer6",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer6_sample336",
+   "signer_id": "signer6",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer6_sample337",
+   "signer_id": "signer6",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer6_sample338",
+   "signer_id": "signer6",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer6_sample340",
+   "signer_id": "signer6",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer6_sample341",
+   "signer_id": "signer6",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer6_sample348",
+   "signer_id": "signer6",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer6_sample350",
+   "signer_id": "signer6",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer6_sample355",
+   "signer_id": "signer6",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer6_sample366",
+   "signer_id": "signer6",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer6_sample368",
+   "signer_id": "signer6",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer6_sample372",
+   "signer_id": "signer6",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer6_sample374",
+   "signer_id": "signer6",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer6_sample375",
+   "signer_id": "signer6",
+   "class_id": 65
+  },
+  {
+   "video_id": "signer6_sample38",
+   "signer_id": "signer6",
+   "class_id": 138
+  },
+  {
+   "video_id": "signer6_sample384",
+   "signer_id": "signer6",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer6_sample385",
+   "signer_id": "signer6",
+   "class_id": 132
+  },
+  {
+   "video_id": "signer6_sample389",
+   "signer_id": "signer6",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer6_sample39",
+   "signer_id": "signer6",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer6_sample394",
+   "signer_id": "signer6",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer6_sample4",
+   "signer_id": "signer6",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer6_sample40",
+   "signer_id": "signer6",
+   "class_id": 144
+  },
+  {
+   "video_id": "signer6_sample404",
+   "signer_id": "signer6",
+   "class_id": 52
+  },
+  {
+   "video_id": "signer6_sample405",
+   "signer_id": "signer6",
+   "class_id": 165
+  },
+  {
+   "video_id": "signer6_sample408",
+   "signer_id": "signer6",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer6_sample418",
+   "signer_id": "signer6",
+   "class_id": 107
+  },
+  {
+   "video_id": "signer6_sample42",
+   "signer_id": "signer6",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer6_sample424",
+   "signer_id": "signer6",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer6_sample425",
+   "signer_id": "signer6",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer6_sample429",
+   "signer_id": "signer6",
+   "class_id": 105
+  },
+  {
+   "video_id": "signer6_sample435",
+   "signer_id": "signer6",
+   "class_id": 204
+  },
+  {
+   "video_id": "signer6_sample449",
+   "signer_id": "signer6",
+   "class_id": 220
+  },
+  {
+   "video_id": "signer6_sample450",
+   "signer_id": "signer6",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer6_sample452",
+   "signer_id": "signer6",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer6_sample456",
+   "signer_id": "signer6",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer6_sample465",
+   "signer_id": "signer6",
+   "class_id": 186
+  },
+  {
+   "video_id": "signer6_sample468",
+   "signer_id": "signer6",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer6_sample471",
+   "signer_id": "signer6",
+   "class_id": 108
+  },
+  {
+   "video_id": "signer6_sample474",
+   "signer_id": "signer6",
+   "class_id": 200
+  },
+  {
+   "video_id": "signer6_sample491",
+   "signer_id": "signer6",
+   "class_id": 64
+  },
+  {
+   "video_id": "signer6_sample493",
+   "signer_id": "signer6",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer6_sample498",
+   "signer_id": "signer6",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer6_sample503",
+   "signer_id": "signer6",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer6_sample505",
+   "signer_id": "signer6",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer6_sample51",
+   "signer_id": "signer6",
+   "class_id": 135
+  },
+  {
+   "video_id": "signer6_sample512",
+   "signer_id": "signer6",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer6_sample518",
+   "signer_id": "signer6",
+   "class_id": 13
+  },
+  {
+   "video_id": "signer6_sample519",
+   "signer_id": "signer6",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer6_sample52",
+   "signer_id": "signer6",
+   "class_id": 120
+  },
+  {
+   "video_id": "signer6_sample521",
+   "signer_id": "signer6",
+   "class_id": 1
+  },
+  {
+   "video_id": "signer6_sample526",
+   "signer_id": "signer6",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer6_sample527",
+   "signer_id": "signer6",
+   "class_id": 52
+  },
+  {
+   "video_id": "signer6_sample528",
+   "signer_id": "signer6",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer6_sample53",
+   "signer_id": "signer6",
+   "class_id": 211
+  },
+  {
+   "video_id": "signer6_sample531",
+   "signer_id": "signer6",
+   "class_id": 205
+  },
+  {
+   "video_id": "signer6_sample539",
+   "signer_id": "signer6",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer6_sample543",
+   "signer_id": "signer6",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer6_sample559",
+   "signer_id": "signer6",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer6_sample56",
+   "signer_id": "signer6",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer6_sample560",
+   "signer_id": "signer6",
+   "class_id": 84
+  },
+  {
+   "video_id": "signer6_sample568",
+   "signer_id": "signer6",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer6_sample577",
+   "signer_id": "signer6",
+   "class_id": 221
+  },
+  {
+   "video_id": "signer6_sample58",
+   "signer_id": "signer6",
+   "class_id": 122
+  },
+  {
+   "video_id": "signer6_sample586",
+   "signer_id": "signer6",
+   "class_id": 119
+  },
+  {
+   "video_id": "signer6_sample589",
+   "signer_id": "signer6",
+   "class_id": 82
+  },
+  {
+   "video_id": "signer6_sample592",
+   "signer_id": "signer6",
+   "class_id": 71
+  },
+  {
+   "video_id": "signer6_sample606",
+   "signer_id": "signer6",
+   "class_id": 104
+  },
+  {
+   "video_id": "signer6_sample61",
+   "signer_id": "signer6",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer6_sample611",
+   "signer_id": "signer6",
+   "class_id": 46
+  },
+  {
+   "video_id": "signer6_sample62",
+   "signer_id": "signer6",
+   "class_id": 47
+  },
+  {
+   "video_id": "signer6_sample634",
+   "signer_id": "signer6",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer6_sample635",
+   "signer_id": "signer6",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer6_sample64",
+   "signer_id": "signer6",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer6_sample642",
+   "signer_id": "signer6",
+   "class_id": 58
+  },
+  {
+   "video_id": "signer6_sample643",
+   "signer_id": "signer6",
+   "class_id": 121
+  },
+  {
+   "video_id": "signer6_sample646",
+   "signer_id": "signer6",
+   "class_id": 88
+  },
+  {
+   "video_id": "signer6_sample648",
+   "signer_id": "signer6",
+   "class_id": 212
+  },
+  {
+   "video_id": "signer6_sample649",
+   "signer_id": "signer6",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer6_sample654",
+   "signer_id": "signer6",
+   "class_id": 208
+  },
+  {
+   "video_id": "signer6_sample655",
+   "signer_id": "signer6",
+   "class_id": 192
+  },
+  {
+   "video_id": "signer6_sample660",
+   "signer_id": "signer6",
+   "class_id": 98
+  },
+  {
+   "video_id": "signer6_sample662",
+   "signer_id": "signer6",
+   "class_id": 112
+  },
+  {
+   "video_id": "signer6_sample665",
+   "signer_id": "signer6",
+   "class_id": 193
+  },
+  {
+   "video_id": "signer6_sample672",
+   "signer_id": "signer6",
+   "class_id": 92
+  },
+  {
+   "video_id": "signer6_sample678",
+   "signer_id": "signer6",
+   "class_id": 83
+  },
+  {
+   "video_id": "signer6_sample71",
+   "signer_id": "signer6",
+   "class_id": 224
+  },
+  {
+   "video_id": "signer6_sample74",
+   "signer_id": "signer6",
+   "class_id": 86
+  },
+  {
+   "video_id": "signer6_sample8",
+   "signer_id": "signer6",
+   "class_id": 5
+  },
+  {
+   "video_id": "signer6_sample82",
+   "signer_id": "signer6",
+   "class_id": 162
+  },
+  {
+   "video_id": "signer6_sample90",
+   "signer_id": "signer6",
+   "class_id": 55
+  },
+  {
+   "video_id": "signer6_sample94",
+   "signer_id": "signer6",
+   "class_id": 154
+  },
+  {
+   "video_id": "signer6_sample97",
+   "signer_id": "signer6",
+   "class_id": 176
+  },
+  {
+   "video_id": "signer6_sample99",
+   "signer_id": "signer6",
+   "class_id": 162
+  }
+ ]
+}
