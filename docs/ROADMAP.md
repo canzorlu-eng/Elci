@@ -278,7 +278,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Files:** `frontend/src/features/kiosk/Confirm*` (plain Turkish sentence, pictograms, **EVET, Doğru / HAYIR, Düzelt**), `frontend/src/features/staff/*` (polls `status=CITIZEN_CONFIRMED`; editable category/department/urgency/location; RAG context + CAG notes; **Talebi Kaydet**). Routes: `/kiosk`, `/staff`, `/dashboard`. For the demo, open two windows on one device.
 - **Tests:** RTL. The Approve button is disabled until the draft is citizen-confirmed; edits are sent in the approve payload.
 
-**✅ Checkpoint `demo-h12`:** AC-005 passes. `tests/integration/test_request_lifecycle.py` runs `recognize → draft → citizen-confirm → staff-approve → GET /requests` and checks the routing to `Kayıp Eşya Bürosu`.
+**✅ Checkpoint `demo-h12`:** AC-005 passes. `tests/integration/test_ac005_request_flow.py` runs `recognize → draft → citizen-confirm → staff-approve → GET /requests` and checks the routing to `Kayıp Eşya Bürosu`.
 
 ### Phase 4 (Hours 12–17): Two-Way Communication (P1) & Optional LLM (P2)
 
@@ -367,14 +367,14 @@ Cut from the top, one rung at a time, and re-check the schedule after each cut:
 | FR-005 Split before augmentation, no flip | 1.2, 2.7 | `tests/unit/test_split_signers.py`, `tests/unit/test_augment_tid.py` |
 | FR-006 Glosses → Common Request Schema | 3.1 | `tests/unit/test_intent_slot.py` |
 | FR-007 Classifier + routing + RAG | 3.3–3.7 | `tests/unit/test_rag_advanced.py`, `tests/integration/test_orchestrator.py` |
-| FR-008 No save without both approvals | 3.8 | `tests/integration/test_request_lifecycle.py` (409 case) |
+| FR-008 No save without both approvals | 3.8 | `tests/unit/test_request_lifecycle.py`, `tests/integration/test_requests_api.py` (409 cases), `tests/integration/test_ac005_request_flow.py` |
 | FR-009 Offline STT + simplification | 4.1–4.3 | `tests/unit/test_simplify.py`, `tests/integration/test_speech.py` |
 | FR-010 Dashboard metrics | 5.1, 5.2 | `tests/unit/test_eval_metrics.py`, `tests/integration/test_metrics.py` |
 | AC-001 Works in Airplane Mode | 0 exit gate, 5.3 | `make offline-check` + `TEST_PLAN.md` §6 checklist |
 | AC-002 Confident / ambiguous / rejected | 2.3 | `tests/unit/test_confidence_policy.py` |
 | AC-003 Zero video/image uploads | 2.6, 5.3 | `tests/e2e/` request-payload assertion |
 | AC-004 Zero signer overlap, no augmented val/test | 1.2, 2.7 | `tests/unit/test_split_signers.py` |
-| AC-005 `CÜZDAN KİMLİK YOK DÜN` → Kayıp Eşya Bürosu, saved only after both approvals | 3.1–3.9 | `tests/integration/test_request_lifecycle.py` |
+| AC-005 `CÜZDAN KİMLİK YOK DÜN` → Kayıp Eşya Bürosu, saved only after both approvals | 3.1–3.9 | `tests/integration/test_ac005_request_flow.py` |
 
 ## 8. Risk Register
 
