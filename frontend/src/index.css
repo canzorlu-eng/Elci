@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — civic signage direction: near-black ink on warm paper,
+ * one wayfinding accent, and semantic decision colours that all reach
+ * WCAG AAA (>= 7:1) against --color-paper. Fonts are system stacks so
+ * nothing is fetched from the network (Airplane Mode).
+ */
+@theme {
+  --color-ink: #111418;
+  --color-paper: #faf8f3;
+  --color-signal: #0b4f8a;      /* wayfinding blue, 7.92:1 on paper */
+  --color-confident: #0f5a2e;   /* 7.84:1 */
+  --color-ambiguous: #6b4300;   /* 8.15:1 */
+  --color-rejected: #8f1d1d;    /* 8.38:1 */
+
+  --text-kiosk-sm: 1.5rem;      /* 24px minimum body size on the kiosk (PRD NFR) */
+  --text-kiosk-md: 2rem;
+  --text-kiosk-lg: 3rem;
+  --text-kiosk-xl: 4.5rem;
+
+  --font-sans: "Inter", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible, high-contrast focus for keyboard and switch users. */
+:focus-visible {
+  outline: 4px solid var(--color-signal);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

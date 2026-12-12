@@ -36,7 +36,7 @@ uv sync
 ### Run Everything with Docker
 
 ```bash
-make up        # Build and start backend, frontend, and local vector/DB services
+make up        # Build and start the stack: UI on http://localhost:8080, API on :8000
 make down      # Stop and remove containers
 ```
 
