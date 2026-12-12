@@ -180,7 +180,10 @@ describe('SahneKiosk', () => {
     await user.click(screen.getByRole('button', { name: 'Evet, doğru' }))
 
     expect(requests.answerDraft).toHaveBeenCalledWith(REQUEST, true)
-    expect(await screen.findByText('Bölgenizde arıza var.')).toBeInTheDocument()
+    // The reply opens in sign language; text and pictures are one tap away.
+    expect(await screen.findByRole('button', { name: /İşaret dili/ })).toHaveAttribute('aria-pressed', 'true')
+    await user.click(screen.getByRole('button', { name: 'Yazı ve resim' }))
+    expect(screen.getByText('Bölgenizde arıza var.')).toBeInTheDocument()
     expect(stages).toContain(3)
     expect(stages.at(-1)).toBe(4)
 

@@ -79,11 +79,12 @@ export function ReplySigner({ sentences }: { sentences: string[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-[0.9em]">
-      <div className="relative flex aspect-[2/1] items-stretch overflow-hidden rounded-[1.1em] bg-gece text-white" aria-live="off">
+    <div className="flex min-h-0 flex-1 flex-col gap-[0.9em]">
+      {/* Takes the height left over, so the words and the speed controls below stay on screen. */}
+      <div className="relative flex min-h-[9em] flex-1 items-stretch overflow-hidden rounded-[1.1em] bg-gece text-white" aria-live="off">
         {step && !isDone ? (
           <>
-            <div className="flex aspect-square h-full shrink-0 items-center justify-center p-[0.6em]">
+            <div className="flex aspect-square h-full max-w-[55%] shrink-0 items-center justify-center p-[0.6em]">
               {step.kind === 'sign' && box && (
                 <SignerFrame frame={step.sign.frames[Math.min(cursor.sub, step.sign.frames.length - 1)]} box={box} />
               )}
@@ -124,7 +125,7 @@ export function ReplySigner({ sentences }: { sentences: string[] }) {
         )}
       </div>
 
-      <ol className="flex flex-wrap gap-[0.45em]" aria-label="Yanıtın kelimeleri">
+      <ol className="flex shrink-0 flex-wrap gap-[0.45em]" aria-label="Yanıtın kelimeleri">
         {steps.map((s, i) => (
           <li key={i}>
             <button
@@ -142,7 +143,7 @@ export function ReplySigner({ sentences }: { sentences: string[] }) {
         ))}
       </ol>
 
-      <div className="flex items-center gap-[0.6em]">
+      <div className="flex shrink-0 flex-wrap items-center gap-[0.6em]">
         <button
           type="button"
           onClick={() => (isDone ? restart() : setIsPlaying((p) => !p))}

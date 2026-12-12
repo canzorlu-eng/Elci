@@ -664,10 +664,16 @@ function Confirm({ draft, isBusy, onAnswer }: { draft: Draft; isBusy: boolean; o
 type ReplyView = 'text' | 'sign'
 
 function Reply({ reply, onClose }: { reply: StaffReply; onClose: () => void }) {
-  const [shown, setShown] = useState<ReplyView>('text')
+  // TİD first: the citizen asked in sign language, so the answer comes back in it too.
+  const [shown, setShown] = useState<ReplyView>('sign')
   return (
-    <section aria-labelledby="reply-heading" aria-live="polite" className="elci-in flex flex-col gap-[0.8em] rounded-[1.4em] border-[3px] border-gece bg-white p-[1.2em]">
-      <div className="flex flex-wrap items-center justify-between gap-[0.6em]">
+    <section
+      aria-labelledby="reply-heading"
+      aria-live="polite"
+      // In sign mode the card fills the column, so the player and its controls fit without scrolling.
+      className={`elci-in flex flex-col gap-[0.8em] rounded-[1.4em] border-[3px] border-gece bg-white p-[1.2em] ${shown === 'sign' ? 'min-h-0 flex-1' : ''}`}
+    >
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-[0.6em]">
         <h2 id="reply-heading" className="text-[1em] font-bold tracking-[0.14em] text-gece-2 uppercase">Görevliden yanıt</h2>
         <div role="group" aria-label="Yanıtı nasıl görmek istersiniz" className="flex rounded-full bg-cizgi p-[0.2em]">
           {([['text', 'Yazı ve resim'], ['sign', 'İşaret dili']] as const).map(([value, label]) => (
@@ -705,7 +711,7 @@ function Reply({ reply, onClose }: { reply: StaffReply; onClose: () => void }) {
       <button
         type="button"
         onClick={onClose}
-        className="h-[2.6em] self-start rounded-full bg-gece px-[1.4em] text-[1.4em] font-bold text-white hover:bg-gece-2"
+        className="h-[2.6em] shrink-0 self-start rounded-full bg-gece px-[1.4em] text-[1.4em] font-bold text-white hover:bg-gece-2"
       >
         Anladım
       </button>
