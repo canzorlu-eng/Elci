@@ -9,7 +9,7 @@ import pytest
 from backend.db.repositories import TelemetryEvent, insert_telemetry
 from backend.db.sqlite import connect, init_db
 
-TABLES = {"service_requests", "telemetry_events", "eval_snapshots"}
+TABLES = {"service_requests", "telemetry_events", "draft_events", "eval_snapshots"}
 
 
 def _event(**overrides: object) -> TelemetryEvent:

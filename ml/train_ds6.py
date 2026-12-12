@@ -213,22 +213,27 @@ def _metrics(complaint: Scores, category: Scores) -> dict[str, Any]:
     return {"complaint_ds6": _summary(complaint), "category_synthetic": _summary(category)}
 
 
-def main(data_dir: Path = Path("data"), models_dir: Path = Path("models")) -> None:
-    logging.basicConfig(level=logging.INFO, format="%(message)s")
+def complaint_split(data_dir: Path) -> tuple[list[Sample], list[Sample], Loaded]:
+    """Dataset #6's fixed stratified train/test split (also used by `ml/eval_ds6.py`)."""
     loaded = load_complaints(data_dir / DS6_CSV.relative_to("data"))
     texts, labels = zip(*loaded.samples, strict=True)
     x_train, x_test, y_train, y_test = train_test_split(
         texts, labels, test_size=TEST_SIZE, stratify=labels, random_state=SEED
     )
-    train = list(zip(x_train, y_train, strict=True))
-    complaint, _ = _compare(train, list(zip(x_test, y_test, strict=True)))
+    return list(zip(x_train, y_train, strict=True)), list(zip(x_test, y_test, strict=True)), loaded
+
+
+def main(data_dir: Path = Path("data"), models_dir: Path = Path("models")) -> None:
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    train, test, loaded = complaint_split(data_dir)
+    complaint, _ = _compare(train, test)
     cat_train, cat_test = _category_data(data_dir)
     category, model = _compare(cat_train, cat_test)
     (models_dir / MODEL_FILE).parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, models_dir / MODEL_FILE)
     counts = {
-        "complaint_train": len(x_train),
-        "complaint_test": len(x_test),
+        "complaint_train": len(train),
+        "complaint_test": len(test),
         "category_train": len(cat_train),
         "category_test": len(cat_test),
     }

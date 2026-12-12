@@ -13,6 +13,7 @@ from fastapi import FastAPI
 from backend.api.catalog import router as catalog_router
 from backend.api.errors import install_error_handlers
 from backend.api.health import router as health_router
+from backend.api.metrics import router as metrics_router
 from backend.api.requests import router as requests_router
 from backend.api.sign import router as sign_router
 from backend.api.speech import router as speech_router
@@ -102,5 +103,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(requests_router, prefix=resolved.api_prefix)
     app.include_router(catalog_router, prefix=resolved.api_prefix)
     app.include_router(speech_router, prefix=resolved.api_prefix)
+    app.include_router(metrics_router, prefix=resolved.api_prefix)
     logger.info("Elçi API created (prefix=%s)", resolved.api_prefix)
     return app

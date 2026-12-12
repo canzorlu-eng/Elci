@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+import sqlite3
 from collections.abc import Callable
 from pathlib import Path as FilePath
 from typing import Annotated
@@ -9,6 +11,7 @@ from typing import Annotated
 from fastapi import APIRouter, Path, Query, Request
 
 from backend.api.errors import ApiError
+from backend.db.repositories import DraftEvent, insert_draft_event
 from backend.db.request_repository import (
     apply_transition,
     get_request,
@@ -22,6 +25,7 @@ from backend.services.orchestrator import Orchestrator
 from backend.services.request_lifecycle import LifecycleError, citizen_confirm, staff_approve
 
 router = APIRouter(prefix="/requests", tags=["requests"])
+logger = logging.getLogger("elci.requests")
 RequestIdPath = Annotated[str, Path(pattern=r"^req_[0-9a-f]{32}$")]
 MAX_LIST = 200
 DEFAULT_LIST = 50
@@ -68,6 +72,15 @@ def create_draft(body: DraftCreate, request: Request) -> DraftResponse:
     orchestrator: Orchestrator = request.app.state.orchestrator
     stored, response = orchestrator.draft(body)
     insert_request(_db(request), stored)
+    latency = response.latency_ms
+    try:
+        insert_draft_event(
+            _db(request),
+            DraftEvent(latency.orchestrator_ms, rag_ms=latency.rag_ms, llm_ms=latency.llm_ms),
+        )
+    except sqlite3.Error:
+        # Timings are for the dashboard; losing one must not fail the citizen.
+        logger.exception("draft timing insert failed")
     return response
 
 

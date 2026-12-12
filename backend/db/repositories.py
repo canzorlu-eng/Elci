@@ -10,7 +10,7 @@ from pathlib import Path
 from backend.db.sqlite import connect
 
 
-def _now() -> str:
+def utc_now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
@@ -30,7 +30,7 @@ class TelemetryEvent:
     rag_ms: float | None = None
     orchestrator_ms: float | None = None
     llm_ms: float | None = None
-    timestamp: str = field(default_factory=_now)
+    timestamp: str = field(default_factory=utc_now)
 
 
 _COLUMNS = tuple(TelemetryEvent.__dataclass_fields__)
@@ -43,4 +43,24 @@ _INSERT = (
 def insert_telemetry(database: Path, event: TelemetryEvent) -> int:
     with closing(connect(database)) as connection, connection:
         cursor = connection.execute(_INSERT, asdict(event))
+        return int(cursor.lastrowid or 0)
+
+
+@dataclass(frozen=True)
+class DraftEvent:
+    """Stage timings of one drafted request (D23); like telemetry, no identity or words."""
+
+    orchestrator_ms: float
+    rag_ms: float | None = None
+    llm_ms: float | None = None
+    timestamp: str = field(default_factory=utc_now)
+
+
+def insert_draft_event(database: Path, event: DraftEvent) -> int:
+    with closing(connect(database)) as connection, connection:
+        cursor = connection.execute(
+            "INSERT INTO draft_events (timestamp, orchestrator_ms, rag_ms, llm_ms) "
+            "VALUES (:timestamp, :orchestrator_ms, :rag_ms, :llm_ms)",
+            asdict(event),
+        )
         return int(cursor.lastrowid or 0)

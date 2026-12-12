@@ -46,6 +46,14 @@ CREATE TABLE IF NOT EXISTS telemetry_events (
     llm_ms             REAL
 );
 
+CREATE TABLE IF NOT EXISTS draft_events (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    timestamp       TEXT NOT NULL,
+    orchestrator_ms REAL NOT NULL,
+    rag_ms          REAL,
+    llm_ms          REAL
+);
+
 CREATE TABLE IF NOT EXISTS eval_snapshots (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     model_name   TEXT NOT NULL,

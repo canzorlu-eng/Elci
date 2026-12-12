@@ -67,6 +67,12 @@ class RecognitionPolicy:
             vocab_mass_min=settings.slr_vocab_mass_min,
         )
 
+    def decide(self, result: SlrResult) -> Decision:
+        """The 3-tier decision, overruled by the out-of-vocabulary floor (D19)."""
+        if result.vocab_mass < self.vocab_mass_min:
+            return Decision.REJECTED  # most likely a sign outside the vocabulary
+        return decide([p.probability for p in result.ranked], self.thresholds)
+
 
 @dataclass(frozen=True)
 class Recognition:
@@ -111,9 +117,7 @@ class SignRecognizer:
         result = self._slr.predict(clip_from_frames(request.frames))
         probabilities = [p.probability for p in result.ranked]
         top1, top2 = [*probabilities, 0.0, 0.0][:2]
-        decision = decide(probabilities, self._policy.thresholds)
-        if result.vocab_mass < self._policy.vocab_mass_min:
-            decision = Decision.REJECTED  # most likely a sign outside the vocabulary
+        decision = self._policy.decide(result)
         if decision is Decision.REJECTED:
             return self._rejected(request, top1=top1, margin=top1 - top2, slr_ms=result.slr_ms)
         latency = Latency(slr_ms=round(result.slr_ms, 1))

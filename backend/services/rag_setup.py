@@ -33,7 +33,7 @@ class RagSetup:
     state: ComponentState
 
 
-def _config(settings: Settings) -> RagConfig:
+def rag_config(settings: Settings) -> RagConfig:
     return RagConfig(
         candidates=settings.rag_candidates,
         rerank_parents=settings.rag_rerank_parents,
@@ -61,5 +61,5 @@ def load_rag(settings: Settings, catalog: MunicipalCatalog) -> RagSetup:
         state = ComponentState.ERROR
     if state is not ComponentState.READY:
         dense, reranker = None, None
-    service = RagService(docs, catalog.policies, dense, reranker, _config(settings))
+    service = RagService(docs, catalog.policies, dense, reranker, rag_config(settings))
     return RagSetup(service, state)

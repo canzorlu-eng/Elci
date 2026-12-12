@@ -84,5 +84,5 @@ train-ds6: ## Train the Dataset #6 and municipal category classifiers (Step 3.3)
 build-index: ## Build the ChromaDB knowledge-base index (Step 3.5)
 	HF_HUB_OFFLINE=1 $(UV) run --no-sync python -m ml.build_index $(ARGS)
 
-eval: ## Run the evaluation suite (Step 5.1)
-	$(call not_yet,Step 5.1)
+eval: ## Score SLR, classifiers and RAG; store dashboard snapshots (Step 5.1; ARGS="--only rag")
+	GLOG_minloglevel=2 HF_HUB_OFFLINE=1 $(UV) run --no-sync python -m ml.eval_suite $(ARGS)

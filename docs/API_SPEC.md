@@ -250,7 +250,58 @@ A **typed** staff reply, `{"request_id": "req_…", "text": "…"}` (1–500 cha
 
 ### `GET /api/v1/metrics/dashboard`
 
-Returns anonymized request aggregates, decision-tier breakdown (`confident` / `ambiguous_top3` / `rejected`), stage latency percentiles, and latest signer-independent ML & RAG evaluation snapshots.
+Returns anonymized request aggregates, decision-tier breakdown, stage latency percentiles, and the latest signer-independent ML & RAG evaluation snapshots. Every field is a count, a rate or a timing: the queries never read a summary, a gloss, a location or any staff or citizen text. Shares are 0–1; each `Rate` carries a 95% Wilson interval (`ci`) and its `n`; macro-F1 is an `Estimate` with a percentile-bootstrap interval (1000 resamples). The dashboard polls it every 5 s.
+
+**Response `200 OK` (shortened: one snapshot shown; `per_class`, `confusion` and `coverage` lists cut):**
+```json
+{
+  "generated_at": "2026-12-12T13:30:00+00:00",
+  "requests": {
+    "by_status": { "DRAFT": 0, "CITIZEN_CONFIRMED": 0, "APPROVED": 1, "REJECTED": 1 },
+    "approved_by_department": [ { "name": "Kayıp Eşya Bürosu", "count": 1 } ],
+    "staff_edited": { "value": 0.0, "ci": [0.0, 0.793], "n": 1 }
+  },
+  "recognition": { "confident": 20, "ambiguous": 9, "rejected": 29 },
+  "topics": [ { "name": "kayip_esya", "count": 1 } ],
+  "latency": [
+    { "stage": "mediapipe_ms", "summary": { "n": 60, "p50": 77.0, "p95": 77.0 } },
+    { "stage": "slr_ms", "summary": { "n": 60, "p50": 3.0, "p95": 5.0 } },
+    { "stage": "orchestrator_ms", "summary": null },
+    { "stage": "rag_ms", "summary": null },
+    { "stage": "llm_ms", "summary": null }
+  ],
+  "snapshots": [
+    {
+      "model_name": "slr_poet_autsl_vocab49",
+      "created_at": "2026-12-12T13:28:34+00:00",
+      "metrics": {
+        "kind": "slr",
+        "eval_set": "AUTSL official test split, 49-sign İBB vocabulary",
+        "signers": ["signer14", "signer27", "signer30", "signer34", "signer39", "signer6"],
+        "classes": 49,
+        "top1": { "value": 0.959, "ci": [0.943, 0.971], "n": 807 },
+        "top5": { "value": 0.998, "ci": [0.991, 0.999], "n": 807 },
+        "macro_f1": { "value": 0.957, "ci": [0.941, 0.970] },
+        "tiers": { "confident": 757, "ambiguous": 30, "rejected": 20 },
+        "confident_precision": { "value": 0.985, "ci": [0.974, 0.992], "n": 757 },
+        "oov": { "clips": 600, "tiers": { "confident": 23, "ambiguous": 8, "rejected": 569 },
+                 "false_accept": { "value": 0.038, "ci": [0.026, 0.057], "n": 600 } },
+        "per_class": [ { "label": "DAKIKA", "recall": 0.571, "n": 14 } ],
+        "confusion": { "labels": ["ACELE", "AGAC"], "matrix": [[16, 0], [0, 17]] },
+        "coverage": [ { "threshold": 0.5, "coverage": 0.986, "accuracy": 0.969 } ],
+        "operating_point": { "threshold": 0.25, "coverage": 0.975, "accuracy": 0.966 },
+        "slr_ms": { "n": 1407, "p50": 3.0, "p95": 3.0 }
+      }
+    }
+  ]
+}
+```
+
+- `recognition` counts telemetry decisions: `confident_auto` → `confident`, `ambiguous_top3` → `ambiguous`, `rejected` → `rejected`.
+- `latency`: `mediapipe_ms` / `slr_ms` come from `telemetry_events` (one row per recognized sign), `orchestrator_ms` / `rag_ms` / `llm_ms` from `draft_events` (one row per drafted request). Each is over the latest 5000 rows; `summary` is `null` until a stage has a measurement (`llm_ms` stays `null` while the LLM is off).
+- `snapshots`: the newest `eval_snapshots` row per `model_name`, written by `make eval`. `metrics.kind` is `slr`, `classifier` (category accuracy, routing accuracy, complaint vs praise on Dataset #6) or `rag` (Recall@3, MRR@3, `rag_ms` per retrieval setting). A row that no longer matches the schema is skipped and logged, not returned.
+
+**Errors:** `503 METRICS_UNAVAILABLE` when the SQLite store cannot be read.
 
 ## 7. Error Handling
 
@@ -264,4 +315,4 @@ Standard JSON error envelope for all `4xx`/`5xx` responses:
 }
 ```
 
-Codes used so far: `INVALID_REQUEST` (422; `details.errors` lists each failing field's `loc` and `msg`, never the submitted value), `SLR_NOT_READY` (503; model archive missing or failed to load), `NOT_FOUND` (404), `REQUEST_NOT_FOUND` (404), `UNKNOWN_CATEGORY` (422), `CITIZEN_CONFIRMATION_REQUIRED` / `REQUEST_REJECTED` / `ALREADY_APPROVED` / `INVALID_TRANSITION` (409), the speech codes in §5, `INTERNAL_ERROR` (500). Messages are Turkish, because the kiosk shows them.
+Codes used so far: `INVALID_REQUEST` (422; `details.errors` lists each failing field's `loc` and `msg`, never the submitted value), `SLR_NOT_READY` (503; model archive missing or failed to load), `NOT_FOUND` (404), `REQUEST_NOT_FOUND` (404), `UNKNOWN_CATEGORY` (422), `CITIZEN_CONFIRMATION_REQUIRED` / `REQUEST_REJECTED` / `ALREADY_APPROVED` / `INVALID_TRANSITION` (409), the speech codes in §5, `METRICS_UNAVAILABLE` (503, §6), `INTERNAL_ERROR` (500). Messages are Turkish, because the kiosk shows them.

@@ -71,6 +71,20 @@ Never stores citizen identity, addresses, or raw video.
 | `orchestrator_ms` | `REAL` | NULLABLE | Total Orchestrator fan-out time (ms) |
 | `llm_ms` | `REAL` | NULLABLE | Optional Qwen3.5-4B latency (ms) |
 
+A row is written per recognized sign, before any request exists, so `user_selected_rank`, `category`, `department`, `rag_ms`, `orchestrator_ms` and `llm_ms` stay `NULL` in the MVP: the draft-stage timings go to `draft_events` (ROADMAP D23) and the dashboard takes topics from `service_requests.category`.
+
+### `draft_events` (Strictly Anonymized — Draft-Stage Timings)
+
+One row per `POST /requests/draft`. Timings only: no glosses, summary, category or session ID, so a row cannot be joined back to a request or a citizen.
+
+| Column | Type | Constraints | Description |
+| --- | --- | --- | --- |
+| `id` | `INTEGER` | PRIMARY KEY AUTOINCREMENT | Event ID |
+| `timestamp` | `TEXT` (ISO-8601) | NOT NULL | Event timestamp |
+| `orchestrator_ms` | `REAL` | NOT NULL | Whole draft fan-out (classifier, routing, RAG, optional LLM) |
+| `rag_ms` | `REAL` | NULLABLE | Hybrid + reranked retrieval time |
+| `llm_ms` | `REAL` | NULLABLE | Optional local LLM time; `NULL` when it is off or was not used |
+
 ### `eval_snapshots` (Offline Model Benchmarks)
 
 Stores offline signer-independent evaluation runs so the Institutional Dashboard renders confusion matrices, 95% confidence intervals, and RAG Recall@3 / MRR@3 reliably during the demo.
@@ -81,6 +95,8 @@ Stores offline signer-independent evaluation runs so the Institutional Dashboard
 | `model_name` | `TEXT` | NOT NULL | e.g., `poet_autsl_aug_ibb40`, `ds6_linearsvc_v1` |
 | `created_at` | `TEXT` | NOT NULL | Evaluation timestamp |
 | `metrics_json` | `TEXT` (JSON) | NOT NULL | Top-1, Top-5, Macro-F1, 95% CIs, confusion matrix |
+
+`metrics_json` is one of the `SlrSnapshot` / `ClassifierSnapshot` / `RagSnapshot` models in `backend/schemas/metrics.py` (discriminated by `kind`); `make eval` writes it and `GET /metrics/dashboard` validates it back through the same models. Model names in use: `slr_poet_autsl_vocab49`, `ds6_linearsvc`, `rag_hybrid_rerank`.
 
 ## 4. Advanced RAG Storage Schema (`data/chroma/` & `data/bm25_index.pkl`)
 
