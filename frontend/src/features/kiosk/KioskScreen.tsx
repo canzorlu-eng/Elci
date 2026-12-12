@@ -10,6 +10,7 @@ import type {
   RecognizeResponse,
 } from './signApi'
 import { SignApiError } from './signApi'
+import { SubmitRequest, type RequestActions } from './SubmitRequest'
 import { useSignCapture, type Capture } from './useSignCapture'
 
 type Recognize = (request: RecognizeRequest, signal?: AbortSignal) => Promise<RecognizeResponse>
@@ -18,6 +19,7 @@ type Props = {
   source: CaptureSource | null
   sourceError?: string
   recognize: Recognize
+  requests: RequestActions
   kioskPoint: string
   preview?: ReactNode
 }
@@ -60,8 +62,8 @@ function useSpaceToggle(toggle: () => void) {
   }, [toggle])
 }
 
-/** Citizen kiosk flow: one Push-to-Sign capture → one decision → the gloss tray (FR-002, FR-004). */
-export function KioskScreen({ source, sourceError, recognize, kioskPoint, preview }: Props) {
+/** Citizen kiosk: Push-to-Sign capture → decision → gloss tray → draft → citizen's yes/no (FR-002–008). */
+export function KioskScreen({ source, sourceError, recognize, requests, kioskPoint, preview }: Props) {
   const [view, setView] = useState<View>({ kind: 'ready' })
   const [tray, setTray] = useState<TrayItem[]>([])
   const [sessionId] = useState(() => crypto.randomUUID())
@@ -165,6 +167,12 @@ export function KioskScreen({ source, sourceError, recognize, kioskPoint, previe
           </p>
         )}
         <GlossTray items={tray} onRemoveLast={() => setTray((items) => items.slice(0, -1))} />
+        <SubmitRequest
+          glosses={tray.map((item) => item.gloss)}
+          sessionId={sessionId}
+          actions={requests}
+          onSent={() => setTray([])}
+        />
       </div>
     </div>
   )

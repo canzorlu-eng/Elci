@@ -1,11 +1,13 @@
 import { useRef } from 'react'
 import { useSearchParams } from 'react-router'
 
+import { answerDraft, createDraft } from '../requests/requestApi'
 import { KioskScreen } from './KioskScreen'
 import { recognizeSign } from './signApi'
 import { useCaptureSource } from './useCaptureSource'
 
 const KIOSK_POINT: string = import.meta.env.VITE_KIOSK_POINT ?? 'beyaz_masa_pilot_1'
+const REQUESTS = { createDraft, answerDraft }
 
 /** Citizen kiosk: wires the camera (or `?replay=<fixture>`) and the API into the kiosk flow. */
 export function KioskPage() {
@@ -40,6 +42,7 @@ export function KioskPage() {
         source={source}
         sourceError={error}
         recognize={recognizeSign}
+        requests={REQUESTS}
         kioskPoint={KIOSK_POINT}
         preview={preview}
       />

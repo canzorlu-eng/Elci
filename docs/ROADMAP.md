@@ -276,19 +276,21 @@ These settle gaps and contradictions found when the docs were reviewed together.
 **Step 3.7 — Orchestrator**
 - **Files:** `backend/services/orchestrator.py`: `asyncio.gather` over RAG, classifier and router (CPU-bound work through `asyncio.to_thread`); per-stage timings; if one branch fails, return a partial result flagged in the response instead of a 500.
 - **Tests:** integration test shows all three branches run and timings are present; a failing RAG still yields a classification and routing.
-- **Done 2026-12-12**, with one deliberate change: stages run **in order**, not through `asyncio.gather`. Routing takes microseconds and a TF-IDF classifier under 1 ms, so only the RAG (~30–70 ms) matters and concurrency would gain nothing. The endpoint is a plain `def` (FastAPI's thread pool). A failing RAG returns the routed draft with `degraded: ["rag"]`, never a 500. Measured with the real models: app startup 2.9 s, draft 29–72 ms end to end. The classifier branch waits on the Dataset #6 decision (Step 3.3).
+- **Done 2026-12-12**, with one deliberate change: stages run **in order**, not through `asyncio.gather`. Routing takes microseconds and a TF-IDF classifier under 1 ms, so only the RAG (~30–70 ms) matters and concurrency would gain nothing. The endpoint is a plain `def` (FastAPI's thread pool). A failing RAG returns the routed draft with `degraded: ["rag"]`, never a 500. Measured with the real models: app startup 2.9 s, draft 29–72 ms end to end. The category classifier (Step 3.3) is asked only when no intent was found; the stages are bundled in a frozen `Orchestrator` built at startup.
 
 **Step 3.8 — Request lifecycle API**
 - **Files:** `backend/api/requests.py` (`draft`, `citizen-confirm`, `staff-approve`, `GET /requests?status=`), repositories for `service_requests`.
 - **Tests first:** state machine. Approving before citizen confirmation → `409` with `CITIZEN_CONFIRMATION_REQUIRED`; a rejected draft can't be approved; a staff edit sets `staff_edited=1`; only `APPROVED` rows appear in the default list.
 - **Traces:** FR-008 · **Commit:** `feat: add request draft, confirm and approve lifecycle`
-- **Done 2026-12-12** (built before 3.2–3.7, while the models downloaded): pure state machine in `backend/services/request_lifecycle.py`; atomic transitions in `backend/db/request_repository.py`; `/requests/draft` currently runs intent extraction + table routing only, and Step 3.7 adds the classifier and RAG branches to the same response. Staff changing `category` moves `department` with it.
+- **Done 2026-12-12** (built before 3.2–3.7, while the models downloaded): pure state machine in `backend/services/request_lifecycle.py`; atomic transitions in `backend/db/request_repository.py`; Staff changing `category` moves `department` with it.
 
 **Step 3.9 — Confirmation + Staff Desk UI**
 - **Files:** `frontend/src/features/kiosk/Confirm*` (plain Turkish sentence, pictograms, **EVET, Doğru / HAYIR, Düzelt**), `frontend/src/features/staff/*` (polls `status=CITIZEN_CONFIRMED`; editable category/department/urgency/location; RAG context + CAG notes; **Talebi Kaydet**). Routes: `/kiosk`, `/staff`, `/dashboard`. For the demo, open two windows on one device.
 - **Tests:** RTL. The Approve button is disabled until the draft is citizen-confirmed; edits are sent in the approve payload.
+- **Done 2026-12-12.** Kiosk: **Talebi Gönder** drafts the tray's glosses; `ConfirmPanel` shows the plain Turkish question, pictograms and **EVET, Doğru / HAYIR, Düzelt**. EVET sends it to staff and clears the tray; HAYIR rejects that draft and keeps the signs to fix. Staff desk (`/staff`): polls `CITIZEN_CONFIRMED` every 3 s, opens the first request, edits category (the department follows), department, urgency and location, shows the stored SOPs and the category's core rules from the new `GET /catalog/categories`, and **Talebi Kaydet** sends only the fields that changed; recent saves are listed. Checked through the Vite proxy against the real backend and models: draft → confirm → queue (with SOP) → approve with an edit. **Not yet looked at in a browser.**
 
 **✅ Checkpoint `demo-h12`:** AC-005 passes. `tests/integration/test_ac005_request_flow.py` runs `recognize → draft → citizen-confirm → staff-approve → GET /requests` and checks the routing to `Kayıp Eşya Bürosu`.
+- **Phase 3 done 2026-12-12**, tagged `demo-h12`. `/health` reports `offline_ready: true` with all P0 components loaded (SLR, category classifier, hybrid RAG + reranker, CAG, SQLite).
 
 ### Phase 4 (Hours 12–17): Two-Way Communication (P1) & Optional LLM (P2)
 

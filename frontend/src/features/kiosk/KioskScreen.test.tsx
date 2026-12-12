@@ -59,7 +59,8 @@ function setup(response: RecognizeResponse | Error, source: CaptureSource | null
     }
     return response
   })
-  render(<KioskScreen source={source} recognize={recognize} kioskPoint="pilot_1" />)
+  const requests = { createDraft: vi.fn(), answerDraft: vi.fn() }
+  render(<KioskScreen source={source} recognize={recognize} requests={requests} kioskPoint="pilot_1" />)
   return { recognize, user: userEvent.setup() }
 }
 
