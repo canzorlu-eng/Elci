@@ -39,7 +39,7 @@ def _transform(clip: HolisticClip, scale: float, shift: float) -> HolisticClip:
     )
 
 
-def test_output_has_one_194_dim_row_per_frame() -> None:
+def test_output_has_one_188_dim_row_per_frame() -> None:
     features = poet_features(_random_clip(frames=9))
 
     assert features.shape == (9, FEATURE_DIM)

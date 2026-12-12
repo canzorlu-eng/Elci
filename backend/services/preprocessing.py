@@ -1,12 +1,13 @@
 """PoET-compatible landmark features (Roadmap Step 2.2, FR-003, D17).
 
-Turns one Push-to-Sign clip of MediaPipe Holistic landmarks into the 194-dim
-per-frame features PoET was trained on (x, y only):
+Turns one Push-to-Sign clip of MediaPipe Holistic landmarks into the 188-dim
+per-frame features PoET was trained on (x, y only). PoET's docstring says 194;
+its code and its AUTSL checkpoint (`keypoints: 188`) both use 188:
 
 * arms  — pose 11..22 split into right (odd offsets) / left (even offsets),
           centred on the shoulder midpoint, scaled by the max shoulder distance;
-* face  — 44 selected mesh points centred on the nose, scaled by the max face
-          width, nose dropped (43 points);
+* face  — 43 selected mesh points centred on the nose, scaled by the max face
+          width, nose dropped (42 points);
 * hands — 21 points each, centred on the wrist, scaled by the max mid-finger
           length over both hands, wrist dropped (20 points each).
 
@@ -36,7 +37,7 @@ EYEBROWS = [46, 53, 52, 65, 55, 285, 295, 282, 283, 300]
 FACE_INDICES = NOSE + HEAD + LIPS + LEFT_EYE + RIGHT_EYE + EYEBROWS
 WRIST, MIDDLE_FINGER_MCP = 0, 9
 
-FEATURE_DIM = 2 * (6 + 6 + (len(FACE_INDICES) - 1) + (HAND_POINTS - 1) * 2)  # 194
+FEATURE_DIM = 2 * (6 + 6 + (len(FACE_INDICES) - 1) + (HAND_POINTS - 1) * 2)  # 188
 
 
 @dataclass(frozen=True)
@@ -66,7 +67,7 @@ def _check_part(name: str, part: FloatArray, frames: int, points: int, *, exact:
 
 
 def poet_features(clip: HolisticClip) -> NDArray[np.float32]:
-    """Return a new (frames, 194) float32 array; the clip is never modified."""
+    """Return a new (frames, 188) float32 array; the clip is never modified."""
     right_arm, left_arm = _arms(clip.pose[:, UPPER_BODY, :2])
     face = _face(clip.face[:, FACE_INDICES, :2])
     right_hand, left_hand = _hands(clip.right_hand[..., :2], clip.left_hand[..., :2])
