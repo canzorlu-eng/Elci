@@ -7,7 +7,7 @@ API_URL   ?= http://127.0.0.1:8000/api/v1
 .PHONY: help setup up down dev-backend dev-frontend test test-backend test-frontend \
         lint format typecheck offline-check \
         fetch-models extract-landmarks split export-slr replay-fixtures \
-        train-slr train-ds6 build-index eval
+        train-slr synth-ds6 train-ds6 build-index eval
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-18s %s\n", $$1, $$2}'
@@ -74,6 +74,9 @@ replay-fixtures: ## Write local ?replay= demo fixtures from held-out test clips 
 
 train-slr: ## Fine-tune PoET's head on the augmented train split (Step 2.7)
 	GLOG_minloglevel=2 $(UV) run --no-sync python -m ml.train_poet $(ARGS)
+
+synth-ds6: ## Curate the Claude-written municipal texts (Step 3.2)
+	$(UV) run --no-sync python -m ml.synth_municipal
 
 train-ds6: ## Train the Dataset #6 classifier (Step 3.3)
 	$(call not_yet,Step 3.3)

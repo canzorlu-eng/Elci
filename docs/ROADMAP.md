@@ -228,6 +228,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Files:** `ml/synth_municipal.py`. It validates, deduplicates and tags the JSONL that Claude Code writes during development (no runtime generation). Output: `data/ds6/synthetic.jsonl`.
 - Rules: synthetic rows are used **only in the train fold**; spot-check about 10% by hand; drop anything that names a real person or address.
 - **Tests:** schema validation, and synthetic IDs never appear in the test fold.
+- **Done 2026-12-12:** Dataset #6 turned out to be e-commerce reviews labelled complaint/praise only (see Step 3.3), so these texts are the **only** training data for the municipal category classifier. 260 texts, 20 per routed category, written by Claude Code in `data/ds6/synthetic_raw.jsonl`; `make synth-ds6` keeps 259 in `data/ds6/synthetic.jsonl`. It dropped one that repeated a RAG eval query: the category **test set** is the 33 KB windows + 30 RAG queries, and any training text equal to a test text (after Turkish normalization) is removed. Rows with phone/ID numbers, emails or street addresses are refused. All rows stay `claude_synthetic_draft`; the review sheet is `ml/reports/synthetic_spotcheck.md` (26 rows).
 
 **Step 3.3 — Dataset #6 classifier (**background** training)**
 - **Files:** `ml/train_ds6.py` (stratified 80/20; word (1,2) + char n-gram union; `LinearSVC` inside `CalibratedClassifierCV` (D12); baseline vs union comparison), `backend/services/classifier_ds6.py` (joblib load, `predict → category, urgency, confidence`).
