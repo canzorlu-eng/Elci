@@ -1,0 +1,51 @@
+"""Runtime settings, loaded from environment variables and `.env` (Roadmap D9)."""
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Annotated, Self
+
+from pydantic import Field, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+Probability = Annotated[float, Field(ge=0.0, le=1.0)]
+
+
+class Settings(BaseSettings):
+    """Immutable application settings. Every tunable value lives here, not in code."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        frozen=True,
+    )
+
+    api_prefix: str = "/api/v1"
+    kiosk_point: str = "beyaz_masa_pilot_1"
+
+    # 3-tier confidence policy (docs/API_SPEC.md §2)
+    slr_confident_min: Probability = 0.75
+    slr_margin_min: Probability = 0.20
+    slr_reject_below: Probability = 0.25
+
+    # Local storage (all offline)
+    data_dir: Path = Path("data")
+    models_dir: Path = Path("models")
+    database_path: Path = Path("data/elci.db")
+
+    # Optional components
+    whisper_enabled: bool = True
+    ollama_enabled: bool = False
+    ollama_url: str = "http://localhost:11434"
+
+    @model_validator(mode="after")
+    def _check_threshold_order(self) -> Self:
+        if self.slr_reject_below >= self.slr_confident_min:
+            raise ValueError("slr_reject_below must be lower than slr_confident_min")
+        return self
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Settings singleton for the running app; tests build `Settings` directly."""
+    return Settings()

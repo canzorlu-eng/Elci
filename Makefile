@@ -1,0 +1,78 @@
+# Elçi — unified developer commands (see docs/ROADMAP.md D8)
+
+UV        ?= uv
+NPM       ?= npm
+API_URL   ?= http://127.0.0.1:8000/api/v1
+
+.PHONY: help setup up down dev-backend dev-frontend test test-backend test-frontend \
+        lint format typecheck offline-check \
+        fetch-models extract-landmarks split train-slr train-ds6 build-index eval
+
+help: ## List targets
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-18s %s\n", $$1, $$2}'
+
+setup: ## Install Python and frontend dependencies
+	$(UV) sync
+	cd frontend && $(NPM) ci
+
+up: ## Build and start the full offline stack (Docker)
+	docker compose up --build -d
+
+down: ## Stop and remove containers
+	docker compose down
+
+dev-backend: ## Run FastAPI with reload on :8000
+	$(UV) run uvicorn --factory backend.main:create_app --reload --host 127.0.0.1 --port 8000
+
+dev-frontend: ## Run the Vite dev server on :5173
+	cd frontend && $(NPM) run dev
+
+test: test-backend test-frontend ## Run all tests
+
+test-backend: ## Pytest with coverage
+	$(UV) run pytest --cov --cov-report=term-missing
+
+test-frontend: ## Vitest
+	cd frontend && $(NPM) run test
+
+lint: ## Ruff + ESLint
+	$(UV) run ruff check .
+	$(UV) run ruff format --check .
+	cd frontend && $(NPM) run lint
+
+format: ## Auto-format Python
+	$(UV) run ruff format .
+	$(UV) run ruff check --fix .
+
+typecheck: ## mypy (strict) + tsc
+	$(UV) run mypy backend ml tests
+	cd frontend && $(NPM) run typecheck
+
+offline-check: ## Fail unless the running API reports offline_ready
+	@curl -fsS $(API_URL)/health | $(UV) run python -c "import json,sys; h=json.load(sys.stdin); print(json.dumps(h, indent=2)); sys.exit(0 if h['offline_ready'] else 1)"
+
+# ---- ML / data pipeline (implemented step by step, see docs/ROADMAP.md) ----
+define not_yet
+	@echo "'$@' is not implemented yet — see docs/ROADMAP.md $(1)"; exit 1
+endef
+
+fetch-models: ## Download all models, datasets and MediaPipe assets (Step 0.3)
+	$(call not_yet,Step 0.3)
+
+extract-landmarks: ## Extract MediaPipe Holistic landmarks from Dataset #2 (Step 0.6)
+	$(call not_yet,Step 0.6)
+
+split: ## Write signer-independent split manifests (Step 1.2)
+	$(call not_yet,Step 1.2)
+
+train-slr: ## Fine-tune PoET on augmented train split (Step 2.7)
+	$(call not_yet,Step 2.7)
+
+train-ds6: ## Train the Dataset #6 classifier (Step 3.3)
+	$(call not_yet,Step 3.3)
+
+build-index: ## Build ChromaDB + BM25 knowledge-base index (Step 3.5)
+	$(call not_yet,Step 3.5)
+
+eval: ## Run the evaluation suite (Step 5.1)
+	$(call not_yet,Step 5.1)
