@@ -52,6 +52,10 @@ Verification is split into four layers:
 
 ## 6. Offline Airplane-Mode E2E Checklist (Hours 17–21)
 
+**Automated part (`make e2e`, `frontend/e2e/`):** Playwright drives the installed Chrome (`channel: 'chrome'`, no browser download) against the real backend on a throwaway database (`data/e2e.db`, Whisper and the LLM off) and the real Vite app, using kiosk replay fixtures. It covers the confident, ambiguous (pick the second of three) and reject flows; the full lifecycle (sign → citizen confirms → staff approves → typed staff reply shown on the kiosk → dashboard counts it); and the live-camera path with Chrome's fake webcam, which must load MediaPipe from `/mediapipe/`. Every test fails if any request leaves the machine (the guard aborts it, records it and fails), and every `/sign/recognize` body must hold exactly `session_id`, `kiosk_point`, `mediapipe_ms` and landmark `frames` (pose, face, hands), with no image or video data (AC-003). The PoET export and replay fixtures are gitignored, so the specs skip on a machine without them.
+
+**Manual part (a person signs it off):** the automated run proves the app asks for nothing outside the machine; only the steps below prove the machine needs nothing outside itself.
+
 1. Turn off Wi-Fi / enable Airplane Mode.
 2. Run `make up` and verify `GET /api/v1/health` reports `offline_ready: true`.
 3. Open browser DevTools Network tab: confirm zero external requests and zero video/image uploads during Push-to-Sign.

@@ -337,7 +337,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Done 2026-12-12.** `GET /metrics/dashboard` (`backend/services/dashboard.py`, `backend/db/metrics_repository.py`; `503 METRICS_UNAVAILABLE` if SQLite fails) and the dashboard page: live counts, a segmented bar for sign decisions (status colours with icons and a legend), ranked bars for request status and topics, a stage-latency table, and the latest evaluations with their intervals, a reject-coverage line chart and the 49×49 confusion heatmap. Every chart has hover tooltips and a table view; charts are hand-written SVG and HTML, so nothing loads from a CDN. It polls every 5 s and keeps the last numbers on screen if a refresh fails. Draft timings are stored per D23. Tests: `tests/integration/test_metrics.py`, `tests/unit/test_metrics_repository.py`, `frontend/src/features/dashboard/*.test.ts(x)`. Checked in Chrome against the real snapshots.
 
 **Step 5.3 — E2E + Airplane Mode**
-- **Files:** `tests/e2e/` (Playwright, using kiosk replay mode): confident, ambiguous → pick #2, and reject flows; full approve lifecycle.
+- **Files:** `frontend/e2e/` (Playwright, using kiosk replay mode): confident, ambiguous → pick #2, and reject flows; full approve lifecycle.
 - Run `make offline-check` (health `offline_ready: true`, no outbound DNS) and the manual checklist in `TEST_PLAN.md` §6, with Wi-Fi off.
 - **Traces:** AC-001, AC-003
 
@@ -382,7 +382,7 @@ Cut from the top, one rung at a time, and re-check the schedule after each cut:
 
 | Requirement | Step(s) | Verifying test |
 | --- | --- | --- |
-| FR-001 Landmarks in browser, no video | 0.3 (D4), 2.6 | `tests/e2e/` network assertion + manual DevTools check |
+| FR-001 Landmarks in browser, no video | 0.3 (D4), 2.6 | `frontend/e2e/` network assertion + manual DevTools check |
 | FR-002 Push-to-Sign over REST | 2.5, 2.6 | `tests/integration/test_sign_recognize.py` |
 | FR-003 Normalize + resample (PoET recipe, D17) | 1.3, 2.2 | `tests/unit/test_preprocessing.py`, `tests/unit/test_sequence.py` |
 | FR-004 3-tier confidence policy | 2.3, 2.4 | `tests/unit/test_confidence_policy.py` |
@@ -394,7 +394,7 @@ Cut from the top, one rung at a time, and re-check the schedule after each cut:
 | FR-010 Dashboard metrics | 5.1, 5.2 | `tests/unit/test_eval_metrics.py`, `tests/unit/test_eval_suite.py`, `tests/integration/test_metrics.py`, `frontend/src/features/dashboard/Dashboard.test.tsx` |
 | AC-001 Works in Airplane Mode | 0 exit gate, 5.3 | `make offline-check` + `TEST_PLAN.md` §6 checklist |
 | AC-002 Confident / ambiguous / rejected | 2.3 | `tests/unit/test_confidence_policy.py` |
-| AC-003 Zero video/image uploads | 2.6, 5.3 | `tests/e2e/` request-payload assertion |
+| AC-003 Zero video/image uploads | 2.6, 5.3 | `frontend/e2e/` request-payload assertion (`make e2e`) |
 | AC-004 Zero signer overlap, no augmented val/test | 1.2, 2.7 | `tests/unit/test_split_signers.py` |
 | AC-005 `CÜZDAN KİMLİK YOK DÜN` → Kayıp Eşya Bürosu, saved only after both approvals | 3.1–3.9 | `tests/integration/test_ac005_request_flow.py` |
 

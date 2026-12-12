@@ -5,7 +5,7 @@ NPM       ?= npm
 API_URL   ?= http://127.0.0.1:8000/api/v1
 
 .PHONY: help setup up down dev-backend dev-frontend test test-backend test-frontend \
-        lint format typecheck offline-check \
+        lint format typecheck offline-check e2e \
         fetch-models extract-landmarks split export-slr replay-fixtures \
         train-slr synth-ds6 train-ds6 build-index eval
 
@@ -48,6 +48,9 @@ format: ## Auto-format Python
 typecheck: ## mypy (strict) + tsc
 	$(UV) run mypy backend ml tests
 	cd frontend && $(NPM) run typecheck
+
+e2e: ## Playwright flows in installed Chrome: replay signs, approve lifecycle, no outbound requests (Step 5.3)
+	cd frontend && $(NPM) run e2e
 
 offline-check: ## Fail unless the running API reports offline_ready
 	@curl -fsS $(API_URL)/health | $(UV) run python -c "import json,sys; h=json.load(sys.stdin); print(json.dumps(h, indent=2)); sys.exit(0 if h['offline_ready'] else 1)"
