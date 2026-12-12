@@ -46,7 +46,7 @@ def _startup(app: FastAPI) -> None:
         logger.exception("database bootstrap failed")
         components["sqlite"] = ComponentState.ERROR
 
-    catalog = load_catalog(settings.data_dir)
+    catalog = load_catalog(settings.data_dir, settings.vocabulary_file)
     app.state.catalog = catalog
     components["cag_cache"] = ComponentState.READY  # core policies validated with the catalog
     rag = load_rag(settings, catalog)
