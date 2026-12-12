@@ -11,14 +11,11 @@ before softmax), and the confidence-policy tier mix.
 
 from __future__ import annotations
 
-import importlib.util
 import json
 import logging
-import sys
 import types
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 import torch
@@ -30,10 +27,9 @@ from backend.services.municipal_catalog import load_catalog
 from backend.services.poet_checkpoint import load_poet_checkpoint
 from backend.services.preprocessing import poet_features
 from ml.extract_landmarks import LANDMARK_DIR, load_clip, output_path
+from ml.poet_local import POET_CHECKPOINT, build_model, load_poet_module
 
 logger = logging.getLogger("poet_gate")
-POET_SRC = Path("models/poet/src")
-POET_CHECKPOINT = Path("models/poet/AUTSL/AUTSL_PoET.pth")
 TEST_MANIFEST = Path("ml/manifests/test.json")
 REPORT = Path("ml/reports/poet_gate.md")
 BATCH = 64
@@ -91,46 +87,10 @@ def score(
     )
 
 
-def _load_poet_module() -> Any:
-    """PoET's model.py, imported from the local, never-committed clone (D18).
-
-    Its extraction module imports protobuf at the top for the legacy mediapipe path, which
-    we don't use. That one import is stubbed.
-    """
-    sys.modules.setdefault("protobuf_to_dict", types.ModuleType("protobuf_to_dict"))
-    sys.path.insert(0, str(POET_SRC))
-    try:
-        spec = importlib.util.spec_from_file_location("poet_model", POET_SRC / "model.py")
-        if spec is None or spec.loader is None:
-            raise RuntimeError("PoET model.py not found; run `make fetch-models`")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-    finally:
-        sys.path.remove(str(POET_SRC))
-    return module
-
-
-def _build_model(poet: Any, checkpoint: dict[str, Any]) -> Any:
-    params, prep = checkpoint["model_parameters"], checkpoint["data_preprocessing"]
-    model = poet.Transformer_CLS(
-        input_size=prep["keypoints"],
-        num_classes=checkpoint["num_classes"],
-        max_seq_length=prep["max_seq_length"],
-        num_encoder_layers=params["num_encoder_layers"],
-        num_attention_heads=params["num_attention_heads"],
-        hidden_dropout_prob=checkpoint["training_parameters"]["hidden_dropout_prob"],
-        hidden_size=params["transformer_hidden_size"],
-        mlp_classifier=params["mlp_classifier"],
-        mlp_hidden_size=params["mlp_hidden_size"],
-    )
-    model.load_state_dict(checkpoint["model_state_dict"])
-    return model.eval()
-
-
 def run_gate() -> tuple[GateResult, int, int]:
     checkpoint = load_poet_checkpoint(POET_CHECKPOINT)
-    poet = _load_poet_module()
-    model = _build_model(poet, checkpoint)
+    poet = load_poet_module()
+    model = build_model(poet, checkpoint)
     prep = types.SimpleNamespace(**checkpoint["data_preprocessing"])
     samples = json.loads(TEST_MANIFEST.read_text(encoding="utf-8"))["samples"]
     ready = [s for s in samples if output_path(LANDMARK_DIR, s["video_id"]).exists()]
