@@ -66,14 +66,52 @@ def _check_part(name: str, part: FloatArray, frames: int, points: int, *, exact:
         raise ValueError(f"{name} must have shape {want}, got {part.shape}")
 
 
+@dataclass(frozen=True)
+class PoetPoints:
+    """The raw image x, y of the points PoET reads: about 4% of a clip's landmarks.
+
+    Training augments these (ml/augment_tid.py) before `points_features` normalizes them.
+    """
+
+    upper_body: FloatArray  # (frames, 12, 2): pose 11-22, shoulders to hands
+    face: FloatArray  # (frames, 43, 2): FACE_INDICES
+    right_hand: FloatArray  # (frames, 21, 2)
+    left_hand: FloatArray  # (frames, 21, 2)
+
+    @property
+    def frames(self) -> int:
+        return int(self.upper_body.shape[0])
+
+    def __post_init__(self) -> None:
+        parts = (self.upper_body, self.face, self.right_hand, self.left_hand)
+        if len({part.shape[0] for part in parts}) != 1:
+            raise ValueError(
+                f"all parts need the same number of frames, got {[p.shape for p in parts]}"
+            )
+
+
+def poet_points(clip: HolisticClip) -> PoetPoints:
+    return PoetPoints(
+        upper_body=np.array(clip.pose[:, UPPER_BODY, :2]),
+        face=np.array(clip.face[:, FACE_INDICES, :2]),
+        right_hand=np.array(clip.right_hand[..., :2]),
+        left_hand=np.array(clip.left_hand[..., :2]),
+    )
+
+
+def points_features(points: PoetPoints) -> NDArray[np.float32]:
+    """Return a new (frames, 188) float32 array; the points are never modified."""
+    right_arm, left_arm = _arms(points.upper_body)
+    face = _face(points.face)
+    right_hand, left_hand = _hands(points.right_hand, points.left_hand)
+    parts = (right_arm, left_arm, face, right_hand, left_hand)
+    rows = [part.reshape(points.frames, -1) for part in parts]
+    return np.concatenate(rows, axis=1).astype(np.float32)
+
+
 def poet_features(clip: HolisticClip) -> NDArray[np.float32]:
     """Return a new (frames, 188) float32 array; the clip is never modified."""
-    right_arm, left_arm = _arms(clip.pose[:, UPPER_BODY, :2])
-    face = _face(clip.face[:, FACE_INDICES, :2])
-    right_hand, left_hand = _hands(clip.right_hand[..., :2], clip.left_hand[..., :2])
-    frames = clip.pose.shape[0]
-    parts = (right_arm, left_arm, face, right_hand, left_hand)
-    return np.concatenate([part.reshape(frames, -1) for part in parts], axis=1).astype(np.float32)
+    return points_features(poet_points(clip))
 
 
 def _arms(body: FloatArray) -> tuple[FloatArray, FloatArray]:

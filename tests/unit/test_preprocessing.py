@@ -9,7 +9,15 @@ from typing import Any
 import numpy as np
 import pytest
 
-from backend.services.preprocessing import FEATURE_DIM, FloatArray, HolisticClip, poet_features
+from backend.services.preprocessing import (
+    FEATURE_DIM,
+    FloatArray,
+    HolisticClip,
+    PoetPoints,
+    poet_features,
+    poet_points,
+    points_features,
+)
 
 POET_SRC = Path("models/poet/src")
 RNG_SEED = 7
@@ -44,6 +52,24 @@ def test_output_has_one_188_dim_row_per_frame() -> None:
 
     assert features.shape == (9, FEATURE_DIM)
     assert features.dtype == np.float32
+
+
+def test_features_are_computed_from_the_selected_points_alone() -> None:
+    clip = _random_clip()
+
+    points = poet_points(clip)
+
+    assert points.upper_body.shape == (12, 12, 2)
+    assert points.face.shape == (12, 43, 2)
+    assert points.frames == 12
+    np.testing.assert_array_equal(points_features(points), poet_features(clip))
+
+
+def test_selected_points_reject_mismatched_frame_counts() -> None:
+    points = poet_points(_random_clip())
+
+    with pytest.raises(ValueError, match="frames"):
+        PoetPoints(points.upper_body[:5], points.face, points.right_hand, points.left_hand)
 
 
 def test_features_ignore_camera_distance_and_position() -> None:
