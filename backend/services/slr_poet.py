@@ -59,11 +59,18 @@ class SlrService:
         self._config = config
         self._vocab = np.array(vocab_ids)
 
-    def predict(self, clip: HolisticClip) -> SlrResult:
-        started = time.perf_counter()
+    def logits(self, clip: HolisticClip) -> NDArray[np.float64]:
+        """Raw scores for all AUTSL classes, before the vocabulary mask (ml/live_check)."""
         sequence = prepare_sequence(poet_features(clip), self._config)
         with torch.inference_mode():
-            logits = self._model(torch.from_numpy(sequence)[None])[0].double().numpy()
+            scores: NDArray[np.float64] = (
+                self._model(torch.from_numpy(sequence)[None])[0].double().numpy()
+            )
+        return scores
+
+    def predict(self, clip: HolisticClip) -> SlrResult:
+        started = time.perf_counter()
+        logits = self.logits(clip)
         vocab_probs = _softmax(logits[self._vocab])
         order = np.argsort(-vocab_probs, kind="stable")
         ranked = tuple(Prediction(int(self._vocab[i]), float(vocab_probs[i])) for i in order)

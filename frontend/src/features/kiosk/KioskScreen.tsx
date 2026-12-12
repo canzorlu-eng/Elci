@@ -24,6 +24,8 @@ type Props = {
   listReplies: ListReplies
   kioskPoint: string
   preview?: ReactNode
+  /** Diagnosis only (`?debug=1`): every capture with what the API answered, or the error. */
+  onRecognized?: (capture: Capture, outcome: RecognizeResponse | Error) => void
 }
 
 type View =
@@ -74,6 +76,7 @@ export function KioskScreen({
   listReplies,
   kioskPoint,
   preview,
+  onRecognized,
 }: Props) {
   const [view, setView] = useState<View>({ kind: 'ready' })
   const [tray, setTray] = useState<TrayItem[]>([])
@@ -85,7 +88,8 @@ export function KioskScreen({
   useEffect(() => () => inFlight.current?.abort(), [])
 
   const handleCapture = useCallback(
-    async ({ frames, mediapipeMs }: Capture) => {
+    async (capture: Capture) => {
+      const { frames, mediapipeMs } = capture
       if (frames.length === 0) {
         setView({ kind: 'notice', message: MESSAGES.empty, isError: true })
         return
@@ -96,6 +100,7 @@ export function KioskScreen({
       try {
         const request = { session_id: sessionId, kiosk_point: kioskPoint, mediapipe_ms: mediapipeMs, frames }
         const result = await recognize(request, controller.signal)
+        onRecognized?.(capture, result)
         if (result.decision === 'confident') {
           setTray((items) => [...items, toTrayItem(result.selected)])
         }
@@ -104,11 +109,12 @@ export function KioskScreen({
         if (controller.signal.aborted) {
           return
         }
+        onRecognized?.(capture, error instanceof Error ? error : new Error(MESSAGES.unexpected))
         const message = error instanceof SignApiError ? error.message : MESSAGES.unexpected
         setView({ kind: 'notice', message, isError: true })
       }
     },
-    [kioskPoint, recognize, sessionId],
+    [kioskPoint, onRecognized, recognize, sessionId],
   )
 
   const { isCapturing, start, stop } = useSignCapture(source, handleCapture)
