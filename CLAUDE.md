@@ -75,3 +75,4 @@ Always use `uv` (`uv sync` / `uv run`, never `pip install`) and `Makefile` targe
 ## Documentation References
 
 - `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DATA_MODEL.md`, `docs/API_SPEC.md`, `docs/TEST_PLAN.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/decisions/`
+- **Execution order & locked decisions:** `docs/ROADMAP.md` (its §2 decisions override conflicting docs)

@@ -77,4 +77,5 @@ All software components are free and open-source; zero paid APIs are used.
 - `docs/API_SPEC.md` — REST API endpoints and JSON contracts
 - `docs/TEST_PLAN.md` — Verification strategy, ML evaluation protocol, Definition of Done
 - `docs/IMPLEMENTATION_PLAN.md` — 24-hour phased execution plan
+- `docs/ROADMAP.md` — Step-by-step solo execution roadmap (pre-flight, phases, locked decisions, cut ladder, traceability)
 - `docs/decisions/` — Architecture Decision Records (ADRs)

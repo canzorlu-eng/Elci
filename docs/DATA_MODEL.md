@@ -27,7 +27,7 @@ All recognized TİD sequences are normalized into this canonical structure befor
 
 ### `service_requests`
 
-Stores human-approved municipal requests.
+Stores municipal requests across their lifecycle (`DRAFT → CITIZEN_CONFIRMED → APPROVED | REJECTED`). Only `APPROVED` rows count as saved Beyaz Masa requests (see `docs/ROADMAP.md` D1).
 
 | Column | Type | Constraints | Description |
 | --- | --- | --- | --- |
