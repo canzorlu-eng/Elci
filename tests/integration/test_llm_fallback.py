@@ -18,7 +18,11 @@ FakeLlm = Any  # the conftest fixture's class
 
 @pytest.fixture
 def client(tmp_path: Path) -> Iterator[TestClient]:
-    settings = Settings(models_dir=tmp_path / "models", database_path=tmp_path / "elci.db")
+    settings = Settings(
+        models_dir=tmp_path / "models",
+        database_path=tmp_path / "elci.db",
+        ollama_enabled=False,  # a developer .env may enable it
+    )
     with TestClient(create_app(settings)) as test_client:
         yield test_client
 
