@@ -16,10 +16,9 @@ from backend.api.sign import router as sign_router
 from backend.config import Settings, get_settings
 from backend.db.sqlite import init_db
 from backend.schemas.health import ComponentState
-from backend.services.confidence_policy import Thresholds
 from backend.services.health import initial_components
 from backend.services.municipal_catalog import load_catalog
-from backend.services.sign_recognition import SignRecognizer, SlrPredictor
+from backend.services.sign_recognition import RecognitionPolicy, SignRecognizer, SlrPredictor
 from backend.services.slr_poet import ARCHIVE_NAME, load_slr
 
 logger = logging.getLogger("elci")
@@ -38,10 +37,8 @@ def _startup(app: FastAPI) -> None:
 
     catalog = load_catalog(settings.data_dir)
     signs = {entry.autsl_class_id: entry for entry in catalog.vocabulary}
-    thresholds = Thresholds(
-        settings.slr_confident_min, settings.slr_margin_min, settings.slr_reject_below
-    )
-    app.state.recognizer_factory = lambda slr: SignRecognizer(slr, signs, thresholds)
+    policy = RecognitionPolicy.from_settings(settings)
+    app.state.recognizer_factory = lambda slr: SignRecognizer(slr, signs, policy)
 
     archive = settings.models_dir / ARCHIVE_NAME
     if archive.exists():

@@ -85,7 +85,7 @@ Condition: `0.25 <= top1 < 0.75` OR `(top1 - top2) < 0.20` (e.g., 35% vs 30%)
 ```
 
 **Response — Case C: Rejected (Safety Net)**
-Condition: `top1 < 0.25`
+Condition: `top1 < 0.25`, **or** `vocab_mass < 0.10` (the model put under 10% of its unmasked probability on the vocabulary: most likely a sign outside it; ROADMAP D19), **or** no hand in any frame
 
 ```json
 {

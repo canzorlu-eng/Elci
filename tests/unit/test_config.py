@@ -12,6 +12,7 @@ def test_default_confidence_thresholds_match_policy() -> None:
     assert settings.slr_confident_min == 0.75
     assert settings.slr_margin_min == 0.20
     assert settings.slr_reject_below == 0.25
+    assert settings.slr_vocab_mass_min == 0.10
 
 
 def test_thresholds_are_read_from_environment(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -31,3 +32,5 @@ def test_reject_threshold_must_be_below_confident_threshold() -> None:
 def test_thresholds_must_be_probabilities(value: float) -> None:
     with pytest.raises(ValidationError):
         Settings(_env_file=None, slr_margin_min=value)
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, slr_vocab_mass_min=value)

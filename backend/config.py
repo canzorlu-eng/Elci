@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     slr_confident_min: Probability = 0.75
     slr_margin_min: Probability = 0.20
     slr_reject_below: Probability = 0.25
+    # Out-of-vocabulary floor (D19): reject when the unmasked probability inside the
+    # vocabulary is below this, however confident the masked answer looks.
+    slr_vocab_mass_min: Probability = 0.10
 
     # Local storage (all offline)
     data_dir: Path = Path("data")

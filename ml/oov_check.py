@@ -9,7 +9,8 @@ confidence policy as the endpoint and reports:
 - what a floor on `vocab_mass` (the unmasked probability inside the vocabulary) would
   catch, and what it would cost in-vocabulary signs.
 
-It changes nothing at runtime: a new reject rule is a policy decision (FR-004).
+It scores the 3-tier policy alone, without the floor, so the sweep shows what each floor
+adds; production applies `slr_vocab_mass_min` (0.10, D19).
 
     make extract-landmarks ARGS="--split test --all-classes --limit 600"
     uv run python -m ml.oov_check
@@ -23,8 +24,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from backend.config import get_settings
-from backend.services.confidence_policy import Decision, Thresholds, decide
+from backend.services.confidence_policy import Decision, decide
 from backend.services.municipal_catalog import load_catalog
+from backend.services.sign_recognition import RecognitionPolicy
 from backend.services.slr_poet import ARCHIVE_NAME, load_slr
 from ml.autsl import AUTSL_DIR, SPLIT_LABELS, load_labels, signer_of
 from ml.extract_landmarks import LANDMARK_DIR, load_clip, output_path
@@ -99,7 +101,7 @@ def render_report(rows: Sequence[Row], sweep_rows: Sequence[SweepRow], note: str
         f"| in-vocabulary confident / ambiguous / rejected | {vocab_shares['confident']:.1%} / "
         f"{vocab_shares['ambiguous']:.1%} / {vocab_shares['rejected']:.1%} |",
         "",
-        "## What a `vocab_mass` floor would do (not applied)",
+        "## What a `vocab_mass` floor adds (production: `slr_vocab_mass_min`, 0.10)",
         "",
         "| floor | confident OOV caught | all OOV caught | in-vocab rejected | "
         "correct confident in-vocab rejected |",
@@ -118,9 +120,7 @@ def main() -> int:
     settings = get_settings()
     catalog = load_catalog(settings.data_dir)
     vocab = set(catalog.class_ids)
-    thresholds = Thresholds(
-        settings.slr_confident_min, settings.slr_margin_min, settings.slr_reject_below
-    )
+    thresholds = RecognitionPolicy.from_settings(settings).thresholds
     slr = load_slr(settings.models_dir / ARCHIVE_NAME, catalog.class_ids)
     rows, signers = [], set()
     for video_id, class_id in sorted(load_labels([AUTSL_DIR / SPLIT_LABELS["test"]]).items()):

@@ -28,10 +28,9 @@ from numpy.typing import NDArray
 
 from backend.config import get_settings
 from backend.schemas.sign import COORD_MAX, COORD_MIN, RecognizeRequest
-from backend.services.confidence_policy import Thresholds
 from backend.services.municipal_catalog import load_catalog
 from backend.services.preprocessing import HolisticClip
-from backend.services.sign_recognition import SignRecognizer
+from backend.services.sign_recognition import RecognitionPolicy, SignRecognizer
 from backend.services.slr_poet import ARCHIVE_NAME, load_slr
 from ml.extract_landmarks import LANDMARK_DIR, load_clip, output_path
 
@@ -110,11 +109,8 @@ def main() -> int:
     settings = get_settings()
     catalog = load_catalog(settings.data_dir)
     by_class = {sign.autsl_class_id: sign for sign in catalog.vocabulary}
-    thresholds = Thresholds(
-        settings.slr_confident_min, settings.slr_margin_min, settings.slr_reject_below
-    )
     slr = load_slr(settings.models_dir / ARCHIVE_NAME, catalog.class_ids)
-    recognizer = SignRecognizer(slr, by_class, thresholds)
+    recognizer = SignRecognizer(slr, by_class, RecognitionPolicy.from_settings(settings))
 
     scored: list[tuple[Scored, list[Frame]]] = []
     for sample in json.loads(TEST_MANIFEST.read_text())["samples"]:

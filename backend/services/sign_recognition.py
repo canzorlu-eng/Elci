@@ -2,7 +2,9 @@
 
 The response and its telemetry event are built together, so the dashboard always records
 exactly what the citizen was shown. If no hand appears in any frame, the clip is rejected
-without running the model: there was no sign to read.
+without running the model: there was no sign to read. If the model put less than
+`vocab_mass_min` of its unmasked belief on the vocabulary, the clip is rejected too: it is
+most likely a sign outside the vocabulary (D19, ml/reports/oov_check.md).
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from typing import Protocol
 import numpy as np
 from numpy.typing import NDArray
 
+from backend.config import Settings
 from backend.db.repositories import TelemetryEvent
 from backend.schemas.catalog import SignEntry
 from backend.schemas.sign import (
@@ -49,6 +52,23 @@ class SlrPredictor(Protocol):
 
 
 @dataclass(frozen=True)
+class RecognitionPolicy:
+    """The 3-tier thresholds (FR-004) plus the out-of-vocabulary floor (D19)."""
+
+    thresholds: Thresholds
+    vocab_mass_min: float
+
+    @classmethod
+    def from_settings(cls, settings: Settings) -> RecognitionPolicy:
+        return cls(
+            thresholds=Thresholds(
+                settings.slr_confident_min, settings.slr_margin_min, settings.slr_reject_below
+            ),
+            vocab_mass_min=settings.slr_vocab_mass_min,
+        )
+
+
+@dataclass(frozen=True)
 class Recognition:
     response: RecognizeResult
     telemetry: TelemetryEvent
@@ -79,11 +99,11 @@ def has_hands(frames: Sequence[LandmarkFrame]) -> bool:
 
 class SignRecognizer:
     def __init__(
-        self, slr: SlrPredictor, signs: Mapping[int, SignEntry], thresholds: Thresholds
+        self, slr: SlrPredictor, signs: Mapping[int, SignEntry], policy: RecognitionPolicy
     ) -> None:
         self._slr = slr
         self._signs = signs
-        self._thresholds = thresholds
+        self._policy = policy
 
     def recognize(self, request: RecognizeRequest) -> Recognition:
         if not has_hands(request.frames):
@@ -91,7 +111,9 @@ class SignRecognizer:
         result = self._slr.predict(clip_from_frames(request.frames))
         probabilities = [p.probability for p in result.ranked]
         top1, top2 = [*probabilities, 0.0, 0.0][:2]
-        decision = decide(probabilities, self._thresholds)
+        decision = decide(probabilities, self._policy.thresholds)
+        if result.vocab_mass < self._policy.vocab_mass_min:
+            decision = Decision.REJECTED  # most likely a sign outside the vocabulary
         if decision is Decision.REJECTED:
             return self._rejected(request, top1=top1, margin=top1 - top2, slr_ms=result.slr_ms)
         latency = Latency(slr_ms=round(result.slr_ms, 1))

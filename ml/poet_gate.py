@@ -26,6 +26,7 @@ from backend.services.confidence_policy import Decision, Thresholds, decide
 from backend.services.municipal_catalog import load_catalog
 from backend.services.poet_checkpoint import load_poet_checkpoint
 from backend.services.preprocessing import poet_features
+from backend.services.sign_recognition import RecognitionPolicy
 from ml.extract_landmarks import LANDMARK_DIR, load_clip, output_path
 from ml.poet_local import POET_CHECKPOINT, build_model, load_poet_module
 
@@ -105,9 +106,7 @@ def run_gate() -> tuple[GateResult, int, int]:
             logits.append(model(torch.stack(tensors), "cpu").numpy())
         labels += [s["class_id"] for s in batch]
     settings = get_settings()
-    thresholds = Thresholds(
-        settings.slr_confident_min, settings.slr_margin_min, settings.slr_reject_below
-    )
+    thresholds = RecognitionPolicy.from_settings(settings).thresholds
     vocab = list(load_catalog(Path("data")).class_ids)
     result = score(np.concatenate(logits), np.array(labels), vocab, thresholds)
     return result, len(samples), len(vocab)

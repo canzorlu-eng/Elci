@@ -56,6 +56,7 @@ Always use `uv` (`uv sync` / `uv run`, never `pip install`) and `Makefile` targe
    - **Confident** (`top1 >= 0.75` and `top1 - top2 >= 0.20`): Return single top-1 prediction directly without asking.
    - **Ambiguous** (`0.25 <= top1 < 0.75` or `top1 - top2 < 0.20`, e.g., 35% vs 30%): Return **Top-3** candidates and ask citizen to choose.
    - **Rejected** (`top1 < 0.25`): Do not guess; request retry or offer written/remote-interpreter fallback.
+   - **Out-of-vocabulary floor:** also **Rejected** when `vocab_mass < 0.10` (`SLR_VOCAB_MASS_MIN`), i.e. the model's unmasked probability barely touches the vocabulary, however confident the masked top-1 looks (ROADMAP D19).
 5. **Data Augmentation & Anti-Leakage Rules (Dataset #2 & #6):**
    - **Strict Split Order:** Split original videos into signer-independent `train / val / test` **FIRST**. Apply augmentation and oversampling **ONLY to `train`** (never `val` or `test`).
    - **NO Blind Horizontal Flip:** Never apply horizontal flip to TİD videos/landmarks without per-class semantic verification (flipping changes dominant hand and sign meaning).

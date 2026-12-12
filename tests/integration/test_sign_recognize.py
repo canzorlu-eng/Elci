@@ -20,13 +20,14 @@ CUZDAN, KIMLIK, PARA, DUN = 46, 112, 154, 55
 
 
 class _StubSlr:
-    def __init__(self, *probabilities: tuple[int, float]) -> None:
+    def __init__(self, *probabilities: tuple[int, float], vocab_mass: float = 0.9) -> None:
         self.ranked = tuple(Prediction(c, p) for c, p in probabilities)
+        self.vocab_mass = vocab_mass
         self.calls = 0
 
     def predict(self, clip: HolisticClip) -> SlrResult:
         self.calls += 1
-        return SlrResult(ranked=self.ranked, vocab_mass=0.9, slr_ms=12.5)
+        return SlrResult(ranked=self.ranked, vocab_mass=self.vocab_mass, slr_ms=12.5)
 
 
 @pytest.fixture
@@ -97,6 +98,39 @@ def test_low_confidence_is_rejected_with_fallbacks_and_no_guess(app: FastAPI) ->
     assert body["candidates"] == []
     assert body["fallback_options"] == ["retry_sign", "text_input", "remote_interpreter"]
     assert body["message_tr"].startswith("İşaret net anlaşılamadı")
+
+
+def test_sign_outside_the_vocabulary_is_rejected_even_when_it_looks_confident(
+    app: FastAPI,
+) -> None:
+    # The masked probabilities say CUZDAN, but the model put only 4% of its belief on the
+    # vocabulary at all: it saw some other sign (D19, ml/reports/oov_check.md).
+    with TestClient(app) as client:
+        _use(app, _StubSlr((CUZDAN, 0.95), (KIMLIK, 0.03), (PARA, 0.02), vocab_mass=0.04))
+
+        body = client.post(URL, json=_body([_frame()])).json()
+
+    assert body["decision"] == "rejected"
+    assert body["candidates"] == []
+    [row] = _telemetry(app)
+    assert row["decision_type"] == "rejected"
+    assert row["top1_confidence"] == pytest.approx(0.95)
+    assert row["margin"] == pytest.approx(0.92)
+
+
+def test_vocabulary_floor_is_configurable(tmp_path: Path) -> None:
+    settings = Settings(
+        models_dir=tmp_path / "models",
+        database_path=tmp_path / "elci.db",
+        slr_vocab_mass_min=0.0,
+    )
+    app = create_app(settings)
+    with TestClient(app) as client:
+        _use(app, _StubSlr((CUZDAN, 0.95), (KIMLIK, 0.03), (PARA, 0.02), vocab_mass=0.04))
+
+        body = client.post(URL, json=_body([_frame()])).json()
+
+    assert body["decision"] == "confident"
 
 
 def test_no_hands_in_any_frame_is_rejected_without_running_the_model(app: FastAPI) -> None:
