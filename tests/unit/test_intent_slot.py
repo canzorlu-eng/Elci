@@ -54,11 +54,13 @@ def test_ties_are_broken_by_the_signs_own_hint_order() -> None:
     [
         (["YOL"], Urgency.MEDIUM),
         (["YOL", "ACELE"], Urgency.HIGH),
-        (["ISIK", "TEHLIKE"], Urgency.HIGH),
-        (["KAZA", "TEHLIKE", "ACELE"], Urgency.CRITICAL),
+        (["ISIK", "TEHLIKE"], Urgency.CRITICAL),
+        (["KAZA"], Urgency.CRITICAL),
+        (["CUZDAN", "HASTA"], Urgency.HIGH),
+        (["ACELE", "TEHLIKE"], Urgency.CRITICAL),
     ],
 )
-def test_urgency_starts_from_the_route_and_urgency_signs_raise_it(
+def test_urgency_is_the_route_default_raised_to_escalation_floors(
     glosses: list[str], urgency: Urgency
 ) -> None:
     assert extract(glosses, CATALOG).urgency == urgency

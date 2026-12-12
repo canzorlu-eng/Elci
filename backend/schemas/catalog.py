@@ -67,3 +67,17 @@ class IntentsFile(Frozen):
 class RoutingFile(Frozen):
     meta: dict[str, str]
     routes: dict[Key, RouteEntry]
+
+
+class PolicyCategory(Frozen):
+    mandatory_fields: tuple[str, ...] = ()
+    notes: tuple[str, ...] = ()
+
+
+class PoliciesFile(Frozen):
+    """Static Beyaz Masa rules kept in memory for the CAG layer (ARCHITECTURE §5)."""
+
+    meta: dict[str, str]
+    global_rules: tuple[str, ...] = Field(alias="global")
+    escalation_keywords: dict[Urgency, tuple[GlossId, ...]]
+    categories: dict[Key, PolicyCategory]

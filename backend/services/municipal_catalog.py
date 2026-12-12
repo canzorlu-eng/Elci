@@ -1,7 +1,7 @@
-"""Loads and cross-validates the İBB vocabulary, intents and routing table.
+"""Loads and cross-validates the İBB vocabulary, intents, routing table and core policies.
 
 A single immutable catalog backs the SLR vocabulary mask (D10), intent/slot
-extraction (Step 3.1) and department routing (Step 3.4).
+extraction (Step 3.1), department routing (Step 3.4) and the CAG layer (Step 3.6).
 """
 
 from collections import Counter
@@ -14,15 +14,18 @@ from pydantic import BaseModel, ConfigDict, model_validator
 from backend.schemas.catalog import (
     IntentEntry,
     IntentsFile,
+    PoliciesFile,
     RouteEntry,
     RoutingFile,
     SignEntry,
+    Urgency,
     VocabularyFile,
 )
 
 VOCABULARY_FILE = "vocab_ibb.json"
 INTENTS_FILE = "intents.json"
 ROUTING_FILE = "department_routing.json"
+POLICIES_FILE = "cag_core_policies.json"
 
 
 class MunicipalCatalog(BaseModel):
@@ -31,6 +34,7 @@ class MunicipalCatalog(BaseModel):
     vocabulary: tuple[SignEntry, ...]
     intents: Mapping[str, IntentEntry]
     routes: Mapping[str, RouteEntry]
+    policies: PoliciesFile
 
     @model_validator(mode="after")
     def _check_consistency(self) -> Self:
@@ -47,7 +51,26 @@ class MunicipalCatalog(BaseModel):
         unrouted = {intent.category for intent in self.intents.values()} - self.routes.keys()
         if unrouted:
             raise ValueError(f"categories without a department route: {sorted(unrouted)}")
+        self._check_policies(set(glosses))
         return self
+
+    def _check_policies(self, glosses: set[str]) -> None:
+        if set(self.policies.categories) != set(self.routes):
+            raise ValueError("core policies must cover exactly the routed categories")
+        escalating = [g for level in self.policies.escalation_keywords.values() for g in level]
+        _require_unique(escalating, "escalation gloss")
+        unknown = set(escalating) - glosses
+        if unknown:
+            raise ValueError(f"escalation glosses not in the vocabulary: {sorted(unknown)}")
+
+    @property
+    def escalation(self) -> dict[str, Urgency]:
+        """Gloss → the lowest urgency a request containing it may have."""
+        return {
+            gloss: level
+            for level, glosses in self.policies.escalation_keywords.items()
+            for gloss in glosses
+        }
 
     @property
     def class_ids(self) -> tuple[int, ...]:
@@ -71,12 +94,16 @@ def _require_unique(values: Iterable[Hashable], field: str) -> None:
 
 
 def load_catalog(data_dir: Path) -> MunicipalCatalog:
-    """Read the three JSON files from `data_dir`; raises ValidationError on any inconsistency."""
+    """Read the four JSON files from `data_dir`; raises ValidationError on any inconsistency."""
     vocabulary = VocabularyFile.model_validate_json(_read(data_dir / VOCABULARY_FILE))
     intents = IntentsFile.model_validate_json(_read(data_dir / INTENTS_FILE))
     routing = RoutingFile.model_validate_json(_read(data_dir / ROUTING_FILE))
+    policies = PoliciesFile.model_validate_json(_read(data_dir / POLICIES_FILE))
     return MunicipalCatalog(
-        vocabulary=vocabulary.signs, intents=intents.intents, routes=routing.routes
+        vocabulary=vocabulary.signs,
+        intents=intents.intents,
+        routes=routing.routes,
+        policies=policies,
     )
 
 

@@ -222,7 +222,7 @@ These settle gaps and contradictions found when the docs were reviewed together.
 - **Files:** `backend/schemas/request.py` (Common Request Schema), `backend/services/intent_slot.py` (rules from `vocab_ibb.json` + `intents.json`; time glosses → `duration`).
 - **Tests first:** `CUZDAN KIMLIK YOK DUN` → `lost_item`, `since_yesterday`, a Turkish description; unknown glosses → `intent: "other"` with no invented slots.
 - **Traces:** FR-006
-- **Done 2026-12-12:** voting over `intent_hints` (shared hints split the vote; ties go to the earliest sign's first hint); urgency starts from the route default (TEHLİKE ≥ high, ACELE +1); place signs are described, never turned into an address; `missing_slots` lists required slots that are still empty. `backend/services/text_tr.py` is the shared Turkish-aware normalizer (İ→i, I→ı) for every later text step.
+- **Done 2026-12-12:** voting over `intent_hints` (shared hints split the vote; ties go to the earliest sign's first hint); urgency is the route default raised to the escalation floors in `cag_core_policies.json` (TEHLİKE, KAZA → critical; ACELE, HASTA → high; the catalog validates that file at startup); place signs are described, never turned into an address; `missing_slots` lists required slots that are still empty. `backend/services/text_tr.py` is the shared Turkish-aware normalizer (İ→i, I→ı) for every later text step.
 
 **Step 3.2 — Synthetic Dataset #6 expansion**
 - **Files:** `ml/synth_municipal.py`. It validates, deduplicates and tags the JSONL that Claude Code writes during development (no runtime generation). Output: `data/ds6/synthetic.jsonl`.

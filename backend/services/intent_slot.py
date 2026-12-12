@@ -4,8 +4,9 @@
   vote. Ties go to the hint the earliest sign lists first. No votes → `other`.
 - **Duration:** only from time signs that mean a duration (DÜN → since_yesterday); YARIN or
   ZAMAN set nothing. Nothing is guessed.
-- **Urgency:** the routed department's default. TEHLİKE raises it to at least high, and ACELE
-  raises it one more level. It stays advisory until staff approves it.
+- **Urgency:** the routed department's default, raised to the floor of any escalation sign
+  in `cag_core_policies.json` (TEHLİKE, KAZA → critical; ACELE, HASTA → high). It stays
+  advisory until staff approves it.
 - **Location:** only what the citizen or staff typed. Place signs (EV, OKUL) are described,
   not turned into an address.
 - **Description:** one short, plain Turkish sentence, for the confirmation screen and staff.
@@ -14,7 +15,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 from backend.schemas.catalog import SignEntry, SignRole, Urgency
 from backend.schemas.request import CommonRequest, Duration
@@ -35,8 +36,6 @@ WHEN_TR: dict[Duration, str] = {
     "for_minutes": "birkaç dakikadır",
 }
 URGENCY_ORDER = (Urgency.LOW, Urgency.MEDIUM, Urgency.HIGH, Urgency.CRITICAL)
-URGENCY_FLOOR = {"TEHLIKE": Urgency.HIGH}
-URGENCY_BUMP = frozenset({"ACELE"})
 
 # {when} is "dün " etc. or empty; {objects} is the supporting signs as a Turkish list.
 TEMPLATES = {
@@ -71,14 +70,9 @@ def _duration(glosses: Sequence[str]) -> Duration | None:
     return next((DURATION_BY_GLOSS[g] for g in glosses if g in DURATION_BY_GLOSS), None)
 
 
-def _urgency(base: Urgency, glosses: Sequence[str]) -> Urgency:
-    level = URGENCY_ORDER.index(base)
-    for gloss, floor in URGENCY_FLOOR.items():
-        if gloss in glosses:
-            level = max(level, URGENCY_ORDER.index(floor))
-    if URGENCY_BUMP & set(glosses):
-        level += 1
-    return URGENCY_ORDER[min(level, len(URGENCY_ORDER) - 1)]
+def _urgency(base: Urgency, glosses: Sequence[str], escalation: Mapping[str, Urgency]) -> Urgency:
+    floors = [escalation[g] for g in glosses if g in escalation]
+    return max([base, *floors], key=URGENCY_ORDER.index)
 
 
 def _labels(signs: Sequence[SignEntry]) -> list[str]:
@@ -119,7 +113,11 @@ def extract(
         location=place,
         duration=duration,
         description=description,
-        urgency=_urgency(catalog.route(catalog.intent(intent).category).default_urgency, glosses),
+        urgency=_urgency(
+            catalog.route(catalog.intent(intent).category).default_urgency,
+            glosses,
+            catalog.escalation,
+        ),
         source_glosses=tuple(glosses),
         missing_slots=tuple(slot for slot in required if filled.get(slot) is None),
     )

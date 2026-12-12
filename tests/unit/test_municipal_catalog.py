@@ -65,7 +65,12 @@ def test_unknown_gloss_returns_none(catalog: MunicipalCatalog) -> None:
 
 def _copy_data_with(tmp_path: Path, name: str, document: dict[str, Any]) -> Path:
     """Copy the real data files into tmp_path, replacing `name` with `document`."""
-    for source in ("vocab_ibb.json", "intents.json", "department_routing.json"):
+    for source in (
+        "vocab_ibb.json",
+        "intents.json",
+        "department_routing.json",
+        "cag_core_policies.json",
+    ):
         text = (DATA_DIR / source).read_text(encoding="utf-8")
         (tmp_path / source).write_text(text, encoding="utf-8")
     (tmp_path / name).write_text(json.dumps(document, ensure_ascii=False), encoding="utf-8")
@@ -101,17 +106,31 @@ def test_intent_category_without_route_is_rejected(tmp_path: Path) -> None:
         load_catalog(_copy_data_with(tmp_path, "department_routing.json", routing))
 
 
-def test_cag_policies_cover_every_routed_category(catalog: MunicipalCatalog) -> None:
-    cag = _load_json("cag_core_policies.json")
+def test_escalation_comes_from_the_core_policies(catalog: MunicipalCatalog) -> None:
+    assert catalog.escalation["TEHLIKE"] == "critical"
+    assert catalog.escalation["ACELE"] == "high"
 
-    assert set(cag["categories"]) == set(catalog.routes)
+
+def test_policies_missing_a_routed_category_are_rejected(tmp_path: Path) -> None:
+    policies = _load_json("cag_core_policies.json")
+    del policies["categories"]["kayip_esya"]
+
+    with pytest.raises(ValidationError, match="exactly the routed categories"):
+        load_catalog(_copy_data_with(tmp_path, "cag_core_policies.json", policies))
 
 
-def test_cag_escalation_keywords_are_vocabulary_glosses(catalog: MunicipalCatalog) -> None:
-    cag = _load_json("cag_core_policies.json")
+@pytest.mark.parametrize(
+    ("glosses", "message"),
+    [(["NO_SUCH_SIGN"], "not in the vocabulary"), (["TEHLIKE"], "duplicate escalation")],
+)
+def test_bad_escalation_glosses_are_rejected(
+    tmp_path: Path, glosses: list[str], message: str
+) -> None:
+    policies = _load_json("cag_core_policies.json")
+    policies["escalation_keywords"]["low"] = glosses
 
-    for glosses in cag["escalation_keywords"].values():
-        assert all(catalog.sign(gloss) is not None for gloss in glosses), glosses
+    with pytest.raises(ValidationError, match=message):
+        load_catalog(_copy_data_with(tmp_path, "cag_core_policies.json", policies))
 
 
 def _kb_records() -> list[dict[str, Any]]:
