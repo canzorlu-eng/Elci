@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { CaptureSource, CapturedFrame } from './captureSource'
+import { captureStats, type CaptureStats } from './captureStats'
 import { limitFrames } from './landmarkFrames'
 import type { LandmarkFrame } from './signApi'
 
@@ -11,13 +12,16 @@ export interface Capture {
   frames: LandmarkFrame[]
   /** Mean MediaPipe time per frame, for the dashboard. */
   mediapipeMs: number
+  /** Frame rate and detection rates of the whole capture, before subsampling (`?debug=1`). */
+  stats: CaptureStats
 }
 
 function summarize(captured: CapturedFrame[]): Capture {
-  const totalMs = captured.reduce((sum, { detectMs }) => sum + detectMs, 0)
+  const stats = captureStats(captured)
   return {
     frames: limitFrames(captured.map(({ frame }) => frame)),
-    mediapipeMs: captured.length > 0 ? Math.round((totalMs / captured.length) * 10) / 10 : 0,
+    mediapipeMs: stats.detectMs,
+    stats,
   }
 }
 

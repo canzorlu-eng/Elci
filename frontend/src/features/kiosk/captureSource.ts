@@ -4,6 +4,8 @@ export interface CapturedFrame {
   frame: LandmarkFrame
   /** How long MediaPipe took for this frame (0 for replayed fixtures). */
   detectMs: number
+  /** When the frame was read, in ms on a monotonic clock; absent for replayed fixtures. */
+  atMs?: number
 }
 
 /**
