@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "description": "Static Beyaz Masa core rules held in memory for zero-latency CAG lookup (ARCHITECTURE §5, Roadmap Step 0.8).",
+    "caveat": "Demo policy set written for the hackathon prototype; not official İBB regulation. Verify with İBB before real use.",
+    "source": "claude_synthetic_draft"
+  },
+  "global": [
+    "Talep, vatandaş onayı ve görevli onayı olmadan kaydedilmez.",
+    "Vatandaşın kimlik numarası, açık adresi veya telefon numarası telemetriye yazılmaz.",
+    "Hayati tehlike, yangın veya yaralanma belirtisi varsa talebi 'critical' yap ve 112 Acil Çağrı'ya yönlendir.",
+    "İşaret üç kez reddedilirse uzaktan TİD tercümanı veya yazılı iletişim seçeneği sun."
+  ],
+  "escalation_keywords": {
+    "critical": ["TEHLIKE", "KAZA"],
+    "high": ["ACELE", "HASTA"]
+  },
+  "categories": {
+    "kayip_esya": {
+      "mandatory_fields": ["kaybolma yeri (hat/durak veya cadde)", "kaybolma zamanı", "eşyanın tanımı"],
+      "notes": [
+        "Toplu taşımada kaybolan eşya için kayıp eşya kaydı açılır.",
+        "Kimlik kaybı Beyaz Masa'da yalnızca yönlendirme gerektirir; yeni kimlik Nüfus Müdürlüğü'nden alınır.",
+        "Cüzdanda banka kartı varsa vatandaşa bankasını araması hatırlatılır."
+      ]
+    },
+    "su_tesisat": {
+      "mandatory_fields": ["ilçe/mahalle", "arıza süresi"],
+      "notes": ["Su baskını veya hayati tehlike varsa 'critical' olarak yükselt.", "Bina içi tesisat arızası İSKİ kapsamı dışındadır."]
+    },
+    "isinma": {
+      "mandatory_fields": ["ilçe/mahalle", "ısınma türü (doğalgaz/kömür/kalorifer)"],
+      "notes": ["Gaz kokusu bildirimi her zaman 'critical'dır; 187 Doğalgaz Acil'e yönlendir."]
+    },
+    "aydinlatma": {
+      "mandatory_fields": ["konum (sokak/park)", "direk veya alan tarifi"],
+      "notes": ["Sokak aydınlatması elektrik dağıtım şirketi kapsamında olabilir; görevli birimi teyit eder."]
+    },
+    "yol_altyapi": {
+      "mandatory_fields": ["konum", "hasar türü"],
+      "notes": ["Trafiği tehlikeye sokan çukur veya çökme 'high' olarak işaretlenir."]
+    },
+    "acil_tehlike": {
+      "mandatory_fields": ["konum"],
+      "notes": ["Kaza veya yaralanma varsa önce 112'ye yönlendir, ardından AKOM kaydı aç."]
+    },
+    "sokak_hayvani": {
+      "mandatory_fields": ["konum", "hayvan sayısı/durumu"],
+      "notes": ["Yaralı hayvan bildirimi 'medium' olarak işaretlenir."]
+    },
+    "park_bahce": {
+      "mandatory_fields": ["park/konum adı"],
+      "notes": ["Devrilen ağaç yolu kapatıyorsa 'high' yap."]
+    },
+    "saglik_yonlendirme": {
+      "mandatory_fields": [],
+      "notes": ["Acil sağlık durumunda 112'ye yönlendir; Beyaz Masa tıbbi değerlendirme yapmaz."]
+    },
+    "guvenlik_yonlendirme": {
+      "mandatory_fields": ["konum"],
+      "notes": ["Suç bildirimi için 155 Polis İmdat'a yönlendir; Zabıta yalnızca belediye denetim konularına bakar."]
+    },
+    "sosyal_destek": {
+      "mandatory_fields": ["hane bilgisi (görevli doldurur)"],
+      "notes": ["Sosyal yardım başvurusu kimlik doğrulaması gerektirir; görevli randevu verir."]
+    },
+    "vergi_odeme": {
+      "mandatory_fields": [],
+      "notes": ["Ödeme bilgisi kiosk üzerinden alınmaz; vatandaş Gelirler Müdürlüğü veznesine yönlendirilir."]
+    },
+    "genel": {
+      "mandatory_fields": [],
+      "notes": ["Konu belirsizse görevli vatandaşla yazılı iletişim veya tercüman desteği ile netleştirir."]
+    }
+  }
+}

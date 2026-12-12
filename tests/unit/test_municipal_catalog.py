@@ -101,6 +101,37 @@ def test_intent_category_without_route_is_rejected(tmp_path: Path) -> None:
         load_catalog(_copy_data_with(tmp_path, "department_routing.json", routing))
 
 
+def test_cag_policies_cover_every_routed_category(catalog: MunicipalCatalog) -> None:
+    cag = _load_json("cag_core_policies.json")
+
+    assert set(cag["categories"]) == set(catalog.routes)
+
+
+def test_cag_escalation_keywords_are_vocabulary_glosses(catalog: MunicipalCatalog) -> None:
+    cag = _load_json("cag_core_policies.json")
+
+    for glosses in cag["escalation_keywords"].values():
+        assert all(catalog.sign(gloss) is not None for gloss in glosses), glosses
+
+
+def _kb_records() -> list[dict[str, Any]]:
+    lines = (DATA_DIR / "kb" / "sops.jsonl").read_text(encoding="utf-8").splitlines()
+    return [json.loads(line) for line in lines if line.strip()]
+
+
+def test_kb_sops_match_routing_table(catalog: MunicipalCatalog) -> None:
+    records = _kb_records()
+
+    assert len({r["parent_id"] for r in records}) == len(records)
+    for record in records:
+        assert catalog.route(record["category"]).department == record["department"]
+        assert record["windows"], record["parent_id"]
+
+
+def test_every_category_has_at_least_one_sop(catalog: MunicipalCatalog) -> None:
+    assert {r["category"] for r in _kb_records()} == set(catalog.routes)
+
+
 @pytest.mark.skipif(not AUTSL_SIGNLIST.exists(), reason="AUTSL sign list not downloaded")
 def test_class_ids_match_autsl_sign_list(catalog: MunicipalCatalog) -> None:
     with AUTSL_SIGNLIST.open(encoding="utf-8") as handle:
