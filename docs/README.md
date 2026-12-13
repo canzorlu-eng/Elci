@@ -17,6 +17,24 @@ Elçi is an offline, on-device AI accessibility desk for Istanbul Metropolitan M
 4. **Data Augmentation & Balanced Training Pipeline:** 3-level TİD augmentation (Spatial, Temporal, Landmark without unsafe horizontal flips) + Class/Signer/Temporal Balanced Sampling + Claude-assisted synthetic Dataset #6 text augmentation.
 5. **Institutional Quality Dashboard:** Tracks anonymous request volumes, signer-independent accuracy, confusion matrices, 95% confidence intervals, and stage-by-stage latency.
 
+## Screenshots
+
+Captured from the running offline stack (`make up`, replay fixtures for the signing clips).
+
+| Citizen stage (`/sahne`) | Ambiguous sign: Top-3 choice |
+| --- | --- |
+| ![A confident sign joins the sentence directly](images/sahne-emin.png) | ![An unsure sign asks the citizen to pick one of three](images/sahne-top3.png) |
+| **Confident** (`top1 ≥ 0.75`, margin `≥ 0.20`): added to the sentence without a question. | **Ambiguous**: Elçi does not guess; the citizen picks one of three. |
+
+| Citizen confirms | Staff review (`/staff`) |
+| --- | --- |
+| ![Citizen confirms the plain-Turkish request](images/sahne-onay.png) | ![Staff screen with pre-filled category, unit, urgency and procedures](images/personel.png) |
+| Plain Turkish + pictogram, "Evet, doğru" / "Hayır, düzelt". Nothing is sent without this. | Pre-filled category, unit, urgency, retrieved procedures and core rules; staff press "Talebi Kaydet". |
+
+![Institutional dashboard](images/panel.png)
+
+*Institutional dashboard (`/dashboard`): anonymous counts and timings only, plus offline model evaluations. The numbers in this capture come from local test runs, not real citizens.*
+
 ## Quickstart
 
 ### Prerequisites
