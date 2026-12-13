@@ -10,6 +10,8 @@ export default defineConfig({
   server: {
     // Same-origin /api in dev, so no CORS; nginx does the same in Docker.
     proxy: { '/api': API_TARGET },
+    // Pictogram.test.tsx checks icons against the backend's vocabulary, outside this folder.
+    fs: { allow: ['.', '../data/vocab_ibb.json'] },
   },
   test: {
     environment: 'jsdom',

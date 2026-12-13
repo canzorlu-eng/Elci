@@ -69,6 +69,23 @@ describe('requestApi', () => {
     expect(draft.citizen_confirmation.pictograms).toEqual(['wallet'])
   })
 
+  it('sends the reading the citizen picked', async () => {
+    const fetchMock = mockFetch(201, {
+      request_id: ID,
+      status: 'DRAFT',
+      citizen_confirmation: {
+        question_tr: 'Para kayboldu. Doğru mu?',
+        pictograms: ['money'],
+        alternatives: [],
+      },
+    })
+
+    await createDraft('s1', ['KOPRU', 'PARA'], 'lost_item')
+
+    const [, init] = sent(fetchMock)
+    expect(JSON.parse(init.body as string)).toMatchObject({ intent: 'lost_item' })
+  })
+
   it('sends the citizen answer and the staff edits to their endpoints', async () => {
     const fetchMock = mockFetch(200, STORED)
 

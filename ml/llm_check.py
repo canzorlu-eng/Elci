@@ -37,6 +37,9 @@ REQUESTS: tuple[tuple[str, ...], ...] = (
     ("KAZA", "TEHLIKE", "KAVSAK"),
     ("KOPEK", "TEHLIKE", "OKUL"),
     ("HASTA", "ACELE", "DOKTOR"),
+    ("EV", "YARDIM"),
+    ("KOPRU", "PARA"),
+    ("KOPRU",),
 )
 REPLIES: tuple[str, ...] = (
     "Bölgenizde arıza var, akşam 6'ya kadar düzelecek.",

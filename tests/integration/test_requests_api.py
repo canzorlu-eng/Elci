@@ -55,6 +55,35 @@ def test_demo_phrase_drafts_a_lost_item_request_for_the_right_office(client: Tes
     assert body["citizen_confirmation"]["pictograms"][:2] == ["wallet", "id_card"]
 
 
+def test_a_clear_draft_offers_no_alternatives(client: TestClient) -> None:
+    assert _draft(client)["citizen_confirmation"]["alternatives"] == []
+
+
+def test_an_unclear_draft_offers_other_readings_and_takes_the_citizens_pick(
+    client: TestClient,
+) -> None:
+    body = _draft(client, ["KOPRU", "PARA"])
+
+    offered = body["citizen_confirmation"]["alternatives"]
+    assert [a["intent"] for a in offered] == ["lost_item", "payment_tax"]
+    picked = _draft(client, ["KOPRU", "PARA"], intent="payment_tax")
+    assert picked["common_schema"]["intent"] == "payment_tax"
+    assert picked["citizen_confirmation"]["alternatives"] == []
+    assert picked["citizen_confirmation"]["question_tr"] == (
+        f"{offered[1]['sentence_tr']} Doğru mu?"
+    )
+
+
+def test_an_unknown_picked_intent_is_refused(client: TestClient) -> None:
+    response = client.post(
+        "/api/v1/requests/draft",
+        json={"session_id": "s1", "glosses": ["KOPRU"], "intent": "no_such_intent"},
+    )
+
+    assert response.status_code == 422
+    assert response.json()["error_code"] == "UNKNOWN_INTENT"
+
+
 def test_draft_carries_the_routed_sop_and_its_core_rules(client: TestClient) -> None:
     body = _draft(client)
 

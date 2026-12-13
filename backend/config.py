@@ -56,10 +56,10 @@ class Settings(BaseSettings):
 
     # Optional components
     whisper_enabled: bool = True
-    ollama_enabled: bool = False
+    ollama_enabled: bool = True
     ollama_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3.5:4b"
-    ollama_timeout_s: Annotated[float, Field(gt=0, le=30)] = 3.0  # PRD: < 4 s with the LLM on
+    ollama_timeout_s: Annotated[float, Field(gt=0, le=30)] = 12.0  # CPU Qwen: 4–8 s (D22)
     ollama_keep_alive: str = "30m"  # keep the model in RAM between requests
 
     @model_validator(mode="after")

@@ -57,7 +57,7 @@ def test_the_request_asks_for_the_schema_without_reasoning_or_sampling() -> None
     assert body["format"] == Sentence.model_json_schema()
     assert body["stream"] is False
     assert body["think"] is False
-    assert body["options"] == {"temperature": 0}
+    assert body["options"] == {"temperature": 0, "num_predict": 80}
     assert [m["role"] for m in body["messages"]] == ["system", "user"]
 
 

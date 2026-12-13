@@ -5,7 +5,7 @@ import { RequestApiError } from '../requests/requestApi'
 import { ConfirmPanel } from './ConfirmPanel'
 
 export interface RequestActions {
-  createDraft: (sessionId: string, glosses: string[]) => Promise<Draft>
+  createDraft: (sessionId: string, glosses: string[], intent?: string) => Promise<Draft>
   answerDraft: (requestId: string, confirmed: boolean) => Promise<ServiceRequest>
 }
 

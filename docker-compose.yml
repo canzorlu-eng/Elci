@@ -9,9 +9,10 @@ services:
       - path: .env
         required: false
     environment:
-      # The LLM runs in the `ollama` service. Turn it off with OLLAMA_ENABLED=false in .env
-      # (ROADMAP D22: on a slow CPU every call times out and the rule-based text is used).
+      # The LLM runs in the `ollama` service. Turn it off with OLLAMA_ENABLED=false in .env.
+      # On CPU Qwen takes 4–8 s, so it gets 12 s before the rule-based text is used (D22).
       OLLAMA_ENABLED: ${OLLAMA_ENABLED:-true}
+      OLLAMA_TIMEOUT_S: ${OLLAMA_TIMEOUT_S:-12}
       OLLAMA_URL: http://ollama:11434
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:4b}
     volumes:

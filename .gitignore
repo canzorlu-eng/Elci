@@ -37,3 +37,4 @@ frontend/playwright-report/
 .vscode/
 tests/fixtures/audio/
 data/live_check/
+sunum/

@@ -259,6 +259,19 @@ export function SahneKiosk(props: Props) {
     }
   }
 
+  /** The citizen picked another reading: close this draft, then draft that reading instead. */
+  const choose = async (draft: Draft, intent: string) => {
+    setView({ kind: 'confirming', draft, isAnswering: true })
+    try {
+      await requests.answerDraft(draft.request_id, false)
+      setView({ kind: 'drafting' })
+      const next = await requests.createDraft(sessionId, tray.map((item) => item.gloss), intent)
+      setView({ kind: 'confirming', draft: next, isAnswering: false })
+    } catch (error: unknown) {
+      setView({ kind: 'notice', message: errorText(error), isError: true })
+    }
+  }
+
   const restart = () => {
     listener.stop(true)
     inFlight.current?.abort()
@@ -455,6 +468,7 @@ export function SahneKiosk(props: Props) {
             {view.kind === 'drafting' && (
               <div className={`${CARD} p-[1.75em]`}>
                 <p className="elci-pulse text-[2em] font-bold">Talebiniz hazırlanıyor…</p>
+                <p className="mt-[0.4em] text-[1.35em] text-gri-yazi">Cümleniz bu cihazda yazılıyor, birkaç saniye sürebilir.</p>
               </div>
             )}
             {view.kind === 'confirming' && (
@@ -462,6 +476,7 @@ export function SahneKiosk(props: Props) {
                 draft={view.draft}
                 isBusy={view.isAnswering}
                 onAnswer={(confirmed) => void answer(view.draft, confirmed)}
+                onChoose={(intent) => void choose(view.draft, intent)}
               />
             )}
             {view.kind === 'sent' && !reply && (
@@ -623,8 +638,15 @@ function ConfidenceBar({ confidence, label }: { confidence: number; label: strin
 }
 
 /** The citizen's explicit yes or no before anything reaches staff (FR-008). */
-function Confirm({ draft, isBusy, onAnswer }: { draft: Draft; isBusy: boolean; onAnswer: (confirmed: boolean) => void }) {
-  const { question_tr, pictograms } = draft.citizen_confirmation
+interface ConfirmProps {
+  draft: Draft
+  isBusy: boolean
+  onAnswer: (confirmed: boolean) => void
+  onChoose: (intent: string) => void
+}
+
+function Confirm({ draft, isBusy, onAnswer, onChoose }: ConfirmProps) {
+  const { question_tr, pictograms, alternatives = [] } = draft.citizen_confirmation
   return (
     <section aria-labelledby="confirm-heading" className="elci-in flex flex-col gap-[1.2em] rounded-[1.4em] bg-gece p-[1.6em]">
       <h2 id="confirm-heading" className="text-[1em] font-bold tracking-[0.14em] text-sari uppercase">Talebiniz bu mu?</h2>
@@ -658,6 +680,22 @@ function Confirm({ draft, isBusy, onAnswer }: { draft: Draft; isBusy: boolean; o
           Hayır, düzelt
         </button>
       </div>
+      {alternatives.length > 0 && (
+        <div role="group" aria-labelledby="alternatives-heading" className="flex flex-col gap-[0.6em]">
+          <h3 id="alternatives-heading" className="text-[1.2em] font-bold text-sari">Yoksa bunu mu demek istediniz?</h3>
+          {alternatives.map(({ intent, sentence_tr }) => (
+            <button
+              key={intent}
+              type="button"
+              disabled={isBusy}
+              onClick={() => onChoose(intent)}
+              className="rounded-[0.75em] border-[3px] border-white/60 px-[0.9em] py-[0.6em] text-left text-[1.5em] leading-snug font-bold text-white hover:bg-white/10 disabled:opacity-50"
+            >
+              {sentence_tr}
+            </button>
+          ))}
+        </div>
+      )}
     </section>
   )
 }

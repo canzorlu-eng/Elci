@@ -23,6 +23,7 @@ class DraftCreate(_Strict):
     glosses: Annotated[list[GlossId], Field(min_length=1, max_length=MAX_GLOSSES)]
     location: Location | None = None
     use_llm: bool = False  # P2: polish the sentence with the local LLM if it is loaded
+    intent: Key | None = None  # the reading the citizen picked among the offered alternatives
 
 
 class Classification(_Strict):
@@ -34,9 +35,16 @@ class Classification(_Strict):
     advisory_only: Literal[True] = True
 
 
+class Alternative(_Strict):
+    intent: Key
+    sentence_tr: str
+
+
 class CitizenConfirmation(_Strict):
     question_tr: str
     pictograms: list[Key]
+    # Other readings of the same signs, offered when the vote was unclear (KOPRU + PARA).
+    alternatives: Annotated[list[Alternative], Field(max_length=2)] = Field(default_factory=list)
 
 
 class DraftLatency(_Strict):

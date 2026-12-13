@@ -23,6 +23,8 @@ const draftSchema = z.object({
   citizen_confirmation: z.object({
     question_tr: z.string().min(1),
     pictograms: z.array(z.string()),
+    // Other readings of the same signs, offered when the server was not sure (KOPRU + PARA).
+    alternatives: z.array(z.object({ intent: z.string(), sentence_tr: z.string().min(1) })).optional(),
   }),
 })
 
@@ -103,9 +105,13 @@ export function post(body: unknown, signal?: AbortSignal): RequestInit {
   return { method: 'POST', body: JSON.stringify(body), signal }
 }
 
-/** `use_llm`: polish the sentence with the local LLM if the server has it on (Step 4.5). */
-export function createDraft(sessionId: string, glosses: string[], signal?: AbortSignal): Promise<Draft> {
-  return call('/requests/draft', draftSchema, post({ session_id: sessionId, glosses, use_llm: true }, signal))
+/**
+ * `use_llm`: polish the sentence with the local LLM if the server has it on (Step 4.5).
+ * `intent`: the reading the citizen picked among the offered alternatives.
+ */
+export function createDraft(sessionId: string, glosses: string[], intent?: string, signal?: AbortSignal): Promise<Draft> {
+  const body = { session_id: sessionId, glosses, use_llm: true, ...(intent ? { intent } : {}) }
+  return call('/requests/draft', draftSchema, post(body, signal))
 }
 
 export function answerDraft(requestId: string, confirmed: boolean): Promise<ServiceRequest> {

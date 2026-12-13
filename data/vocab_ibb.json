@@ -7,7 +7,7 @@
   "signs": [
     {"gloss": "CUZDAN", "autsl_class_id": 46, "label_tr": "Cüzdan", "label_en": "wallet", "role": "topic", "icon": "wallet", "intent_hints": ["lost_item"]},
     {"gloss": "KIMLIK", "autsl_class_id": 112, "label_tr": "Kimlik", "label_en": "identity card", "role": "topic", "icon": "id_card", "intent_hints": ["lost_item"]},
-    {"gloss": "PARA", "autsl_class_id": 154, "label_tr": "Para", "label_en": "money", "role": "topic", "icon": "money", "intent_hints": ["lost_item", "social_support"]},
+    {"gloss": "PARA", "autsl_class_id": 154, "label_tr": "Para", "label_en": "money", "role": "topic", "icon": "money", "intent_hints": ["lost_item", "payment_tax", "social_support"]},
     {"gloss": "ANAHTAR", "autsl_class_id": 13, "label_tr": "Anahtar", "label_en": "key", "role": "topic", "icon": "key", "intent_hints": ["lost_item"]},
     {"gloss": "TELEFON", "autsl_class_id": 193, "label_tr": "Telefon", "label_en": "telephone", "role": "topic", "icon": "phone", "intent_hints": ["lost_item"]},
     {"gloss": "MUSLUK", "autsl_class_id": 135, "label_tr": "Musluk", "label_en": "tap", "role": "topic", "icon": "tap", "intent_hints": ["water_issue"]},

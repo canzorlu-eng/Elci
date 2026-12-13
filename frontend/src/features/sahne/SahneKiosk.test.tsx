@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type { CaptureSource, CapturedFrame } from '../kiosk/captureSource'
 import type { LandmarkFrame, RecognizeResponse } from '../kiosk/signApi'
 import { REPLY, REQUEST } from '../replies/fixtures'
-import type { ServiceRequest } from '../requests/requestApi'
+import type { Draft, ServiceRequest } from '../requests/requestApi'
 import { SahneKiosk, type Stage } from './SahneKiosk'
 
 const HAND_FRAME: LandmarkFrame = {
@@ -82,7 +82,7 @@ function setupWith(source: CaptureSource, ...responses: RecognizeResponse[]) {
   const queue = [...responses]
   const recognize = vi.fn(async () => queue.shift() ?? CONFIDENT)
   const requests = {
-    createDraft: vi.fn(async () => ({
+    createDraft: vi.fn(async (): Promise<Draft> => ({
       request_id: REQUEST,
       status: 'DRAFT' as const,
       citizen_confirmation: { question_tr: 'Cüzdan kayboldu. Doğru mu?', pictograms: ['wallet'] },
@@ -190,5 +190,26 @@ describe('SahneKiosk', () => {
     await user.click(screen.getByRole('button', { name: 'Anladım' }))
     expect(stages.at(-1)).toBe(1)
     expect(within(tray()).getByText('İşaret yaptıkça kelimeler buraya dizilir.')).toBeInTheDocument()
+  })
+
+  it('offers other readings when unsure and drafts the one the citizen picks', async () => {
+    const { requests, user } = setup(CONFIDENT)
+    requests.createDraft.mockResolvedValueOnce({
+      request_id: REQUEST,
+      status: 'DRAFT' as const,
+      citizen_confirmation: {
+        question_tr: 'Köprü ile ilgili bir sorun var. Doğru mu?',
+        pictograms: ['bridge'],
+        alternatives: [{ intent: 'lost_item', sentence_tr: 'Para kayboldu.' }],
+      },
+    })
+
+    await signOnce(user)
+    await user.click(await screen.findByRole('button', { name: 'Talebi gönder' }))
+    await user.click(await screen.findByRole('button', { name: 'Para kayboldu.' }))
+
+    expect(requests.answerDraft).toHaveBeenCalledWith(REQUEST, false)
+    expect(requests.createDraft).toHaveBeenLastCalledWith(expect.any(String), expect.any(Array), 'lost_item')
+    expect(await screen.findByText('Cüzdan kayboldu. Doğru mu?')).toBeInTheDocument()
   })
 })

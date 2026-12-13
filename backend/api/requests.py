@@ -70,6 +70,8 @@ def _resolve_edits(edits: StaffEdits, catalog: MunicipalCatalog) -> StaffEdits:
 @router.post("/draft", status_code=201, response_model=DraftResponse)
 def create_draft(body: DraftCreate, request: Request) -> DraftResponse:
     orchestrator: Orchestrator = request.app.state.orchestrator
+    if body.intent is not None and body.intent not in orchestrator.catalog.intents:
+        raise ApiError(422, "UNKNOWN_INTENT", "Bilinmeyen talep türü.")
     stored, response = orchestrator.draft(body)
     insert_request(_db(request), stored)
     latency = response.latency_ms

@@ -142,7 +142,8 @@ Converts confirmed glosses into the Common Request Schema, then fans out to Adva
   },
   "citizen_confirmation": {
     "question_tr": "Dün cüzdan ve kimlik kayboldu. Doğru mu?",
-    "pictograms": ["wallet", "id_card", "clock"]
+    "pictograms": ["wallet", "id_card", "clock"],
+    "alternatives": []
   },
   "rag_context": [
     {
@@ -168,7 +169,9 @@ Converts confirmed glosses into the Common Request Schema, then fans out to Adva
 - `rag_context` is at most `RAG_TOP_K` SOPs (default 3), restricted to the routed category; `score` is the cross-encoder logit (only the order matters), or the RRF score with reranking off.
 - `degraded: ["rag"]` means retrieval failed: the draft is still valid and routed, `rag_context` is empty and `rag_ms` is `null`.
 - `glosses`: 1–20 vocabulary-style ids (`^[A-Z_]+$`); unknown glosses are kept but never invent slots.
-- `use_llm` (default `false`; the kiosk sends `true`): when the server runs the optional local LLM (`OLLAMA_ENABLED=true`, Step 4.5), the rule-based `description` is polished into a more natural sentence, which becomes `question_tr` and the stored `turkish_summary`. The LLM never changes intent, slots, urgency, routing or pictograms, and an unclear (`other`) request never reaches it. The polished sentence is kept only if it still names every sign the rule-based sentence used, adds no number, no capitalised name and no question, and has at most 18 words. Otherwise, or if Ollama is down or slower than `OLLAMA_TIMEOUT_S` (3 s), the rule-based sentence stays and `degraded` contains `"llm"`. `latency_ms.llm_ms` is set whenever the LLM was asked.
+- `use_llm` (default `false`; the kiosk sends `true`): when the server runs the optional local LLM (`OLLAMA_ENABLED=true`, Step 4.5), the rule-based `description` is polished into a more natural sentence (one or two sentences), which becomes `question_tr` and the stored `turkish_summary`. The LLM never changes intent, slots, urgency, routing or pictograms, and an unclear (`other`) request never reaches it. The polished text is kept only if it still names every topic, place and urgency sign and the duration, adds no number, no capitalised name, no question and no unsigned state ("hasarlı", "arızalı", "kırık"…), and has at most 28 words. Otherwise, or if Ollama is down or slower than `OLLAMA_TIMEOUT_S` (12 s; CPU Qwen takes 4–8 s), the rule-based sentence stays and `degraded` contains `"llm"`. `latency_ms.llm_ms` is set whenever the LLM was asked.
+- `citizen_confirmation.alternatives` (at most 2, each `{intent, sentence_tr}`): other readings of the same signs, offered when the vote was unclear: a runner-up intent with at least half the winner's votes, or a topic sign the winner does not explain (`KOPRU` + `PARA` → road problem, lost money or a payment). The rule-based sentence never asserts a state the citizen did not sign, and a sign the intent does not explain is still shown ("Ayrıca: para.").
+- `intent` (optional): the reading the citizen picked. The kiosk first answers the old draft with `confirmed: false`, then drafts again with this `intent`, which skips the vote and offers no alternatives. An intent not in the catalog is refused with `422 UNKNOWN_INTENT`.
 
 ## 4. Human Approval & Request Creation
 

@@ -1441,6 +1441,7 @@
       "icon": "money",
       "intent_hints": [
         "lost_item",
+        "payment_tax",
         "social_support"
       ]
     },

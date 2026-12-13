@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from backend.schemas.catalog import Urgency
-from backend.services.intent_slot import OTHER, TEMPLATES, extract
+from backend.services.intent_slot import OTHER, TEMPLATES, alternatives, extract
 from backend.services.municipal_catalog import load_catalog
 
 CATALOG = load_catalog(Path("data"))
@@ -77,8 +77,68 @@ def test_place_signs_are_described_not_used_as_an_address() -> None:
     request = extract(["ISIK", "YOK", "EV"], CATALOG)
 
     assert request.intent == "lighting_issue"
-    assert request.description == "Işık arızalı. Yer: ev."
+    assert request.description == "Evimde ışık yanmıyor."
     assert request.location is None
+
+
+@pytest.mark.parametrize(
+    ("glosses", "description"),
+    [
+        (["EV", "YARDIM"], "Evim için sosyal yardıma ihtiyacım var."),
+        (["YARDIM"], "Sosyal yardıma ihtiyacım var."),
+        (["KIRA", "YARDIM"], "Kira konusunda sosyal yardıma ihtiyacım var."),
+        (["KOPRU"], "Köprü ile ilgili bir sorun var."),
+        (["KOPRU", "KOTU"], "Köprü kötü durumda."),
+        (["ISIK"], "Işık ile ilgili aydınlatma sorunu var."),
+        (["ISIK", "HATA"], "Işık arızalı."),
+        (["CUZDAN", "DUN", "OKUL"], "Dün okulda cüzdan kayboldu."),
+        (["VERGI"], "Vergi ile ilgili ödeme konusunda yardım istiyorum."),
+    ],
+)
+def test_the_sentence_says_only_what_was_signed_in_plain_turkish(
+    glosses: list[str], description: str
+) -> None:
+    assert extract(glosses, CATALOG).description == description
+
+
+def test_a_sign_that_does_not_fit_the_intent_is_kept_not_dropped() -> None:
+    request = extract(["KOPRU", "PARA"], CATALOG)
+
+    assert request.intent == "road_damage"
+    assert request.description == "Köprü ile ilgili bir sorun var. Ayrıca: para."
+
+
+def test_an_unclear_mix_offers_other_readings_to_choose_from() -> None:
+    offered = alternatives(extract(["KOPRU", "PARA"], CATALOG), CATALOG)
+
+    assert offered == (
+        ("lost_item", "Para kayboldu. Ayrıca: köprü."),
+        ("payment_tax", "Para ile ilgili ödeme konusunda yardım istiyorum. Ayrıca: köprü."),
+    )
+
+
+def test_a_clear_request_offers_no_other_readings() -> None:
+    assert alternatives(extract(["CUZDAN", "KIMLIK", "YOK", "DUN"], CATALOG), CATALOG) == ()
+    assert alternatives(extract(["EVET"], CATALOG), CATALOG) == ()
+
+
+def test_a_chosen_intent_overrides_the_vote() -> None:
+    request = extract(["KOPRU", "PARA"], CATALOG, intent="payment_tax")
+
+    assert request.intent == "payment_tax"
+    assert request.description == "Para ile ilgili ödeme konusunda yardım istiyorum. Ayrıca: köprü."
+    assert alternatives(request, CATALOG, chosen=True) == ()
+
+
+def test_a_chosen_intent_with_no_matching_sign_still_reads_as_turkish() -> None:
+    request = extract(["KOPRU"], CATALOG, intent="lost_item")
+
+    assert request.description == "Kayıp eşya konusunda yardım istiyorum. Ayrıca: köprü."
+
+
+def test_an_unknown_chosen_intent_is_refused() -> None:
+    with pytest.raises(ValueError, match="intent"):
+        extract(["KOPRU"], CATALOG, intent="no_such_intent")
 
 
 def test_time_signs_without_a_duration_meaning_set_none() -> None:

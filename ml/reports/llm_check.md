@@ -1,29 +1,32 @@
 # Local LLM check (Step 4.5)
 
-Model `qwen3.5:4b` via Ollama, CPU, `temperature 0`, thinking off, measured with a 30 s timeout (the API uses `OLLAMA_TIMEOUT_S` = 3 s). First call (loads the weights): 6856 ms. Inputs are hand-written; outputs are the model's, after the guardrails in `intent_slot.polish` and `simplify.rewrite_reply`. When a guardrail rejects the text or the call fails, the rule-based text is what is shown.
+Model `qwen3.5:4b` via Ollama, CPU, `temperature 0`, thinking off, measured with a 30 s timeout (the API uses `OLLAMA_TIMEOUT_S` = 12 s). First call (loads the weights): 1205 ms. Inputs are hand-written; outputs are the model's, after the guardrails in `intent_slot.polish` and `simplify.rewrite_reply`. When a guardrail rejects the text or the call fails, the rule-based text is what is shown.
 
-## Draft sentence polishing — 10/10 accepted · llm_ms p50 6581, p95 7072, max 7072 · 10 over the 3 s API timeout
-
-| Input | Output shown | LLM used | Fallback | llm_ms |
-|---|---|---|---|---:|
-| CUZDAN KIMLIK YOK DUN | Dün cüzdanım ve kimliğim kayboldu. | yes |  | 4415 |
-| ANAHTAR YOK DUN | Dün anahtarımdan bir tanesini kaybettim. | yes |  | 4393 |
-| TELEFON YOK SAAT | Telefonum ve saati bulamadım. | yes |  | 4286 |
-| MUSLUK KOTU DUN | Dün musluğumda su akışının çok kötü olduğu fark ettim. | yes |  | 4608 |
-| KALORIFER YOK GECMIS | Bir süredir kalorifere ısıtılmıyorum. | yes |  | 6532 |
-| ISIK YOK EV | Evdeki ışık arızalı. | yes |  | 6724 |
-| YOL KOTU OKUL | Okuldaki yol çok kötü ve hasarlı. | yes |  | 6630 |
-| KAZA TEHLIKE KAVSAK | Kavşağa yakın bir yerde kaza ve tehlike var. | yes |  | 7072 |
-| KOPEK TEHLIKE OKUL | Okuldaki sokak köpeği tehlikeli. | yes |  | 7010 |
-| HASTA ACELE DOKTOR | Hastayım, doktora aceleyle gitmem gerekiyor. | yes |  | 6677 |
-
-## Staff reply rewriting — 2/6 accepted · llm_ms p50 7675, p95 9447, max 9447 · 6 over the 3 s API timeout · fallbacks: guardrail
+## Draft sentence polishing — 9/13 accepted · llm_ms p50 8000, p95 8282, max 8707 · 0 over the 12 s API timeout · fallbacks: guardrail
 
 | Input | Output shown | LLM used | Fallback | llm_ms |
 |---|---|---|---|---:|
-| Bölgenizde arıza var, akşam 6'ya kadar düzelecek. | Bölgenizde arıza var. / Akşam 6'ya kadar düzelecek. | no | guardrail | 6409 |
-| Kayıp eşya kaydınızı açtık, kimliğiniz için yarın nüfus müdürlüğüne gitmeniz gerekiyor. | Eşyalar kayboldu. / Kayıt açtık. / Kimlik lazım. / Yarın gidin. / Nüfus müdürlüğüne. | yes |  | 9447 |
-| İSKİ ekipleri mahallenize yönlendirildi ama trafik nedeniyle biraz gecikebilirler. | İSKİ ekipleri mahallenize yönlendirildi ama trafik nedeniyle biraz gecikebilirler. | no | guardrail | 7200 |
-| Otobüs durağındaki lamba için bakım ekibi yarın sabah 9'da gelecek. | Otobüs durağındaki lamba için bakım ekibi yarın sabah 9'da gelecek. | no | guardrail | 8149 |
-| Talebiniz kaydedildi, sonucu size telefonla bildireceğiz, lütfen bekleyin. | Talebinizi kaydettik. / Sonucu telefonda göreceksiniz. / Lütfen biraz bekleyin. | yes |  | 8269 |
-| Su faturanızdaki hata için 3 iş günü içinde düzeltme yapılacak. | Su faturanızdaki hata için 3 iş günü içinde düzeltme yapılacak. | no | guardrail | 6867 |
+| CUZDAN KIMLIK YOK DUN | Dün cüzdanımı ve kimliğimi kaybettim. | yes |  | 6129 |
+| ANAHTAR YOK DUN | Dün anahtarımı kaybettim. | yes |  | 6670 |
+| TELEFON YOK SAAT | Telefonum saatlerdir kayıp. | yes |  | 5643 |
+| MUSLUK KOTU DUN | Dün musluk ile ilgili su sorunu var. | no | guardrail | 8707 |
+| KALORIFER YOK GECMIS | Bir süredir kalorifer ile ilgili ısınma sorunu var. | no | guardrail | 8282 |
+| ISIK YOK EV | Evimdeki ışıklar hiç de yanmıyor. | yes |  | 7989 |
+| YOL KOTU OKUL | Okuldaki yol çok kötü. | yes |  | 8053 |
+| KAZA TEHLIKE KAVSAK | Kaza ve tehlike var. Ayrıca: kavşak. | no | guardrail | 8173 |
+| KOPEK TEHLIKE OKUL | Okulda tehlikeli bir köpek var. | yes |  | 8137 |
+| HASTA ACELE DOKTOR | Hasta ve doktor konusunda sağlık yardımı istiyorum. | no | guardrail | 8000 |
+| EV YARDIM | Evim için sosyal yardıma ihtiyacım var. | yes |  | 8165 |
+| KOPRU PARA | Köprüde para soruyorlar. | yes |  | 7566 |
+| KOPRU | Köprüde bir sorun var. | yes |  | 7190 |
+
+## Staff reply rewriting — 5/6 accepted · llm_ms p50 8608, p95 9577, max 9577 · 0 over the 12 s API timeout · fallbacks: guardrail
+
+| Input | Output shown | LLM used | Fallback | llm_ms |
+|---|---|---|---|---:|
+| Bölgenizde arıza var, akşam 6'ya kadar düzelecek. | Bölgenizde arıza var. / Akşam 6'ya kadar düzelecek. | yes |  | 8027 |
+| Kayıp eşya kaydınızı açtık, kimliğiniz için yarın nüfus müdürlüğüne gitmeniz gerekiyor. | Kayıp eşya kaydınızı açtık. / Kimlik için yarın gidin. / Nüfus müdürlüğüne gitmelisiniz. | yes |  | 9577 |
+| İSKİ ekipleri mahallenize yönlendirildi ama trafik nedeniyle biraz gecikebilirler. | İSKİ ekiplerine mahallenizden gidin. / Ama trafik nedeniyle biraz geçebilirler. | yes |  | 8122 |
+| Otobüs durağındaki lamba için bakım ekibi yarın sabah 9'da gelecek. | Lamba bakımı yarın sabah 9'da yapılacak. / Bakım ekibi otobüs durağına gelecek. | yes |  | 8805 |
+| Talebiniz kaydedildi, sonucu size telefonla bildireceğiz, lütfen bekleyin. | Talebinizi kaydettik. / Sonucu telefona göndereceğiz. / Lütfen bekleyin. | yes |  | 9031 |
+| Su faturanızdaki hata için 3 iş günü içinde düzeltme yapılacak. | Su faturanızdaki hata için 3 iş günü içinde düzeltme yapılacak. | no | guardrail | 8412 |

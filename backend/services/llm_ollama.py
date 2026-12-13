@@ -25,6 +25,7 @@ logger = logging.getLogger("elci.llm")
 
 MS_PER_SECOND = 1000.0
 WARM_UP_TIMEOUT_S = 180.0  # loading 4B weights from disk on CPU can take a while
+MAX_OUTPUT_TOKENS = 80  # one or two short sentences; caps the CPU time of a runaway answer
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -69,7 +70,7 @@ class OllamaClient:
             "stream": False,
             "think": False,  # Qwen's reasoning trace would blow the latency budget
             "keep_alive": self._keep_alive,
-            "options": {"temperature": 0},
+            "options": {"temperature": 0, "num_predict": MAX_OUTPUT_TOKENS},
         }
 
     def generate(self, system: str, prompt: str, schema: type[T]) -> LlmOutcome[T]:
